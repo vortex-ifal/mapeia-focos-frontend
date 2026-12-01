@@ -162,4 +162,3 @@ export function getAgentOccurrenceDetailsPath(occurrenceId: string): string {
 }
 
 export { getAgentInspectionPath } from "@/controllers/agent/inspection.controller";
-
