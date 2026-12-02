@@ -160,3 +160,5 @@ export function getAgentPrioritiesPath(): string {
 export function getAgentOccurrenceDetailsPath(occurrenceId: string): string {
   return `/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}`;
 }
+
+export { getAgentInspectionPath } from "@/controllers/agent/inspection.controller";

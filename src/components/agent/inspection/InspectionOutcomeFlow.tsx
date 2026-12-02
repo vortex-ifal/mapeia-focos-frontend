@@ -16,6 +16,10 @@ import { getAuthSession, getAuthToken, mapRoleToUserRole } from "@/controllers/a
 import { decodeJwtPayload, type JwtAuthPayload } from "@/utils/jwt.utils";
 import { useRouter } from "next/navigation";
 import { getLocationDetails } from "@/controllers/agent/agent-occurrence-details.controller";
+import {
+  clearLocalInspectionDraft,
+  getLocalInspectionDraft,
+} from "@/controllers/agent/inspection.controller";
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
 import { getInspectionDraft, saveInspectionDraft, submitInspectionOutcome } from "@/services/api/inspection-outcome.service";
 
@@ -29,7 +33,13 @@ function hasActiveAgentSession(): boolean {
 }
 
 function readInspectionDraft(occurrenceId: string): InspectionDraft {
-  const blank: InspectionDraft = { outcome: null, notes: "", condition: "", actionsTaken: "" };
+  const registration = getLocalInspectionDraft(occurrenceId);
+  const blank: InspectionDraft = {
+    outcome: null,
+    notes: registration?.notes ?? "",
+    condition: registration?.condition ?? "",
+    actionsTaken: registration?.actionsTaken ?? "",
+  };
   if (typeof window === "undefined") return blank;
   try {
     const saved = sessionStorage.getItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
@@ -39,9 +49,9 @@ function readInspectionDraft(occurrenceId: string): InspectionDraft {
     const record = value as Partial<InspectionDraft>;
     return {
       outcome: isInspectionOutcome(record.outcome) ? record.outcome : null,
-      notes: typeof record.notes === "string" ? record.notes : "",
-      condition: typeof record.condition === "string" ? record.condition : "",
-      actionsTaken: typeof record.actionsTaken === "string" ? record.actionsTaken : "",
+      notes: registration?.notes ?? (typeof record.notes === "string" ? record.notes : ""),
+      condition: registration?.condition ?? (typeof record.condition === "string" ? record.condition : ""),
+      actionsTaken: registration?.actionsTaken ?? (typeof record.actionsTaken === "string" ? record.actionsTaken : ""),
       media: Array.isArray(record.media)
         ? record.media.filter((item): item is { id: string; url: string } =>
             item !== null && typeof item === "object" &&
@@ -76,7 +86,6 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   const [remoteLoading, setRemoteLoading] = useState(true);
   const queryClient = useQueryClient();
   const router = useRouter();
-  const detailPath = `/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}`;
 
   useEffect(() => {
     function verify() {
@@ -142,7 +151,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     setError(null);
     if (stage === 3) setStage(2);
     else if (stage === 2) setStage(1);
-    else router.push(detailPath);
+    else router.push(`/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/vistoria`);
   }
 
   async function conclude() {
@@ -152,6 +161,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     try {
       await submitInspectionOutcome(occurrenceId, draft);
       sessionStorage.removeItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
+      clearLocalInspectionDraft(occurrenceId);
       await queryClient.invalidateQueries({ queryKey: ["agent"] });
       setSuccess(true);
     } catch (reason) {
