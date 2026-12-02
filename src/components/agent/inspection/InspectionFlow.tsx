@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Wrench } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -33,7 +33,7 @@ import {
   saveInspectionDraft,
 } from "@/services/api/inspection.service";
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
-import type { InspectionDraft, InspectionStep } from "@/types/inspection";
+import type { InspectionDraft } from "@/types/inspection";
 
 type InspectionFlowProps = {
   occurrenceId: string;
@@ -42,7 +42,6 @@ type InspectionFlowProps = {
 export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   const router = useRouter();
 
-  const [step, setStep] = useState<InspectionStep>("register");
   const [isSavingDraft, setIsSavingDraft] = useState(false);
   const [isDraftSaved, setIsDraftSaved] = useState(false);
   const [draftError, setDraftError] = useState<string | null>(null);
@@ -240,28 +239,20 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         notes: values.notes.trim(),
       };
       saveLocalInspectionDraft(occurrenceId, validatedDraft);
-      setStep("outcome_placeholder");
+      router.push(`/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/desfecho`);
     },
-    [occurrenceId],
+    [occurrenceId, router],
   );
 
   function handleHeaderBack() {
     setDraftError(null);
 
-    if (step === "outcome_placeholder") {
-      setStep("register");
-      return;
-    }
-
     router.push(occurrenceDetailsPath);
   }
 
-  const headerTitle =
-    step === "register"
-      ? occurrenceQuery.isPending
-        ? "Carregando vistoria..."
-        : formatInspectionHeaderTitle(occurrence?.protocol)
-      : "Definir desfecho";
+  const headerTitle = occurrenceQuery.isPending
+    ? "Carregando vistoria..."
+    : formatInspectionHeaderTitle(occurrence?.protocol);
 
   const street = occurrence
     ? getLocationDetails(occurrence).street
@@ -350,8 +341,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
 
         {occurrence && canInspect ? (
           <div className="mt-4 flex flex-1 flex-col">
-            {step === "register" ? (
-              <InspectionRegistrationStep
+            <InspectionRegistrationStep
                 street={street}
                 summaryContext={summaryContext}
                 register={register}
@@ -369,45 +359,6 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
                 onFormChange={handleFormChange}
                 onSubmit={handleSubmit(handleProceedToOutcome)}
               />
-            ) : (
-              <section
-                aria-label="Etapa de desfecho em desenvolvimento"
-                className="flex flex-1 flex-col justify-between gap-4"
-              >
-                <div className="rounded-[14px] border border-[#E9E0D4] bg-white p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4EFE6] text-[#C94F32]">
-                    <Wrench size={20} aria-hidden="true" />
-                  </div>
-
-                  <h2 className="mt-3 text-[17px] font-extrabold text-[#171717]">
-                    Em desenvolvimento
-                  </h2>
-
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#716B67]">
-                    A seleção e a confirmação do desfecho da vistoria estão em
-                    desenvolvimento e serão implementadas na continuação deste
-                    fluxo.
-                  </p>
-                </div>
-
-                <div className="mt-auto flex flex-col gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setStep("register")}
-                    className="flex h-[50px] w-full items-center justify-center rounded-[14px] bg-[#C94F32] px-4 text-center text-[15px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32] focus-visible:ring-offset-2"
-                  >
-                    Voltar ao registro
-                  </button>
-
-                  <Link
-                    href={occurrenceDetailsPath}
-                    className="flex h-[50px] w-full items-center justify-center rounded-[14px] border border-[#E9E0D4] bg-white px-4 text-center text-[15px] font-bold text-[#171717] no-underline transition hover:bg-[#F4EFE6]"
-                  >
-                    Voltar aos detalhes
-                  </Link>
-                </div>
-              </section>
-            )}
           </div>
         ) : null}
       </div>
