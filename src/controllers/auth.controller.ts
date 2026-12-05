@@ -15,6 +15,8 @@ import { cleanCpf } from "@/utils/cpf.utils";
 import { decodeJwtPayload, type JwtAuthPayload } from "@/utils/jwt.utils";
 
 export const CITIZEN_HOME_ROUTE = "/inicio";
+export const CITIZEN_OCCURRENCES_ROUTE = "/minhas-ocorrencias";
+export const CITIZEN_PROFILE_ROUTE = "/perfil";
 export const AGENT_FIELD_DAY_ROUTE = "/dia-em-campo";
 export const MANAGER_HOME_ROUTE = "/central-operacional";
 export const LOGIN_ROUTE = "/entrar";
@@ -230,11 +232,11 @@ export function getAuthToken(): string | null {
   return sessionStorage.getItem(AUTH_TOKEN_KEY);
 }
 
-export function hasActiveAgentSession(): boolean {
+function hasActiveRoleSession(expectedRole: UserRole): boolean {
   const user = getAuthSession();
   const token = getAuthToken();
 
-  if (!user || !token || user.role !== "agent" || user.token !== token) {
+  if (!user || !token || user.role !== expectedRole || user.token !== token) {
     return false;
   }
 
@@ -242,28 +244,59 @@ export function hasActiveAgentSession(): boolean {
 
   return Boolean(
     payload &&
-      mapRoleToUserRole(payload.role) === "agent" &&
+      mapRoleToUserRole(payload.role) === expectedRole &&
       typeof payload.exp === "number" &&
       payload.exp * 1000 > Date.now(),
   );
 }
 
-export function hasActiveManagerSession(): boolean {
-  const user = getAuthSession();
-  const token = getAuthToken();
+export function hasActiveCitizenSession(): boolean {
+  return hasActiveRoleSession("citizen");
+}
 
-  if (!user || !token || user.role !== "manager" || user.token !== token) {
-    return false;
+export function hasActiveAgentSession(): boolean {
+  return hasActiveRoleSession("agent");
+}
+
+export function hasActiveManagerSession(): boolean {
+  return hasActiveRoleSession("manager");
+}
+
+export function updateAuthSessionName(name: string): void {
+  if (typeof window === "undefined") {
+    return;
   }
 
-  const payload = decodeJwtPayload<JwtAuthPayload>(token);
+  const currentUser = getAuthSession();
+  if (!currentUser) {
+    return;
+  }
 
-  return Boolean(
-    payload &&
-      mapRoleToUserRole(payload.role) === "manager" &&
-      typeof payload.exp === "number" &&
-      payload.exp * 1000 > Date.now(),
-  );
+  const trimmedName = name.trim();
+  if (!trimmedName) {
+    return;
+  }
+
+  const updatedUser: AuthenticatedUser = {
+    ...currentUser,
+    name: trimmedName,
+  };
+
+  sessionStorage.setItem(AUTH_USER_KEY, JSON.stringify(updatedUser));
+  window.dispatchEvent(new Event(AUTH_EVENT));
+}
+
+export function performLogout(queryClient?: { clear: () => void }): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const destination =
+    getAuthSession()?.role === "manager" ? "/gestao/entrar" : LOGIN_ROUTE;
+
+  clearAuthSession();
+  queryClient?.clear();
+  window.location.replace(destination);
 }
 
 export function getAuthSessionSnapshot(): string | null {

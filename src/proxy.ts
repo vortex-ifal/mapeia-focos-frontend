@@ -5,11 +5,18 @@ import {
   AGENT_FIELD_DAY_ROUTE,
   AUTH_ROLE_COOKIE,
   AUTH_TOKEN_COOKIE,
-  MANAGER_HOME_ROUTE,
   CITIZEN_HOME_ROUTE,
+  CITIZEN_OCCURRENCES_ROUTE,
+  CITIZEN_PROFILE_ROUTE,
   LOGIN_ROUTE,
+  MANAGER_HOME_ROUTE,
   REGISTER_ROUTE,
 } from "./controllers/auth.controller";
+
+const PROTECTED_CITIZEN_ROUTES = [
+  CITIZEN_OCCURRENCES_ROUTE,
+  CITIZEN_PROFILE_ROUTE,
+];
 
 const CITIZEN_ROUTES = [
   CITIZEN_HOME_ROUTE,
@@ -17,12 +24,19 @@ const CITIZEN_ROUTES = [
   "/acompanhar-referencia",
   "/nova-ocorrencia",
   REGISTER_ROUTE,
+  ...PROTECTED_CITIZEN_ROUTES,
 ];
 
 const AGENT_ROUTES = [AGENT_FIELD_DAY_ROUTE, "/agente"];
 
 function isManagerRoute(pathname: string): boolean {
   return pathname === MANAGER_HOME_ROUTE || pathname.startsWith(`${MANAGER_HOME_ROUTE}/`);
+}
+
+function isProtectedCitizenRoute(pathname: string): boolean {
+  return PROTECTED_CITIZEN_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
 }
 
 function isCitizenRoute(pathname: string): boolean {
@@ -85,6 +99,20 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
+  // Protected authenticated citizen routes require an active citizen session.
+  if (
+    isProtectedCitizenRoute(pathname) &&
+    (!authToken || authenticatedRole !== "citizen")
+  ) {
+    const destination =
+      authenticatedRole === "agent"
+        ? AGENT_FIELD_DAY_ROUTE
+        : authenticatedRole === "manager"
+          ? MANAGER_HOME_ROUTE
+          : LOGIN_ROUTE;
+    return finish(noStore(NextResponse.redirect(new URL(destination, request.url))));
+  }
+
   // Protected agent routes require an active agent session.
   if (isAgentRoute(pathname) && (!authToken || authenticatedRole !== "agent")) {
     const destination = authenticatedRole === "citizen"
@@ -111,7 +139,13 @@ export function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.next();
-  return finish(isAgentRoute(pathname) || isManagerRoute(pathname) ? noStore(response) : response);
+  return finish(
+    isAgentRoute(pathname) ||
+      isManagerRoute(pathname) ||
+      isProtectedCitizenRoute(pathname)
+      ? noStore(response)
+      : response,
+  );
 }
 
 export const config = {
