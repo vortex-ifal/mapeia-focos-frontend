@@ -1,79 +1,96 @@
 "use client";
 
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { toast } from "react-toastify";
 
-import { LogoutButton } from "@/components/auth/LogoutButton";
+import { CitizenBottomNav } from "@/components/citizen/navigation/CitizenBottomNav";
 import {
   AGENT_FIELD_DAY_ROUTE,
+  CITIZEN_OCCURRENCES_ROUTE,
   getAuthSession,
+  getAuthSessionSnapshot,
+  hasActiveCitizenSession,
+  MANAGER_HOME_ROUTE,
+  subscribeToAuthSession,
 } from "@/controllers/auth.controller";
-import { handleComingSoon } from "@/controllers/citizen/home.controller";
+import {
+  getOccurrenceDraftSnapshot,
+  hasSavedOccurrenceDraft,
+  subscribeToOccurrenceDraft,
+} from "@/controllers/citizen/occurrence.controller";
 
 export function CitizenHome() {
   const router = useRouter();
+
+  const sessionSnapshot = useSyncExternalStore(
+    subscribeToAuthSession,
+    getAuthSessionSnapshot,
+    () => null,
+  );
+
+  const draftSnapshot = useSyncExternalStore(
+    subscribeToOccurrenceDraft,
+    getOccurrenceDraftSnapshot,
+    () => null,
+  );
+
+  const isAuthenticatedCitizen =
+    sessionSnapshot !== null && hasActiveCitizenSession();
 
   useEffect(() => {
     const session = getAuthSession();
 
     if (session?.role === "agent") {
       router.replace(AGENT_FIELD_DAY_ROUTE);
+    } else if (session?.role === "manager") {
+      router.replace(MANAGER_HOME_ROUTE);
     }
   }, [router]);
 
+  function handleResumeDraft() {
+    if (draftSnapshot !== null && hasSavedOccurrenceDraft()) {
+      router.push("/nova-ocorrencia");
+      return;
+    }
+
+    toast.info("Nenhum rascunho salvo no momento.");
+  }
+
   return (
-    <main
-      className="
-        min-h-dvh
-        bg-[#FBF8F2]
-        text-[#171717]
-      "
-    >
+    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
       <div
-        className="
-          mx-auto
-          flex
-          min-h-dvh
-          w-full
-          flex-col
-          px-[18px]
-          pb-[22px]
-          pt-[18px]
-          md:max-w-[760px]
-          md:px-8
-          max-[360px]:px-4
-        "
-      >
-        <header
-          className="
+        className={clsx(
+          `
+            mx-auto
             flex
-            items-center
-            justify-between
-            gap-4
-          "
-        >
+            min-h-dvh
+            w-full
+            flex-col
+            px-[18px]
+            pt-[18px]
+            md:max-w-[760px]
+            md:px-8
+            max-[360px]:px-4
+          `,
+          isAuthenticatedCitizen ? "pb-[104px]" : "pb-[22px]",
+        )}
+      >
+        <header className="flex items-center justify-between gap-4">
           <Image
             src="/brand/logo-horizontal.svg"
             alt="Mapeia Focos"
             width={128}
             height={30}
-            className="
-              h-auto
-              w-[128px]
-            "
+            className="h-auto w-[128px]"
             priority
           />
-
-          <LogoutButton />
         </header>
 
-        <section
-          className="
-            mt-[22px]
-          "
-        >
+        <section className="mt-[22px]">
           <h1
             className="
               text-[30px]
@@ -101,14 +118,7 @@ export function CitizenHome() {
           </p>
         </section>
 
-        <section
-          className="
-            mt-[15px]
-            flex
-            flex-col
-            gap-[14px]
-          "
-        >
+        <section className="mt-[15px] flex flex-col gap-[14px]">
           <Link
             href="/nova-ocorrencia"
             className="
@@ -140,7 +150,11 @@ export function CitizenHome() {
           </Link>
 
           <Link
-            href="/acompanhar-referencia"
+            href={
+              isAuthenticatedCitizen
+                ? CITIZEN_OCCURRENCES_ROUTE
+                : "/acompanhar-referencia"
+            }
             className="
               flex
               min-h-[53px]
@@ -168,18 +182,21 @@ export function CitizenHome() {
               focus-visible:ring-offset-[#FBF8F2]
             "
           >
-            Acompanhar ocorrência
+            {isAuthenticatedCitizen
+              ? "Minhas ocorrências"
+              : "Acompanhar ocorrência"}
           </Link>
 
           <button
             type="button"
-            onClick={handleComingSoon}
+            onClick={handleResumeDraft}
             className="
               mt-px
-              self-center
+              self-start
               border-0
               bg-transparent
-              p-0
+              px-2
+              py-0
               text-[14px]
               font-semibold
               text-[#C94F32]
@@ -198,23 +215,28 @@ export function CitizenHome() {
         </section>
 
         <aside
-          className="
-            mt-auto
-            rounded-[13px]
-            border
-            border-[#E5DBE1]
-            bg-[#EEE8ED]
-            px-[13px]
-            py-[25px]
-            text-[12px]
-            leading-[1.4]
-            text-[#4E4750]
-          "
+          className={clsx(
+            `
+              rounded-[13px]
+              border
+              border-[#E5DBE1]
+              bg-[#EEE8ED]
+              px-[13px]
+              py-[20px]
+              text-[12px]
+              leading-[1.45]
+              text-[#4E4750]
+            `,
+            isAuthenticatedCitizen ? "mt-[18px]" : "mt-auto py-[25px]",
+          )}
         >
-          Você pode participar sem identificar seu nome. As mídias não são
-          públicas.
+          {isAuthenticatedCitizen
+            ? "Você está usando sua conta. Seus dados pessoais não são exibidos para agentes nem para o público."
+            : "Você pode participar sem identificar seu nome. As mídias não são públicas."}
         </aside>
       </div>
+
+      {isAuthenticatedCitizen ? <CitizenBottomNav activeTab="home" /> : null}
     </main>
   );
 }

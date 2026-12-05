@@ -108,6 +108,22 @@ export function subscribeToOccurrenceDraft(callback: () => void) {
   };
 }
 
+export function hasSavedOccurrenceDraft(): boolean {
+  const draft = getOccurrenceDraft();
+  if (!draft) {
+    return false;
+  }
+
+  return Boolean(
+    draft.address?.trim() ||
+      draft.situationType?.trim() ||
+      draft.description?.trim() ||
+      (draft.evidenceNames && draft.evidenceNames.length > 0) ||
+      typeof draft.latitude === "number" ||
+      typeof draft.longitude === "number",
+  );
+}
+
 export function clearOccurrenceDraft() {
   if (typeof window === "undefined") {
     return;

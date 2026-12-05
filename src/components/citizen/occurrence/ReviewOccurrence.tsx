@@ -18,6 +18,12 @@ import {
 } from "react";
 
 import {
+  CITIZEN_OCCURRENCES_ROUTE,
+  getAuthSessionSnapshot,
+  hasActiveCitizenSession,
+  subscribeToAuthSession,
+} from "@/controllers/auth.controller";
+import {
   discardPendingMediaAndFinish,
   getOccurrenceDraftSnapshot,
   getPendingFiles,
@@ -143,6 +149,23 @@ function SuccessOccurrence({
 }) {
   const isLongReference = reference.length > 16;
 
+  const sessionSnapshot = useSyncExternalStore(
+    subscribeToAuthSession,
+    getAuthSessionSnapshot,
+    () => null,
+  );
+
+  const isAuthenticatedCitizen =
+    sessionSnapshot !== null && hasActiveCitizenSession();
+
+  const trackOccurrenceHref = isAuthenticatedCitizen
+    ? CITIZEN_OCCURRENCES_ROUTE
+    : `/acompanhar-referencia${
+        reference && reference !== "Referência indisponível"
+          ? `?referencia=${encodeURIComponent(reference)}`
+          : ""
+      }`;
+
   return (
     <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
       <div className="mx-auto w-full px-[18px] pb-[22px] pt-[18px] md:max-w-[760px] md:px-8">
@@ -174,11 +197,7 @@ function SuccessOccurrence({
         </div>
 
         <Link
-          href={`/acompanhar-referencia${
-            reference && reference !== "Referência indisponível"
-              ? `?referencia=${encodeURIComponent(reference)}`
-              : ""
-          }`}
+          href={trackOccurrenceHref}
           className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-[#C94F32] px-[16px] text-center text-[14px] font-bold text-white no-underline transition hover:bg-[#B9472E] active:scale-[0.99]"
         >
           Acompanhar ocorrência

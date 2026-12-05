@@ -5,10 +5,8 @@ import { LogOut } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import {
-  clearAuthSession,
   getAuthSessionSnapshot,
-  getAuthSession,
-  LOGIN_ROUTE,
+  performLogout,
   subscribeToAuthSession,
 } from "@/controllers/auth.controller";
 
@@ -30,13 +28,8 @@ export function LogoutButton({ hasUnsavedDraft = false }: LogoutButtonProps) {
   const isAuthenticated = sessionSnapshot !== null;
 
   function finishLogout() {
-    const destination = getAuthSession()?.role === "manager"
-      ? "/gestao/entrar"
-      : LOGIN_ROUTE;
-    clearAuthSession();
-    queryClient.clear();
     setConfirmationOpen(false);
-    window.location.replace(destination);
+    performLogout(queryClient);
   }
 
   function handleLogout() {
