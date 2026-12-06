@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   ChevronDown,
@@ -23,6 +24,7 @@ import {
   hasActiveCitizenSession,
   subscribeToAuthSession,
 } from "@/controllers/auth.controller";
+import { CITIZEN_OCCURRENCES_QUERY_KEY } from "@/controllers/citizen/my-occurrences.controller";
 import {
   discardPendingMediaAndFinish,
   getOccurrenceDraftSnapshot,
@@ -217,6 +219,7 @@ function SuccessOccurrence({
 
 export function ReviewOccurrence() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const submitLockRef = useRef(false);
 
@@ -298,6 +301,10 @@ export function ReviewOccurrence() {
 
     try {
       const result = await submitOccurrence(data);
+
+      await queryClient.invalidateQueries({
+        queryKey: CITIZEN_OCCURRENCES_QUERY_KEY,
+      });
 
       const generatedReference =
         result.protocol?.trim().toUpperCase() ||

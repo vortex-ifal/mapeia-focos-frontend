@@ -17,5 +17,5 @@ export default async function CitizenOccurrenceDetailPage({
 }: CitizenOccurrenceDetailPageProps) {
   const { id } = await params;
 
-  return <CitizenOccurrenceDetail occurrenceId={decodeURIComponent(id)} />;
+  return <CitizenOccurrenceDetail occurrenceId={id} />;
 }

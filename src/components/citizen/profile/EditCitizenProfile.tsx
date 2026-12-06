@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -16,7 +16,6 @@ import { Button } from "@/components/ui/Button";
 import {
   CITIZEN_PROFILE_ROUTE,
   clearAuthSession,
-  getAuthSession,
   LOGIN_ROUTE,
 } from "@/controllers/auth.controller";
 import {
@@ -35,22 +34,15 @@ function EditCitizenProfileContent() {
   const queryClient = useQueryClient();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const sessionUser = getAuthSession();
-
   const {
     data: profile,
     isLoading,
+    isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: CITIZEN_PROFILE_QUERY_KEY,
     queryFn: fetchCitizenProfile,
-    placeholderData: sessionUser
-      ? {
-          id: sessionUser.id,
-          name: sessionUser.name,
-          email: sessionUser.email,
-        }
-      : undefined,
   });
 
   useEffect(() => {
@@ -60,6 +52,8 @@ function EditCitizenProfileContent() {
     }
   }, [error, router]);
 
+  const profileName = profile?.name;
+
   const {
     register,
     handleSubmit,
@@ -68,15 +62,20 @@ function EditCitizenProfileContent() {
   } = useForm<UpdateCitizenProfileFormData>({
     resolver: zodResolver(updateCitizenProfileSchema),
     defaultValues: {
-      name: profile?.name ?? "",
+      name: profileName ?? "",
     },
   });
 
   useEffect(() => {
-    if (profile && !isDirty) {
-      reset({ name: profile.name });
+    if (profileName !== undefined && !isDirty) {
+      reset({ name: profileName });
     }
-  }, [profile, isDirty, reset]);
+  }, [profileName, isDirty, reset]);
+
+  const loadErrorMessage =
+    error instanceof Error
+      ? error.message
+      : "Não foi possível carregar os dados do seu perfil.";
 
   async function onSubmit(data: UpdateCitizenProfileFormData) {
     setSubmitError(null);
@@ -128,11 +127,42 @@ function EditCitizenProfileContent() {
           backAriaLabel="Voltar para o perfil"
         />
 
-        {isLoading && !profile ? (
+        {isLoading ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
             <Loader2 size={28} className="animate-spin text-[#C94F32]" />
             <p className="text-[14px] font-medium">Carregando dados...</p>
           </div>
+        ) : isError || !profile ? (
+          <section className="mt-2 flex flex-col gap-[14px]">
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-[#C94F32]"
+            >
+              <AlertCircle size={20} className="mt-0.5 shrink-0" />
+              <div>
+                <p className="text-[14px] font-semibold">{loadErrorMessage}</p>
+                <p className="mt-1 text-[13px] text-[#A83820]">
+                  Tente carregar novamente ou volte para a tela de perfil.
+                </p>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              onClick={() => void refetch()}
+              className="min-h-[52px] w-full rounded-[14px]"
+            >
+              Tentar novamente
+            </Button>
+
+            <Button
+              href={CITIZEN_PROFILE_ROUTE}
+              variant="secondary"
+              className="min-h-[52px] w-full rounded-[14px]"
+            >
+              Voltar para o perfil
+            </Button>
+          </section>
         ) : (
           <form
             onSubmit={handleSubmit(onSubmit)}

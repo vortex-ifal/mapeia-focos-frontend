@@ -13,7 +13,6 @@ import {
   CITIZEN_HOME_ROUTE,
   CITIZEN_PROFILE_ROUTE,
   clearAuthSession,
-  getAuthSession,
   LOGIN_ROUTE,
   performLogout,
 } from "@/controllers/auth.controller";
@@ -27,23 +26,15 @@ function CitizenProfileContent() {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const sessionUser = getAuthSession();
-
   const {
     data: profile,
     isLoading,
+    isError,
     error,
     refetch,
   } = useQuery({
     queryKey: CITIZEN_PROFILE_QUERY_KEY,
     queryFn: fetchCitizenProfile,
-    placeholderData: sessionUser
-      ? {
-          id: sessionUser.id,
-          name: sessionUser.name,
-          email: sessionUser.email,
-        }
-      : undefined,
   });
 
   useEffect(() => {
@@ -86,12 +77,12 @@ function CitizenProfileContent() {
           backAriaLabel="Voltar para o início"
         />
 
-        {isLoading && !profile ? (
+        {isLoading ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
             <Loader2 size={28} className="animate-spin text-[#C94F32]" />
             <p className="text-[14px] font-medium">Carregando perfil...</p>
           </div>
-        ) : error && !profile ? (
+        ) : isError || !profile ? (
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
