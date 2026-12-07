@@ -124,7 +124,7 @@ async function getErrorMessage(
 export async function getOccurrenceDetails(
   occurrenceId: string,
 ): Promise<OccurrenceDetail> {
-  const endpoint = buildApiUrl(`occurrences/${occurrenceId}`);
+  const endpoint = buildApiUrl(`occurrences/${encodeURIComponent(occurrenceId)}`);
 
   let response: Response;
 

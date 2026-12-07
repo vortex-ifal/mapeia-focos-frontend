@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   ChevronDown,
@@ -17,6 +18,13 @@ import {
   useSyncExternalStore,
 } from "react";
 
+import {
+  CITIZEN_OCCURRENCES_ROUTE,
+  getAuthSessionSnapshot,
+  hasActiveCitizenSession,
+  subscribeToAuthSession,
+} from "@/controllers/auth.controller";
+import { CITIZEN_OCCURRENCES_QUERY_KEY } from "@/controllers/citizen/my-occurrences.controller";
 import {
   discardPendingMediaAndFinish,
   getOccurrenceDraftSnapshot,
@@ -143,6 +151,23 @@ function SuccessOccurrence({
 }) {
   const isLongReference = reference.length > 16;
 
+  const sessionSnapshot = useSyncExternalStore(
+    subscribeToAuthSession,
+    getAuthSessionSnapshot,
+    () => null,
+  );
+
+  const isAuthenticatedCitizen =
+    sessionSnapshot !== null && hasActiveCitizenSession();
+
+  const trackOccurrenceHref = isAuthenticatedCitizen
+    ? CITIZEN_OCCURRENCES_ROUTE
+    : `/acompanhar-referencia${
+        reference && reference !== "Referência indisponível"
+          ? `?referencia=${encodeURIComponent(reference)}`
+          : ""
+      }`;
+
   return (
     <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
       <div className="mx-auto w-full px-[18px] pb-[22px] pt-[18px] md:max-w-[760px] md:px-8">
@@ -174,11 +199,7 @@ function SuccessOccurrence({
         </div>
 
         <Link
-          href={`/acompanhar-referencia${
-            reference && reference !== "Referência indisponível"
-              ? `?referencia=${encodeURIComponent(reference)}`
-              : ""
-          }`}
+          href={trackOccurrenceHref}
           className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-[#C94F32] px-[16px] text-center text-[14px] font-bold text-white no-underline transition hover:bg-[#B9472E] active:scale-[0.99]"
         >
           Acompanhar ocorrência
@@ -198,6 +219,7 @@ function SuccessOccurrence({
 
 export function ReviewOccurrence() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const submitLockRef = useRef(false);
 
@@ -279,6 +301,10 @@ export function ReviewOccurrence() {
 
     try {
       const result = await submitOccurrence(data);
+
+      await queryClient.invalidateQueries({
+        queryKey: CITIZEN_OCCURRENCES_QUERY_KEY,
+      });
 
       const generatedReference =
         result.protocol?.trim().toUpperCase() ||
