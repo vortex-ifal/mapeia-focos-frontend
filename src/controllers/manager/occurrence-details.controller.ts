@@ -16,6 +16,7 @@ const statusLabels: Record<string, string> = {
   rejected: "Reprovada",
   accepted: "Validada",
   forwarded_for_inspection: "Encaminhada para vistoria",
+  pending_rescheduling: "Pendente / Reprogramação",
   resolved: "Resolvida",
 };
 
@@ -54,14 +55,19 @@ export function isOccurrenceClosed(status: OperationalStatus): boolean {
 export function canManageOccurrencePriority(
   status: OperationalStatus,
 ): boolean {
-  return status.key === "accepted";
+  return (
+    status.key === "accepted" || status.key === "pending_rescheduling"
+  );
 }
 
 export function canAssignOccurrenceAgent(
   status: OperationalStatus,
   priority: OperationalPriority | null,
 ): boolean {
-  return status.key === "accepted" && priority !== null;
+  return (
+    (status.key === "accepted" || status.key === "pending_rescheduling") &&
+    priority !== null
+  );
 }
 
 export function needsOccurrenceTriage(status: OperationalStatus): boolean {

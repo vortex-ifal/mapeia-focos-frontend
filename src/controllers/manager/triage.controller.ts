@@ -55,6 +55,7 @@ export function getInitialTriagePhase(statusKey: string): TriagePhase {
   if (
     statusKey === "accepted" ||
     statusKey === "forwarded_for_inspection" ||
+    statusKey === "pending_rescheduling" ||
     statusKey === "resolved"
   ) {
     return "validated";

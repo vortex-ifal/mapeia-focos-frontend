@@ -55,6 +55,7 @@ export function resolveStatusConfig(
       };
 
     case "forwarded_for_inspection":
+    case "pending_rescheduling":
     case "accepted":
       return {
         steps: DEFAULT_TIMELINE_STEPS,

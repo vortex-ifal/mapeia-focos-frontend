@@ -10,7 +10,9 @@ import {
   getInspectionOutcomeLabel,
   inspectionDraftKey,
   isInspectionOutcome,
+  isPendingReschedulingOutcome,
   type InspectionDraft,
+  type InspectionOutcome,
 } from "@/controllers/agent/inspection-outcome.controller";
 import { getAuthSession, getAuthToken, mapRoleToUserRole } from "@/controllers/auth.controller";
 import { decodeJwtPayload, type JwtAuthPayload } from "@/utils/jwt.utils";
@@ -80,7 +82,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   const [authorized, setAuthorized] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [submittedOutcome, setSubmittedOutcome] = useState<InspectionOutcome | null>(null);
   const [savingDraft, setSavingDraft] = useState(false);
   const [draftMessage, setDraftMessage] = useState<string | null>(null);
   const [remoteLoading, setRemoteLoading] = useState(true);
@@ -136,9 +138,9 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }, [authorized, occurrenceId]);
 
   useEffect(() => {
-    if (success) return;
-    try { sessionStorage.setItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"), JSON.stringify(draft)); } catch { /* Sem armazenamento disponível. */ }
-  }, [draft, occurrenceId, success]);
+    if (submittedOutcome) return;
+    try { sessionStorage.setItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"), JSON.stringify(draft)); } catch { /* Storage unavailable. */ }
+  }, [draft, occurrenceId, submittedOutcome]);
 
   const occurrenceQuery = useQuery({
     queryKey: ["agent", "occurrence", occurrenceId],
@@ -155,15 +157,20 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   async function conclude() {
-    if (!draft.outcome || !draft.condition.trim() || !draft.actionsTaken.trim() || submitting || success || remoteLoading) return;
+    if (!draft.outcome || !draft.condition.trim() || !draft.actionsTaken.trim() || submitting || submittedOutcome || remoteLoading) return;
     setError(null);
     setSubmitting(true);
     try {
+      const completedOutcome = draft.outcome;
       await submitInspectionOutcome(occurrenceId, draft);
       sessionStorage.removeItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
       clearLocalInspectionDraft(occurrenceId);
-      await queryClient.invalidateQueries({ queryKey: ["agent"] });
-      setSuccess(true);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["agent"] }),
+        queryClient.invalidateQueries({ queryKey: ["occurrences"] }),
+        queryClient.invalidateQueries({ queryKey: ["manager", "occurrence", occurrenceId] }),
+      ]);
+      setSubmittedOutcome(completedOutcome);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Falha ao enviar a vistoria.");
     } finally {
@@ -187,16 +194,35 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   if (!authorized) return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
-  if (success) return (
-    <main className="min-h-dvh bg-[#FBF8F2] px-[18px] py-8 text-[#171717]">
-      <div className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5">
-        <CircleCheck className="text-[#137333]" size={28} />
-        <h1 className="mt-3 text-[20px] font-bold">Vistoria concluída</h1>
-        <p className="mt-2 text-[13px] text-[#716B67]">Os dados foram recebidos pela API.</p>
-        <Link href="/dia-em-campo/prioridades" className={`${primary} mt-5`}>Voltar às prioridades</Link>
-      </div>
-    </main>
-  );
+  if (submittedOutcome) {
+    const isPendingOutcome = isPendingReschedulingOutcome(submittedOutcome);
+    const outcomeLabel = getInspectionOutcomeLabel(submittedOutcome);
+    const title = isPendingOutcome
+      ? "Pendência registrada"
+      : submittedOutcome === "focus_eliminated"
+        ? "Vistoria concluída"
+        : "Vistoria registrada";
+    const description = isPendingOutcome
+      ? `Motivo "${outcomeLabel}" salvo. A ocorrência foi devolvida à gestão com status Pendente / Reprogramação para novo agendamento.`
+      : submittedOutcome === "focus_eliminated"
+        ? "Foco eliminado registrado. A ocorrência foi atualizada para Resolvida."
+        : "Aplicação de larvicida registrada com sucesso na API.";
+
+    return (
+      <main className="min-h-dvh bg-[#FBF8F2] px-[18px] py-8 text-[#171717]">
+        <div className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5">
+          {isPendingOutcome ? (
+            <TriangleAlert className="text-[#9A6510]" size={28} aria-hidden="true" />
+          ) : (
+            <CircleCheck className="text-[#137333]" size={28} aria-hidden="true" />
+          )}
+          <h1 className="mt-3 text-[20px] font-bold">{title}</h1>
+          <p className="mt-2 text-[13px] leading-[18px] text-[#716B67]">{description}</p>
+          <Link href="/dia-em-campo/prioridades" className={`${primary} mt-5`}>Voltar às prioridades</Link>
+        </div>
+      </main>
+    );
+  }
 
   const selected = INSPECTION_OUTCOMES.find((item) => item.value === draft.outcome);
   const address = occurrenceQuery.data ? getLocationDetails(occurrenceQuery.data) : null;
@@ -214,7 +240,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
           <h2 className="text-[14px] font-bold text-[#716B67]">Visita não concluída ou requer nova ação</h2>
           {INSPECTION_OUTCOMES.filter((item) => item.group === "pending").map((item) => <OutcomeOption key={item.value} item={item} checked={draft.outcome === item.value} onSelect={() => setDraft({ ...draft, outcome: item.value })} />)}
           <button type="button" disabled={!draft.outcome} className={primary} onClick={() => setStage(2)}>Continuar</button>
-          <p className="text-[12px] text-[#716B67]">Desfechos compatíveis com a API de vistorias. Apenas &quot;Foco eliminado&quot; poderá resolver automaticamente a ocorrência.</p>
+          <p className="text-[12px] text-[#716B67]">Apenas &quot;Foco eliminado&quot; encerra a ocorrência como resolvida. Os desfechos de impedimento devolvem a ocorrência à gestão para reprogramação.</p>
         </>}
 
         {stage === 2 && <>

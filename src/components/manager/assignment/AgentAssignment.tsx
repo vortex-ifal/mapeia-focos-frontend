@@ -318,7 +318,7 @@ export function AgentAssignment() {
                   : !assignment &&
                     !assignmentAllowed &&
                     occurrence.status.key !== "forwarded_for_inspection"
-                    ? "A ocorrência precisa estar validada e possuir prioridade antes da atribuição."
+                    ? "A ocorrência precisa estar validada ou pendente de reprogramação e possuir prioridade antes da atribuição."
                     : mutationError
               }
               onSelect={handleSelectAgent}

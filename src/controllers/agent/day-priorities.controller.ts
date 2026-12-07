@@ -45,6 +45,11 @@ const agentStatusPresentation: Record<string, AgentStatusPresentation> = {
     actionLabel: "Realizar vistoria",
   },
 
+  pending_rescheduling: {
+    statusLabel: "Pendente / Reprogramação",
+    actionLabel: "Aguardando reprogramação",
+  },
+
   resolved: {
     statusLabel: "Concluída",
     actionLabel: "Nenhuma ação pendente",

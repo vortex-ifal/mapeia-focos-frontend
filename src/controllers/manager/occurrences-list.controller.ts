@@ -22,6 +22,10 @@ export function getOccurrenceStatusLabel(
     return "Validada";
   }
 
+  if (statusKey === "pending_rescheduling") {
+    return "Pendente / Reprogramação";
+  }
+
   return statusName;
 }
 

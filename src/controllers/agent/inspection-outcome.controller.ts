@@ -4,6 +4,7 @@ export const INSPECTION_OUTCOMES = [
   { value: "property_closed", label: "Imóvel fechado", group: "pending", icon: "alert" },
   { value: "resident_refused", label: "Acesso recusado", group: "pending", icon: "alert" },
   { value: "abandoned_property", label: "Imóvel abandonado", group: "pending", icon: "alert" },
+  { value: "return_required", label: "Retorno necessário", group: "pending", icon: "alert" },
 ] as const;
 
 export type InspectionOutcome = (typeof INSPECTION_OUTCOMES)[number]["value"];
@@ -17,6 +18,18 @@ export type InspectionDraft = {
 
 export function isInspectionOutcome(value: unknown): value is InspectionOutcome {
   return INSPECTION_OUTCOMES.some((item) => item.value === value);
+}
+
+export function isPendingReschedulingOutcome(
+  value: InspectionOutcome | null | undefined,
+): boolean {
+  if (!value) {
+    return false;
+  }
+
+  return INSPECTION_OUTCOMES.some(
+    (item) => item.value === value && item.group === "pending",
+  );
 }
 
 export function getInspectionOutcomeLabel(value: InspectionOutcome): string {

@@ -35,6 +35,7 @@ export type OccurrenceStatusKey =
   | "under_review"
   | "accepted"
   | "forwarded_for_inspection"
+  | "pending_rescheduling"
   | "resolved"
   | "rejected";
 

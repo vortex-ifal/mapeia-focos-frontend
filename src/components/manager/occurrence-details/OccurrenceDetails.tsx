@@ -219,6 +219,10 @@ function OccurrenceMainPanel({
   onHistoryRetry,
 }: OccurrenceMainPanelProps) {
   const statusLabel = getOccurrenceStatusLabel(occurrence.status);
+  const statusBadgeClassName =
+    occurrence.status.key === "pending_rescheduling"
+      ? "bg-[#FAEBC8] text-[#9A6510]"
+      : undefined;
 
   const locationContext = getLocationContext(
     occurrence.address,
@@ -280,7 +284,7 @@ function OccurrenceMainPanel({
           </span>
         )}
 
-        <StatusBadge label={statusLabel} />
+        <StatusBadge label={statusLabel} className={statusBadgeClassName} />
         {occurrence.isArchived ? (
           <span className="inline-flex h-9 items-center rounded-full border border-[#D2CBC5] bg-[#F4EFE6] px-3 text-[12px] font-semibold text-[#584A57]">Arquivada</span>
         ) : null}
@@ -471,6 +475,10 @@ type OperationalDetailsPanelProps = {
 
 function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
   const statusLabel = getOccurrenceStatusLabel(occurrence.status);
+  const statusBadgeClassName =
+    occurrence.status.key === "pending_rescheduling"
+      ? "bg-[#FAEBC8] text-[#9A6510]"
+      : undefined;
 
   const priorityLabel = getOccurrencePriorityLabel(occurrence.priority);
 
@@ -488,6 +496,11 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
   const priorityActionLabel = occurrence.priority
     ? "Editar prioridade"
     : "Definir prioridade";
+
+  const assignActionLabel =
+    occurrence.status.key === "pending_rescheduling"
+      ? "Reatribuir agente"
+      : "Atribuir agente";
 
   return (
     <aside
@@ -574,7 +587,12 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
       >
         <OperationalRow
           label="Status atual"
-          value={<StatusBadge label={statusLabel} />}
+          value={
+            <StatusBadge
+              label={statusLabel}
+              className={statusBadgeClassName}
+            />
+          }
         />
 
         <OperationalDivider />
@@ -753,10 +771,10 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 focus-visible:ring-offset-2
               "
             >
-              Atribuir agente
+              {assignActionLabel}
             </Link>
           ) : (
-            <DisabledActionButton>Atribuir agente</DisabledActionButton>
+            <DisabledActionButton>{assignActionLabel}</DisabledActionButton>
           )}
 
           <OccurrenceArchiveAction

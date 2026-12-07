@@ -45,10 +45,20 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
         {occurrence.displayCode}
       </p>
 
-      {occurrence.isArchived ? (
-        <span className="mt-[7px] inline-flex items-center rounded-full border border-[#D2CBC5] bg-[#F4EFE6] px-3 py-1 text-[11px] font-bold text-[#584A57]">
-          Arquivada
-        </span>
+      {occurrence.isArchived ||
+      occurrence.status.key === "pending_rescheduling" ? (
+        <div className="mt-[7px] flex flex-wrap gap-1.5">
+          {occurrence.status.key === "pending_rescheduling" ? (
+            <span className="inline-flex items-center rounded-full bg-[#FAEBC8] px-3 py-1 text-[11px] font-bold text-[#9A6510]">
+              Pendente / Reprogramação
+            </span>
+          ) : null}
+          {occurrence.isArchived ? (
+            <span className="inline-flex items-center rounded-full border border-[#D2CBC5] bg-[#F4EFE6] px-3 py-1 text-[11px] font-bold text-[#584A57]">
+              Arquivada
+            </span>
+          ) : null}
+        </div>
       ) : null}
 
       <p

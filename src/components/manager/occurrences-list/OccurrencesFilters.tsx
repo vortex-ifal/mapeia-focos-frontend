@@ -130,6 +130,10 @@ export function OccurrencesFilters({
           Encaminhada para vistoria
         </option>
 
+        <option value="pending_rescheduling">
+          Pendente / Reprogramação
+        </option>
+
         <option value="resolved">Resolvida</option>
       </select>
 
