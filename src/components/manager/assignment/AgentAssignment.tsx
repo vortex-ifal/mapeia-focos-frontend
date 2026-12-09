@@ -105,7 +105,15 @@ export function AgentAssignment() {
       });
 
       void queryClient.invalidateQueries({
-        queryKey: ["occurrences"],
+        queryKey: ["manager", "occurrences", "all"],
+      });
+
+      void queryClient.invalidateQueries({
+        queryKey: ["assignment", "agents"],
+      });
+
+      void queryClient.invalidateQueries({
+        queryKey: ["priority", "occurrence", occurrenceId],
       });
 
       toast.success("Agente atribuído com sucesso.");
@@ -265,7 +273,9 @@ export function AgentAssignment() {
                 tracking-[-0.6px]
               "
             >
-              Atribuir agente
+              {occurrence.status.key === "pending_rescheduling"
+                ? "Reatribuir agente"
+                : "Atribuir agente"}
             </h1>
           </div>
         </header>
@@ -310,6 +320,11 @@ export function AgentAssignment() {
               loading={agentsQuery.isPending}
               saving={assignmentMutation.isPending}
               disabled={!assignmentAllowed}
+              submitLabel={
+                occurrence.status.key === "pending_rescheduling"
+                  ? "Reatribuir agente"
+                  : "Atribuir agente"
+              }
               errorMessage={
                 agentsQuery.isError
                   ? agentsQuery.error instanceof Error
@@ -318,7 +333,7 @@ export function AgentAssignment() {
                   : !assignment &&
                     !assignmentAllowed &&
                     occurrence.status.key !== "forwarded_for_inspection"
-                    ? "A ocorrência precisa estar validada e possuir prioridade antes da atribuição."
+                    ? "A ocorrência precisa estar validada ou pendente de reprogramação e possuir prioridade antes da atribuição."
                     : mutationError
               }
               onSelect={handleSelectAgent}

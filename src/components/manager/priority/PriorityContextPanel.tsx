@@ -35,7 +35,14 @@ export function PriorityContextPanel({
       </h2>
 
       <div className="mt-[10px]">
-        <StatusBadge label={getPriorityStatusLabel(occurrence)} />
+        <StatusBadge
+          label={getPriorityStatusLabel(occurrence)}
+          className={
+            occurrence.status.key === "pending_rescheduling"
+              ? "bg-[#FAEBC8] text-[#9A6510]"
+              : undefined
+          }
+        />
       </div>
 
       <p

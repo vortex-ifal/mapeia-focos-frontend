@@ -29,7 +29,8 @@ export function mapTriageQueueToOperationalOccurrences(
     longitude: item.longitude,
     createdAt: item.createdAt,
     waitingMinutes: calculateWaitingMinutes(item.createdAt),
-    nextAction: null,
+    nextAction:
+      item.status.key === "pending_rescheduling" ? "reprogramação" : null,
     priority: item.priority,
     status: item.status,
     mapPosition: null,
@@ -78,4 +79,43 @@ export function getHumanTriagePath(occurrenceId: string): string {
   return `/central-operacional/triagem?occurrenceId=${encodeURIComponent(
     occurrenceId,
   )}`;
+}
+
+export type OperationalPrimaryAction = {
+  href: string;
+  label: string;
+  sectionTitle: string;
+  sectionDescription: string;
+};
+
+export function getOperationalPrimaryAction(
+  occurrence: OperationalOccurrence,
+): OperationalPrimaryAction {
+  if (occurrence.status.key === "pending_rescheduling") {
+    const encodedId = encodeURIComponent(occurrence.id);
+    if (occurrence.priority !== null) {
+      return {
+        href: `/central-operacional/atribuicao?occurrenceId=${encodedId}`,
+        label: "Reatribuir agente",
+        sectionTitle: "Reprogramação",
+        sectionDescription:
+          "Vistoria anterior encerrada com impedimento. Reatribua a ocorrência para uma nova visita.",
+      };
+    }
+
+    return {
+      href: `/central-operacional/ocorrencias/${encodedId}`,
+      label: "Ver detalhes",
+      sectionTitle: "Reprogramação",
+      sectionDescription:
+        "Vistoria anterior encerrada com impedimento. Revise os detalhes para definir prioridade e reprogramar.",
+    };
+  }
+
+  return {
+    href: getHumanTriagePath(occurrence.id),
+    label: "Revisar ocorrência",
+    sectionTitle: "Triagem",
+    sectionDescription: "Localização e status disponíveis para revisão.",
+  };
 }

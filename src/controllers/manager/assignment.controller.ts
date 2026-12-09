@@ -114,7 +114,11 @@ export function getOccurrenceAssignmentContext(
 }
 
 export function canAssignOccurrence(occurrence: AssignmentOccurrence): boolean {
-  return occurrence.status.key === "accepted" && occurrence.priority !== null;
+  return (
+    (occurrence.status.key === "accepted" ||
+      occurrence.status.key === "pending_rescheduling") &&
+    occurrence.priority !== null
+  );
 }
 
 export function formatAssignedElapsed(assignedAt: number): string {

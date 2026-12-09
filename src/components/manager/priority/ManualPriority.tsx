@@ -277,7 +277,7 @@ export function ManualPriority() {
               disabled={!priorityAllowed}
               errorMessage={
                 !priorityAllowed
-                  ? "A prioridade só pode ser definida para uma ocorrência validada."
+                  ? "A prioridade só pode ser definida para ocorrências validadas ou pendentes de reprogramação."
                   : mutationError
               }
               onSelect={handleSelectPriority}

@@ -43,6 +43,10 @@ const statusPresentations: Record<string, BadgePresentation> = {
     label: "Pronta para vistoria",
     className: "bg-[#EEE8ED] text-[#584A57]",
   },
+  pending_rescheduling: {
+    label: "Pendente / Reprogramação",
+    className: "bg-[#FAEBC8] text-[#9A6510]",
+  },
   under_review: {
     label: "Em análise",
     className: "bg-[#EEE8ED] text-[#584A57]",

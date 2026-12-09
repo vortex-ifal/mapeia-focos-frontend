@@ -30,12 +30,19 @@ export function getPriorityLabel(priority: OperationalPriority): string {
 export function canDefineOccurrencePriority(
   occurrence: PriorityOccurrence,
 ): boolean {
-  return occurrence.status.key === "accepted";
+  return (
+    occurrence.status.key === "accepted" ||
+    occurrence.status.key === "pending_rescheduling"
+  );
 }
 
 export function getPriorityStatusLabel(occurrence: PriorityOccurrence): string {
   if (occurrence.status.key === "accepted") {
     return "Validada";
+  }
+
+  if (occurrence.status.key === "pending_rescheduling") {
+    return "Pendente / Reprogramação";
   }
 
   return occurrence.status.name;

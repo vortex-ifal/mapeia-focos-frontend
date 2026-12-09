@@ -8,11 +8,17 @@ import type { OperationalOccurrence } from "@/types/operations";
 type OccurrenceContextPanelProps = {
   occurrence: OperationalOccurrence | null;
   reviewHref: string | null;
+  actionLabel?: string;
+  sectionTitle?: string;
+  sectionDescription?: string;
 };
 
 export function OccurrenceContextPanel({
   occurrence,
   reviewHref,
+  actionLabel = "Revisar ocorrência",
+  sectionTitle = "Triagem",
+  sectionDescription = "Localização e status disponíveis para revisão.",
 }: OccurrenceContextPanelProps) {
   if (!occurrence) {
     return (
@@ -127,7 +133,18 @@ export function OccurrenceContextPanel({
             <PriorityBadge value={occurrence.priority} />
           ) : null}
 
-          <StatusBadge label={occurrence.status.name} />
+          <StatusBadge
+            label={
+              occurrence.status.key === "pending_rescheduling"
+                ? "Pendente / Reprogramação"
+                : occurrence.status.name
+            }
+            className={
+              occurrence.status.key === "pending_rescheduling"
+                ? "bg-[#FAEBC8] text-[#9A6510]"
+                : undefined
+            }
+          />
         </div>
 
         <LocationSummary
@@ -193,7 +210,7 @@ export function OccurrenceContextPanel({
             text-[#171717]
           "
         >
-          Triagem
+          {sectionTitle}
         </h3>
 
         <p
@@ -204,7 +221,7 @@ export function OccurrenceContextPanel({
             text-[#716B67]
           "
         >
-          Localização e status disponíveis para revisão.
+          {sectionDescription}
         </p>
       </div>
 
@@ -217,7 +234,7 @@ export function OccurrenceContextPanel({
             shrink-0
           "
         >
-          Revisar ocorrência
+          {actionLabel}
         </Button>
       ) : null}
     </aside>

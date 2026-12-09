@@ -106,13 +106,26 @@ export function mapDashboardNextPriority(
       ? rawNextPriority.protocol
       : `#${rawNextPriority.protocol.toUpperCase()}`);
 
-  const statusName =
-    rawNextPriority.statusName ??
-    (typeof rawNextPriority.status === "object" && rawNextPriority.status !== null
-      ? rawNextPriority.status.name
+  const statusKey =
+    typeof rawNextPriority.status === "object" && rawNextPriority.status !== null
+      ? rawNextPriority.status.key
       : typeof rawNextPriority.status === "string"
         ? rawNextPriority.status
-        : "Validada");
+        : null;
+
+  const statusName =
+    rawNextPriority.statusName ??
+    (statusKey === "pending_rescheduling"
+      ? "Pendente / Reprogramação"
+      : typeof rawNextPriority.status === "object" &&
+          rawNextPriority.status !== null
+        ? rawNextPriority.status.name
+        : typeof rawNextPriority.status === "string"
+          ? rawNextPriority.status
+          : "Validada");
+
+  const defaultNextAction =
+    statusKey === "pending_rescheduling" ? "reprogramação" : "vistoria";
 
   const neighborhood =
     rawNextPriority.neighborhood && rawNextPriority.neighborhood.trim() !== ""
@@ -135,7 +148,7 @@ export function mapDashboardNextPriority(
     statusName,
     neighborhood,
     waitingMinutes,
-    nextAction: rawNextPriority.nextAction ?? "vistoria",
+    nextAction: rawNextPriority.nextAction ?? defaultNextAction,
     priority: rawNextPriority.priority ?? null,
   };
 }
