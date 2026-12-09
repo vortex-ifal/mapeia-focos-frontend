@@ -17,7 +17,11 @@ import {
 import { getAuthSession, getAuthToken, mapRoleToUserRole } from "@/controllers/auth.controller";
 import { decodeJwtPayload, type JwtAuthPayload } from "@/utils/jwt.utils";
 import { useRouter } from "next/navigation";
-import { getLocationDetails } from "@/controllers/agent/agent-occurrence-details.controller";
+import {
+  canStartInspection,
+  getAgentOccurrenceDetailsPath,
+  getLocationDetails,
+} from "@/controllers/agent/agent-occurrence-details.controller";
 import {
   clearLocalInspectionDraft,
   getLocalInspectionDraft,
@@ -167,8 +171,10 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
       clearLocalInspectionDraft(occurrenceId);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["agent"] }),
-        queryClient.invalidateQueries({ queryKey: ["occurrences"] }),
-        queryClient.invalidateQueries({ queryKey: ["manager", "occurrence", occurrenceId] }),
+        queryClient.invalidateQueries({ queryKey: ["manager"] }),
+        queryClient.invalidateQueries({ queryKey: ["operations"] }),
+        queryClient.invalidateQueries({ queryKey: ["assignment", "occurrence", occurrenceId] }),
+        queryClient.invalidateQueries({ queryKey: ["priority", "occurrence", occurrenceId] }),
       ]);
       setSubmittedOutcome(completedOutcome);
     } catch (reason) {
@@ -224,9 +230,41 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     );
   }
 
+  const canInspect = occurrenceQuery.data
+    ? canStartInspection(occurrenceQuery.data.status)
+    : true;
+  const occurrenceDetailsPath = getAgentOccurrenceDetailsPath(occurrenceId);
   const selected = INSPECTION_OUTCOMES.find((item) => item.value === draft.outcome);
   const address = occurrenceQuery.data ? getLocationDetails(occurrenceQuery.data) : null;
   const photos = draft.media ?? [];
+
+  if (occurrenceQuery.data && !canInspect) {
+    return (
+      <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+        <div className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col gap-[14px] px-[18px] pb-[22px] pt-[18px] max-[360px]:px-4">
+          <Header title="Desfecho da vistoria" onBack={() => router.push(occurrenceDetailsPath)} />
+          <div
+            role="alert"
+            className="rounded-[14px] border border-[#E9E0D4] bg-white p-5"
+          >
+            <h2 className="text-[15px] font-bold text-[#171717]">
+              Vistoria indisponível
+            </h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#716B67]">
+              O desfecho só pode ser registrado quando a ocorrência estiver
+              encaminhada para vistoria.
+            </p>
+            <Link
+              href={occurrenceDetailsPath}
+              className={`${secondary} mt-4 no-underline`}
+            >
+              Voltar aos detalhes
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">

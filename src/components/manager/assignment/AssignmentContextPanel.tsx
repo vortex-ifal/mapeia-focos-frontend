@@ -1,3 +1,4 @@
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
   formatAssignedElapsed,
   getOccurrenceAssignmentContext,
@@ -40,6 +41,15 @@ export function AssignmentContextPanel({
       >
         {occurrence.displayCode}
       </h2>
+
+      {occurrence.status.key === "pending_rescheduling" ? (
+        <div className="mt-[10px]">
+          <StatusBadge
+            label="Pendente / Reprogramação"
+            className="bg-[#FAEBC8] text-[#9A6510]"
+          />
+        </div>
+      ) : null}
 
       <div
         className="

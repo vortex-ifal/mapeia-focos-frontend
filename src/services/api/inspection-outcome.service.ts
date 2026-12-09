@@ -1,8 +1,33 @@
+import { z } from "zod";
+
 import { buildApiUrl, getAuthHeaders } from "@/services/api/api.config";
 import type {
   InspectionDraft,
   InspectionOutcome,
 } from "@/controllers/agent/inspection-outcome.controller";
+
+const inspectionOutcomeSchema = z.enum([
+  "focus_eliminated",
+  "larvicide_applied",
+  "property_closed",
+  "resident_refused",
+  "abandoned_property",
+  "return_required",
+]);
+
+const inspectionApiResponseSchema = z.object({
+  id: z.string(),
+  occurrenceId: z.string(),
+  agentId: z.string(),
+  status: z.enum(["draft", "completed"]),
+  condition: z.string().nullable(),
+  actionsTaken: z.string().nullable(),
+  notes: z.string().nullable(),
+  result: inspectionOutcomeSchema.nullable(),
+  inspectedAt: z.string(),
+});
+
+const inspectionApiListResponseSchema = z.array(inspectionApiResponseSchema);
 
 export type InspectionApiResponse = {
   id: string;
@@ -33,10 +58,31 @@ function inspectionEndpoints(occurrenceId: string) {
   };
 }
 
+async function extractApiMessage(response: Response): Promise<string | null> {
+  try {
+    const body = (await response.json()) as { message?: string | string[] };
+    if (body?.message) {
+      return Array.isArray(body.message)
+        ? body.message.join(", ")
+        : String(body.message);
+    }
+  } catch {
+    // Response body may be empty or non-JSON.
+  }
+
+  return null;
+}
+
 async function readError(response: Response): Promise<never> {
   if (response.status === 401) {
     throw new Error("Sessão expirada. Entre novamente.");
   }
+
+  const apiMessage = await extractApiMessage(response);
+  if (apiMessage) {
+    throw new Error(apiMessage);
+  }
+
   if (response.status === 403) {
     throw new Error("A ocorrência não está atribuída a este agente.");
   }
@@ -46,7 +92,49 @@ async function readError(response: Response): Promise<never> {
   if (response.status === 409) {
     throw new Error("Esta ocorrência não está disponível para vistoria.");
   }
-  throw new Error(`Não foi possível processar a vistoria (HTTP ${response.status}).`);
+  throw new Error(
+    `Não foi possível processar a vistoria (HTTP ${response.status}).`,
+  );
+}
+
+async function parseInspectionResponse(
+  response: Response,
+): Promise<InspectionApiResponse> {
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("A API retornou uma resposta inválida para a vistoria.");
+  }
+
+  const parsed = inspectionApiResponseSchema.safeParse(payload);
+  if (!parsed.success) {
+    throw new Error(
+      "A API retornou os dados da vistoria em formato inesperado.",
+    );
+  }
+
+  return parsed.data;
+}
+
+async function parseInspectionListResponse(
+  response: Response,
+): Promise<InspectionApiResponse[]> {
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("A API retornou uma lista de vistorias inválida.");
+  }
+
+  const parsed = inspectionApiListResponseSchema.safeParse(payload);
+  if (!parsed.success) {
+    throw new Error(
+      "A API retornou a lista de vistorias em formato inesperado.",
+    );
+  }
+
+  return parsed.data;
 }
 
 function inspectionHeaders(json = false): Record<string, string> {
@@ -66,7 +154,7 @@ export async function getInspectionDraft(
   });
   if (response.status === 404) return null;
   if (!response.ok) return readError(response);
-  return response.json() as Promise<InspectionApiResponse>;
+  return parseInspectionResponse(response);
 }
 
 export async function saveInspectionDraft(
@@ -83,7 +171,7 @@ export async function saveInspectionDraft(
     }),
   });
   if (!response.ok) return readError(response);
-  return response.json() as Promise<InspectionApiResponse>;
+  return parseInspectionResponse(response);
 }
 
 export async function submitInspectionOutcome(
@@ -114,7 +202,7 @@ export async function submitInspectionOutcome(
     }),
   });
   if (!response.ok) return readError(response);
-  return response.json() as Promise<InspectionApiResponse>;
+  return parseInspectionResponse(response);
 }
 
 /** Lista as vistorias já registradas para uma ocorrência. */
@@ -127,5 +215,5 @@ export async function listOccurrenceInspections(
     cache: "no-store",
   });
   if (!response.ok) return readError(response);
-  return response.json() as Promise<InspectionApiResponse[]>;
+  return parseInspectionListResponse(response);
 }

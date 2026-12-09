@@ -9,9 +9,9 @@ import { OccurrenceContextPanel } from "@/components/manager/operations/Occurren
 import { OperationalMap } from "@/components/manager/operations/OperationalMap";
 import { OperationsQueue } from "@/components/manager/operations/OperationsQueue";
 import {
-  getHumanTriagePath,
   getInitialSelectedOccurrenceId,
   getOperationalOccurrenceById,
+  getOperationalPrimaryAction,
   mapTriageQueueToOperationalOccurrences,
 } from "@/controllers/manager/operations.controller";
 import { getTriageQueue } from "@/services/api/operations.service";
@@ -49,8 +49,8 @@ export function OperationsDashboard() {
     selectedOccurrenceId,
   );
 
-  const reviewHref = selectedOccurrence
-    ? getHumanTriagePath(selectedOccurrence.id)
+  const primaryAction = selectedOccurrence
+    ? getOperationalPrimaryAction(selectedOccurrence)
     : null;
 
   const errorMessage =
@@ -161,7 +161,10 @@ export function OperationsDashboard() {
             >
               <OccurrenceContextPanel
                 occurrence={selectedOccurrence}
-                reviewHref={reviewHref}
+                reviewHref={primaryAction?.href ?? null}
+                actionLabel={primaryAction?.label}
+                sectionTitle={primaryAction?.sectionTitle}
+                sectionDescription={primaryAction?.sectionDescription}
               />
             </div>
           </div>

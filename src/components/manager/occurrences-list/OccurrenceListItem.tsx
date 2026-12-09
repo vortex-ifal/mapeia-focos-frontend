@@ -11,10 +11,13 @@ type OccurrenceListItemProps = {
 };
 
 export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
+  const isPendingRescheduling =
+    occurrence.status.key === "pending_rescheduling";
+
   return (
     <Link
       href={getOccurrenceDetailsPath(occurrence.id)}
-      aria-label={`${occurrence.displayCode}${occurrence.isArchived ? ", arquivada" : ""}: abrir detalhes`}
+      aria-label={`${occurrence.displayCode}${isPendingRescheduling ? ", pendente de reprogramação" : ""}${occurrence.isArchived ? ", arquivada" : ""}: abrir detalhes`}
       className="
         block
         h-auto
@@ -45,10 +48,9 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
         {occurrence.displayCode}
       </p>
 
-      {occurrence.isArchived ||
-      occurrence.status.key === "pending_rescheduling" ? (
+      {occurrence.isArchived || isPendingRescheduling ? (
         <div className="mt-[7px] flex flex-wrap gap-1.5">
-          {occurrence.status.key === "pending_rescheduling" ? (
+          {isPendingRescheduling ? (
             <span className="inline-flex items-center rounded-full bg-[#FAEBC8] px-3 py-1 text-[11px] font-bold text-[#9A6510]">
               Pendente / Reprogramação
             </span>
@@ -69,9 +71,9 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
           text-[#171717]
         "
       >
-        {occurrence.statusLabel}
-        {" · "}
-        {occurrence.region}
+        {isPendingRescheduling
+          ? occurrence.region
+          : `${occurrence.statusLabel} · ${occurrence.region}`}
       </p>
 
       <p

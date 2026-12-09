@@ -11,6 +11,7 @@ type AssignmentActionPanelProps = {
   saving: boolean;
   errorMessage: string | null;
   disabled?: boolean;
+  submitLabel?: string;
   onSelect: (agentId: string) => void;
   onSubmit: () => void;
   onRetry: () => void;
@@ -24,6 +25,7 @@ export function AssignmentActionPanel({
   saving,
   errorMessage,
   disabled = false,
+  submitLabel = "Atribuir agente",
   onSelect,
   onSubmit,
   onRetry,
@@ -131,7 +133,7 @@ export function AssignmentActionPanel({
             w-[220px]
           "
         >
-          Atribuir agente
+          {submitLabel}
         </Button>
       ) : null}
 

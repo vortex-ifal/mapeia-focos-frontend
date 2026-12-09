@@ -35,14 +35,19 @@ type GetTriageQueueParams = {
   pageSize?: number;
 };
 
-export async function getTriageQueue({
-  page = 1,
-  pageSize = 50,
-}: GetTriageQueueParams = {}): Promise<TriageQueueResponse> {
+async function fetchOccurrencesByStatus({
+  page,
+  pageSize,
+  statusKey,
+}: {
+  page: number;
+  pageSize: number;
+  statusKey: "registered" | "pending_rescheduling";
+}): Promise<TriageQueueResponse> {
   const searchParams = new URLSearchParams({
     page: String(page),
     pageSize: String(pageSize),
-    statusKey: "registered",
+    statusKey,
   });
 
   const endpoint = `${buildApiUrl("occurrences")}?${searchParams.toString()}`;
@@ -87,4 +92,45 @@ export async function getTriageQueue({
   }
 
   return parsedResponse.data;
+}
+
+export async function getTriageQueue({
+  page = 1,
+  pageSize = 50,
+}: GetTriageQueueParams = {}): Promise<TriageQueueResponse> {
+  const [pendingRescheduling, registered] = await Promise.all([
+    fetchOccurrencesByStatus({
+      page,
+      pageSize,
+      statusKey: "pending_rescheduling",
+    }),
+    fetchOccurrencesByStatus({
+      page,
+      pageSize,
+      statusKey: "registered",
+    }),
+  ]);
+
+  const seenIds = new Set<string>();
+  const mergedData = [
+    ...pendingRescheduling.data,
+    ...registered.data,
+  ].filter((item) => {
+    if (seenIds.has(item.id)) {
+      return false;
+    }
+
+    seenIds.add(item.id);
+    return true;
+  });
+
+  const total = pendingRescheduling.total + registered.total;
+
+  return {
+    data: mergedData,
+    page,
+    pageSize,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / pageSize)),
+  };
 }
