@@ -29,9 +29,9 @@ import {
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
 import {
   saveDraftOffline, readDraftOffline, deleteDraftOffline, markDraftSynced,
-  enqueueInspection, listQueuedInspections,
+  enqueueInspection, listQueuedInspections, removeQueuedInspection,
 } from "@/services/offline/agent-offline.db";
-import { registerSyncRequest } from "@/services/offline/inspection-sync";
+import { registerSyncRequest, syncPendingInspections } from "@/services/offline/inspection-sync";
 import { getInspectionDraft, saveInspectionDraft, submitInspectionOutcome } from "@/services/api/inspection-outcome.service";
 
 function hasActiveAgentSession(): boolean {
@@ -93,6 +93,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   const [error, setError] = useState<string | null>(null);
   const [submittedOutcome, setSubmittedOutcome] = useState<InspectionOutcome | null>(null);
   const [queuedOffline, setQueuedOffline] = useState(false);
+  const [syncingQueued, setSyncingQueued] = useState(false);
   const [draftHydrated, setDraftHydrated] = useState(false);
   const [savingDraft, setSavingDraft] = useState(false);
   const [draftMessage, setDraftMessage] = useState<string | null>(null);
@@ -138,6 +139,18 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     }).catch(()=>{});
     return ()=>{cancelled=true;};
   },[authorized,occurrenceId]);
+
+  useEffect(() => {
+    const onSynced=(event:Event)=>{
+      if(!(event instanceof CustomEvent) || event.detail?.occurrenceId!==occurrenceId)return;
+      setQueuedOffline(false);
+      setSubmittedOutcome(draft.outcome);
+      void queryClient.invalidateQueries({queryKey:["agent"]});
+      void queryClient.invalidateQueries({queryKey:["manager"]});
+    };
+    window.addEventListener("mapeia-inspection-synced",onSynced);
+    return ()=>window.removeEventListener("mapeia-inspection-synced",onSynced);
+  },[occurrenceId,draft.outcome,queryClient]);
 
   useEffect(() => {
     if (!authorized) return;
@@ -193,22 +206,32 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   async function conclude() {
-    if (!draft.outcome || !draft.condition.trim() || !draft.actionsTaken.trim() || submitting || submittedOutcome || queuedOffline || remoteLoading) return;
+    if (!draft.outcome || !draft.condition.trim() || draft.condition.trim().length > 100 || !draft.actionsTaken.trim() || submitting || submittedOutcome || queuedOffline || remoteLoading) return;
     setError(null);
     setSubmitting(true);
     try {
       const completedOutcome = draft.outcome;
       const agentId=getAuthSession()?.id;
       if(!agentId)throw new Error("Faça login como agente antes de registrar.");
+      // Persist the immutable completion and timestamp before attempting the API.
+      const job=await enqueueInspection(agentId,occurrenceId,draft);
       if(!navigator.onLine){
-        await saveDraftOffline(agentId,occurrenceId,draft);
-        await enqueueInspection(agentId,occurrenceId,draft);
         await markDraftSynced(agentId,occurrenceId);
         void registerSyncRequest().catch(()=>{});
         setQueuedOffline(true);
         return;
       }
-      await submitInspectionOutcome(occurrenceId, draft);
+      try {
+        await submitInspectionOutcome(occurrenceId,draft,{
+          clientRequestId:job.id,performedAt:job.performedAt,
+        });
+      } catch (reason) {
+        // Any failed request remains durable; a lost response is safe to retry.
+        setQueuedOffline(true);
+        void registerSyncRequest().catch(()=>{});
+        throw reason;
+      }
+      await removeQueuedInspection(job);
       sessionStorage.removeItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
       clearLocalInspectionDraft(occurrenceId);
       await deleteDraftOffline(agentId,occurrenceId);
@@ -259,9 +282,13 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
           <h1 className="mt-3 text-[20px] font-bold">Aguardando sincronização</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#716B67]">
             A vistoria está guardada no dispositivo, mas ainda não foi registrada na API.
-            O envio final depende de idempotência e data de realização no Back-end.
+            O envio acontece automaticamente quando a internet e a sessão do agente estiverem disponíveis.
           </p>
-          <Link href="/dia-em-campo" className={`${primary} mt-5`}>Voltar ao dia em campo</Link>
+          <button type="button" className={`${primary} mt-4`} disabled={syncingQueued}
+            onClick={async()=>{setSyncingQueued(true);try{await syncPendingInspections();const agentId=getAuthSession()?.id;if(agentId){const jobs=await listQueuedInspections(agentId);if(!jobs.some(job=>job.occurrenceId===occurrenceId)){setQueuedOffline(false);setSubmittedOutcome(draft.outcome);await queryClient.invalidateQueries({queryKey:["agent"]});}}}finally{setSyncingQueued(false);}}}>
+            {syncingQueued?"Sincronizando...":"Sincronizar agora"}
+          </button>
+          <Link href="/dia-em-campo" className={`${secondary} mt-3`}>Voltar ao dia em campo</Link>
         </div>
       </main>
     );

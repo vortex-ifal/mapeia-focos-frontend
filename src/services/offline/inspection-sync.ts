@@ -3,16 +3,14 @@
 import { getAuthSession, getAuthToken, hasActiveAgentSession } from "@/controllers/auth.controller";
 import {
   listPendingDrafts, markDraftSynced, listQueuedInspections, readDraftOffline,
-  removeQueuedInspection, updateQueuedInspection, type OfflineInspection,
+  removeQueuedInspection, updateQueuedInspection, deleteDraftOffline, type OfflineInspection,
 } from "@/services/offline/agent-offline.db";
 import { buildApiUrl } from "@/services/api/api.config";
+import { clearLocalInspectionDraft } from "@/controllers/agent/inspection.controller";
+import { inspectionDraftKey } from "@/controllers/agent/inspection-outcome.controller";
 
-/**
- * The published API does not yet document a durable idempotency key or a
- * client-supplied inspection timestamp. Disable final POST retries until
- * the backend contract supports both: avoiding duplicates takes priority.
- */
-export const BACKEND_SUPPORTS_OFFLINE_SUBMISSION = false;
+/** The backend now deduplicates submissions by clientRequestId and records performedAt. */
+export const BACKEND_SUPPORTS_OFFLINE_SUBMISSION = true;
 
 export type SyncState = { online: boolean; pending: number; needsReview: number; syncing: boolean };
 export const SYNC_STATE_EVENT = "mapeia-offline-sync-state";
@@ -45,7 +43,9 @@ export async function syncPendingInspections() {
   try {
     // PUT of an agent's active draft is safe to retry; the same draft is updated.
     const drafts = await listPendingDrafts(agentId);
+    const queuedJobs = await listQueuedInspections(agentId);
     for (const {occurrenceId,draft} of drafts) {
+      if (queuedJobs.some(job=>job.occurrenceId===occurrenceId)) continue;
       try {
         const response = await fetch(buildApiUrl(`occurrences/${encodeURIComponent(occurrenceId)}/inspections/draft`),{
           method:"PUT",
@@ -63,34 +63,46 @@ export async function syncPendingInspections() {
       }
     }
 
-    // Never auto-submit a completed inspection without backend idempotency.
     if (!BACKEND_SUPPORTS_OFFLINE_SUBMISSION) return;
 
-    const jobs = await listQueuedInspections(agentId);
-    for (const job of jobs) {
-      if (job.status !== "pending") continue;
+    for (const job of queuedJobs) {
+      if (job.status !== "pending" && job.status !== "needs-review") continue;
       const request = {
-        condition:job.draft.condition,
-        actionsTaken:job.draft.actionsTaken,
-        notes:job.draft.notes,
-        result:job.draft.outcome,
-        clientRequestId:job.id,
-        performedAt:job.performedAt,
+        condition: job.draft.condition.trim(),
+        actionsTaken: job.draft.actionsTaken.trim(),
+        notes: job.draft.notes.trim(),
+        result: job.draft.outcome,
+        clientRequestId: job.id,
+        performedAt: job.performedAt,
       };
       try {
-        const response=await fetch(buildApiUrl(`occurrences/${encodeURIComponent(job.occurrenceId)}/inspections`),{
+        const response = await fetch(buildApiUrl(`occurrences/${encodeURIComponent(job.occurrenceId)}/inspections`), {
           method:"POST",
           headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json",Accept:"application/json"},
           body:JSON.stringify(request),
         });
-        if(response.ok) await removeQueuedInspection(job);
-        else {
-          if(response.status===401 || response.status===403) break;
-          await updateQueuedInspection({...job,status:"needs-review",attempts:job.attempts+1,lastError:`HTTP ${response.status}`});
-          break;
+        if (response.ok) {
+          // Server has confirmed the idempotent completion; retain queue until
+          // local cleanup succeeds, so a crash will safely retry the same UUID.
+          await deleteDraftOffline(agentId,job.occurrenceId);
+          await removeQueuedInspection(job);
+          clearLocalInspectionDraft(job.occurrenceId);
+          try { sessionStorage.removeItem(inspectionDraftKey(job.occurrenceId,agentId)); }
+          catch { /* Another session can still recover from IndexedDB. */ }
+          if(typeof window!=="undefined")window.dispatchEvent(new CustomEvent("mapeia-inspection-synced",{detail:{occurrenceId:job.occurrenceId}}));
+          continue;
         }
+        if(response.status===401 || response.status===403) break;
+        if(response.status===400 || response.status===404 || response.status===409 || response.status===422) {
+          await updateQueuedInspection({...job,status:"needs-review",attempts:job.attempts+1,lastError:`HTTP ${response.status}: revisão necessária.`});
+          continue;
+        }
+        // Network/server errors are retriable with the same UUID.
+        await updateQueuedInspection({...job,status:"pending",attempts:job.attempts+1,lastError:`HTTP ${response.status}: nova tentativa ao reconectar.`});
+        break;
       } catch {
-        await updateQueuedInspection({...job,status:"needs-review",attempts:job.attempts+1,lastError:"Confirmação indisponível; confira no servidor antes de reenviar."});
+        // The backend handles replays for a request whose response was lost.
+        await updateQueuedInspection({...job,status:"pending",attempts:job.attempts+1,lastError:"Sem confirmação: nova tentativa com mesmo identificador."});
         break;
       }
     }
@@ -121,6 +133,10 @@ export function startOfflineSyncListener(){
   const run=()=>{void syncPendingInspections();};
   window.addEventListener("online",run);
   window.addEventListener("focus",run);
+  window.addEventListener("pageshow",run);
+  const onVisibility=()=>{if(document.visibilityState==="visible")run();};
+  document.addEventListener("visibilitychange",onVisibility);
+  run();
   const onMessage=(e:MessageEvent)=>{
     if(e.data?.type==="MAPEIA_SYNC_REQUEST")run();
   };
@@ -129,6 +145,8 @@ export function startOfflineSyncListener(){
   return ()=>{
     window.removeEventListener("online",run);
     window.removeEventListener("focus",run);
+    window.removeEventListener("pageshow",run);
+    document.removeEventListener("visibilitychange",onVisibility);
     navigator.serviceWorker?.removeEventListener("message",onMessage);
   };
 }

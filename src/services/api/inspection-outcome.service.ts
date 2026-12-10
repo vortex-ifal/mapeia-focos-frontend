@@ -177,6 +177,7 @@ export async function saveInspectionDraft(
 export async function submitInspectionOutcome(
   occurrenceId: string,
   draft: InspectionDraft,
+  metadata: {clientRequestId:string;performedAt:string},
 ): Promise<InspectionApiResponse> {
   if (!draft.outcome) {
     throw new Error("Selecione um desfecho antes de concluir.");
@@ -199,6 +200,8 @@ export async function submitInspectionOutcome(
       actionsTaken: draft.actionsTaken.trim(),
       notes: draft.notes.trim(),
       result: draft.outcome,
+      clientRequestId: metadata.clientRequestId,
+      performedAt: metadata.performedAt,
     }),
   });
   if (!response.ok) return readError(response);
