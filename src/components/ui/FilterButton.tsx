@@ -5,6 +5,9 @@ type FilterButtonProps = {
   active?: boolean;
   disabled?: boolean;
   onClick?: () => void;
+  ariaLabel?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
 };
 
 export function FilterButton({
@@ -12,12 +15,21 @@ export function FilterButton({
   active = false,
   disabled = false,
   onClick,
+  ariaLabel,
+  ariaExpanded,
+  ariaControls,
 }: FilterButtonProps) {
+  const isMenuTrigger = ariaExpanded !== undefined;
+
   return (
     <button
       type="button"
       disabled={disabled}
-      aria-pressed={active}
+      aria-pressed={isMenuTrigger ? undefined : active}
+      aria-haspopup={isMenuTrigger ? "menu" : undefined}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-label={ariaLabel}
       onClick={onClick}
       className={clsx(
         `
