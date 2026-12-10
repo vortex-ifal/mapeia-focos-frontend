@@ -35,6 +35,8 @@ const navigationItems = [
   {
     label: "Equipe",
     icon: Users,
+    href: "/central-operacional/equipe",
+    section: "team",
   },
   {
     label: "Indicadores",
@@ -93,7 +95,9 @@ export function DesktopNavigationRail() {
                 ? pathname.startsWith("/central-operacional/mapa")
                 : "section" in item && item.section === "occurrences"
                   ? occurrenceSectionActive
-                  : false;
+                  : "section" in item && item.section === "team"
+                    ? pathname.startsWith("/central-operacional/equipe")
+                    : false;
 
           return (
             <DesktopNavItem
