@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { buildApiUrl, getAuthHeaders } from "@/services/api/api.config";
+import { getAuthSession } from "@/controllers/auth.controller";
+import { putOffline, readOffline, readWorklist } from "@/services/offline/agent-offline.db";
 import type {
   OccurrenceDetail,
   OccurrenceHistoryItem,
@@ -136,6 +138,24 @@ export async function getOccurrenceDetails(
       }),
     });
   } catch (networkError) {
+    const agent = getAuthSession();
+    if(agent?.role==="agent") {
+      const cached = await readOffline<OccurrenceDetail>(`detail:${agent.id}:${occurrenceId}`);
+      if(cached) return cached;
+      // An assigned occurrence can still be opened offline if its detail
+      // page was not visited before the connection dropped.
+      const worklist=await readWorklist(agent.id);
+      const assigned=worklist?.find(item=>item.id===occurrenceId);
+      if(assigned) {
+        return {
+          ...assigned,
+          isArchived:false,
+          archivedAt:null,
+          assignedAgent:{id:agent.id,name:agent.name},
+          media:[],
+        };
+      }
+    }
     if (occurrenceId === "fixture-0248" || occurrenceId === "MF-0248") {
       return OCCURRENCE_DETAIL_FIXTURE;
     }
@@ -177,7 +197,7 @@ export async function getOccurrenceDetails(
     );
   }
 
-  return {
+  const details:OccurrenceDetail = {
     ...parsed.data,
     situationType: parsed.data.situationType ?? null,
     latitude: parsed.data.latitude ?? null,
@@ -185,6 +205,12 @@ export async function getOccurrenceDetails(
     priority: parsed.data.priority ?? null,
     assignedAgent: parsed.data.assignedAgent ?? null,
   };
+  const agent = getAuthSession();
+  if(agent?.role==="agent") {
+    try { await putOffline(`detail:${agent.id}:${occurrenceId}`,details); }
+    catch { /* Online access still works if local storage is unavailable. */ }
+  }
+  return details;
 }
 
 export async function getOccurrenceHistory(

@@ -27,6 +27,11 @@ import {
   getLocalInspectionDraft,
 } from "@/controllers/agent/inspection.controller";
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
+import {
+  saveDraftOffline, readDraftOffline, deleteDraftOffline, markDraftSynced,
+  enqueueInspection, listQueuedInspections,
+} from "@/services/offline/agent-offline.db";
+import { registerSyncRequest } from "@/services/offline/inspection-sync";
 import { getInspectionDraft, saveInspectionDraft, submitInspectionOutcome } from "@/services/api/inspection-outcome.service";
 
 function hasActiveAgentSession(): boolean {
@@ -87,6 +92,8 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedOutcome, setSubmittedOutcome] = useState<InspectionOutcome | null>(null);
+  const [queuedOffline, setQueuedOffline] = useState(false);
+  const [draftHydrated, setDraftHydrated] = useState(false);
   const [savingDraft, setSavingDraft] = useState(false);
   const [draftMessage, setDraftMessage] = useState<string | null>(null);
   const [remoteLoading, setRemoteLoading] = useState(true);
@@ -118,6 +125,22 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
 
   useEffect(() => {
     if (!authorized) return;
+    let cancelled=false;
+    const agentId=getAuthSession()?.id;
+    if(!agentId)return;
+    void readDraftOffline(agentId,occurrenceId).then(saved=>{
+      if(!cancelled && saved)setDraft(previous=>({
+        ...previous,...saved,outcome:previous.outcome??saved.outcome,
+      }));
+    }).catch(()=>{}).finally(()=>{if(!cancelled)setDraftHydrated(true);});
+    void listQueuedInspections(agentId).then(jobs=>{
+      if(!cancelled && jobs.some(job=>job.occurrenceId===occurrenceId))setQueuedOffline(true);
+    }).catch(()=>{});
+    return ()=>{cancelled=true;};
+  },[authorized,occurrenceId]);
+
+  useEffect(() => {
+    if (!authorized) return;
     let cancelled = false;
     getInspectionDraft(occurrenceId)
       .then((remote) => {
@@ -142,9 +165,13 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }, [authorized, occurrenceId]);
 
   useEffect(() => {
-    if (submittedOutcome) return;
+    if (submittedOutcome || queuedOffline || !authorized || !draftHydrated) return;
     try { sessionStorage.setItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"), JSON.stringify(draft)); } catch { /* Storage unavailable. */ }
-  }, [draft, occurrenceId, submittedOutcome]);
+    const agentId=getAuthSession()?.id;
+    if(agentId && (draft.condition || draft.actionsTaken || draft.notes || draft.outcome)){
+      void saveDraftOffline(agentId,occurrenceId,draft).catch(()=>{});
+    }
+  }, [draft, occurrenceId, submittedOutcome, queuedOffline, authorized, draftHydrated]);
 
   const occurrenceQuery = useQuery({
     queryKey: ["agent", "occurrence", occurrenceId],
@@ -157,18 +184,34 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     setError(null);
     if (stage === 3) setStage(2);
     else if (stage === 2) setStage(1);
-    else router.push(`/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/vistoria`);
+    else {
+      const destination=`/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/vistoria`;
+      if(navigator.onLine)router.push(destination);
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Cached offline pages require full document navigation.
+      else window.location.assign(destination);
+    }
   }
 
   async function conclude() {
-    if (!draft.outcome || !draft.condition.trim() || !draft.actionsTaken.trim() || submitting || submittedOutcome || remoteLoading) return;
+    if (!draft.outcome || !draft.condition.trim() || !draft.actionsTaken.trim() || submitting || submittedOutcome || queuedOffline || remoteLoading) return;
     setError(null);
     setSubmitting(true);
     try {
       const completedOutcome = draft.outcome;
+      const agentId=getAuthSession()?.id;
+      if(!agentId)throw new Error("Faça login como agente antes de registrar.");
+      if(!navigator.onLine){
+        await saveDraftOffline(agentId,occurrenceId,draft);
+        await enqueueInspection(agentId,occurrenceId,draft);
+        await markDraftSynced(agentId,occurrenceId);
+        void registerSyncRequest().catch(()=>{});
+        setQueuedOffline(true);
+        return;
+      }
       await submitInspectionOutcome(occurrenceId, draft);
       sessionStorage.removeItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
       clearLocalInspectionDraft(occurrenceId);
+      await deleteDraftOffline(agentId,occurrenceId);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["agent"] }),
         queryClient.invalidateQueries({ queryKey: ["manager"] }),
@@ -190,7 +233,15 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     setDraftMessage(null);
     setSavingDraft(true);
     try {
+      const agentId=getAuthSession()?.id;
+      if(!agentId)throw new Error("Faça login como agente para salvar.");
+      await saveDraftOffline(agentId,occurrenceId,draft);
+      if(!navigator.onLine){
+        setDraftMessage("Rascunho salvo neste dispositivo. Será sincronizado quando a conexão voltar.");
+        return;
+      }
       await saveInspectionDraft(occurrenceId, draft);
+      await markDraftSynced(agentId,occurrenceId,draft);
       setDraftMessage("Rascunho salvo na API.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Não foi possível salvar o rascunho.");
@@ -200,6 +251,21 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   if (!authorized) return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+  if (queuedOffline) {
+    return (
+      <main className="min-h-dvh bg-[#FBF8F2] px-[18px] py-8 text-[#171717]">
+        <div role="status" className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5">
+          <TriangleAlert className="text-[#9A6510]" size={28} aria-hidden="true" />
+          <h1 className="mt-3 text-[20px] font-bold">Aguardando sincronização</h1>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#716B67]">
+            A vistoria está guardada no dispositivo, mas ainda não foi registrada na API.
+            O envio final depende de idempotência e data de realização no Back-end.
+          </p>
+          <Link href="/dia-em-campo" className={`${primary} mt-5`}>Voltar ao dia em campo</Link>
+        </div>
+      </main>
+    );
+  }
   if (submittedOutcome) {
     const isPendingOutcome = isPendingReschedulingOutcome(submittedOutcome);
     const outcomeLabel = getInspectionOutcomeLabel(submittedOutcome);
