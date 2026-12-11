@@ -112,7 +112,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
           !getFieldState("actionsTaken").isDirty &&
           !getFieldState("notes").isDirty
         ) reset(saved);
-      }).catch(() => {});
+      }).catch(() => { });
     }
     return () => {
       alive = false;
@@ -140,7 +140,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
     clearPendingDraftSaveTimer(occurrenceId);
     const timer = setTimeout(() => {
       pendingDraftSaveTimers.delete(occurrenceId);
-      void saveDraftOffline(agentId, occurrenceId, values).catch(() => {});
+      void saveDraftOffline(agentId, occurrenceId, values).catch(() => { });
     }, 250);
     pendingDraftSaveTimers.set(occurrenceId, timer);
   }, [getValues, occurrenceId]);
@@ -195,7 +195,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
           return;
         }
 
-        if(typeof navigator!=="undefined" && !navigator.onLine){
+        if (typeof navigator !== "undefined" && !navigator.onLine) {
           setDraftLoadError(null);
           return;
         }
@@ -286,7 +286,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
     clearPendingDraftSaveTimer(occurrenceId);
     clearLocalInspectionDraft(occurrenceId);
     const agentId = getAuthSession()?.id;
-    if (agentId) void deleteDraftOffline(agentId, occurrenceId).catch(() => {});
+    if (agentId) void deleteDraftOffline(agentId, occurrenceId).catch(() => { });
     hasLocalDraftRef.current = false;
     hasHydratedRemoteRef.current = true;
     setIsDraftSaved(false);
@@ -314,7 +314,6 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
       if (navigator.onLine) {
         router.push(destination);
       } else {
-        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Cached offline pages require full document navigation.
         window.location.assign(destination);
       }
     },
@@ -423,23 +422,23 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         {occurrence && canInspect ? (
           <div className="mt-4 flex flex-1 flex-col">
             <InspectionRegistrationStep
-                street={street}
-                summaryContext={summaryContext}
-                register={register}
-                control={control}
-                errors={errors}
-                isSavingDraft={isSavingDraft}
-                isDraftSaved={isDraftSaved}
-                draftError={draftError}
-                draftLoadError={draftLoadError}
-                onRetryDraftLoad={handleRetryDraftLoad}
-                onSaveDraft={() => {
-                  void handleSaveDraft();
-                }}
-                onDiscardDraft={handleDiscardDraft}
-                onFormChange={handleFormChange}
-                onSubmit={handleSubmit(handleProceedToOutcome)}
-              />
+              street={street}
+              summaryContext={summaryContext}
+              register={register}
+              control={control}
+              errors={errors}
+              isSavingDraft={isSavingDraft}
+              isDraftSaved={isDraftSaved}
+              draftError={draftError}
+              draftLoadError={draftLoadError}
+              onRetryDraftLoad={handleRetryDraftLoad}
+              onSaveDraft={() => {
+                void handleSaveDraft();
+              }}
+              onDiscardDraft={handleDiscardDraft}
+              onFormChange={handleFormChange}
+              onSubmit={handleSubmit(handleProceedToOutcome)}
+            />
           </div>
         ) : null}
       </div>
