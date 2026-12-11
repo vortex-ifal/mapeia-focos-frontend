@@ -16,8 +16,6 @@ const MIN_BLOCK_HEIGHT = 16;
 export function TerritorialDistributionChart({
   regions,
 }: TerritorialDistributionChartProps) {
-  // The T69 API returns an empty list while the database has no structured
-  // neighborhood/region data, so the block explains that instead of guessing.
   if (regions.length === 0) {
     return (
       <p className="text-[12px] text-[#716B67]">
@@ -50,7 +48,7 @@ export function TerritorialDistributionChart({
             key={region.key}
             className="
               flex
-              w-[56px]
+              w-[72px]
               flex-col
               items-center
               gap-1
@@ -61,7 +59,7 @@ export function TerritorialDistributionChart({
               aria-label={description}
               title={description}
               className={clsx(
-                "w-full rounded-[8px]",
+                "w-[56px] rounded-[8px]",
                 region.count === maxCount ? "bg-[#C94F32]" : "bg-[#584A57]",
               )}
               style={{ height }}
@@ -69,8 +67,9 @@ export function TerritorialDistributionChart({
 
             <span
               aria-hidden="true"
+              title={region.name}
               className="
-                max-w-[80px]
+                max-w-full
                 truncate
                 text-center
                 text-[11px]

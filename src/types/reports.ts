@@ -1,11 +1,15 @@
 export type ReportStatusKey =
   | "registered"
   | "under_review"
-  | "rejected"
   | "accepted"
   | "forwarded_for_inspection"
   | "resolved"
   | "pending_rescheduling";
+
+export type ReportTerritory = {
+  id: string;
+  name: string;
+};
 
 export type ReportPeriodKey = "last_7_days" | "last_30_days" | "last_90_days";
 

@@ -11,18 +11,16 @@ import { ReportConfigStep } from "@/components/manager/reports/generator/ReportC
 import { ReportExportStep } from "@/components/manager/reports/generator/ReportExportStep";
 import { ReportPreviewStep } from "@/components/manager/reports/generator/ReportPreviewStep";
 import {
-  getOccurrenceRegions,
-  mapOccurrenceToListItem,
-} from "@/controllers/manager/occurrences-list.controller";
-import {
   buildReportQuery,
   EMPTY_REPORT_FILTERS,
   getReportErrorDetail,
 } from "@/controllers/manager/reports.controller";
-import { getAllOccurrences } from "@/services/api/occurrences-list.service";
-import { exportReport, previewReport } from "@/services/api/reports.service";
+import {
+  exportReport,
+  getReportTerritories,
+  previewReport,
+} from "@/services/api/reports.service";
 import type {
-  ReportFile,
   ReportFileFormat,
   ReportFilters,
   ReportPreviewResponse,
@@ -34,7 +32,6 @@ type WorkflowStep = "config" | "preview" | "generating" | "export" | "error";
 
 type FailedAction =
   | { type: "preview" }
-  | { type: "generate" }
   | { type: "export"; format: ReportFileFormat };
 
 export function ReportsWorkflow() {
@@ -45,55 +42,34 @@ export function ReportsWorkflow() {
   );
   const [selectedFormat, setSelectedFormat] =
     useState<ReportFileFormat | null>(null);
-  const [preparedFiles, setPreparedFiles] = useState<
-    Partial<Record<ReportFileFormat, ReportFile>>
-  >({});
   const [failedAction, setFailedAction] = useState<FailedAction | null>(null);
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
 
-  const occurrencesQuery = useQuery({
-    queryKey: ["manager", "occurrences", "all"],
-    queryFn: getAllOccurrences,
+  const territoriesQuery = useQuery({
+    queryKey: ["manager", "territories"],
+    queryFn: getReportTerritories,
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
 
   const regions = useMemo(() => {
-    if (!occurrencesQuery.data) {
+    if (!territoriesQuery.data) {
       return [];
     }
 
-    return getOccurrenceRegions(
-      occurrencesQuery.data.map(mapOccurrenceToListItem),
-    );
-  }, [occurrencesQuery.data]);
+    return territoriesQuery.data.map((territory) => territory.name);
+  }, [territoriesQuery.data]);
 
   const previewMutation = useMutation({
     mutationFn: (query: ReportQueryPayload) => previewReport(query),
     onSuccess: (data) => {
       setPreviewData(data);
-      setPreparedFiles({});
       setFailedAction(null);
       setErrorDetail(null);
       setStep("preview");
     },
     onError: (error) => {
       setFailedAction({ type: "preview" });
-      setErrorDetail(getReportErrorDetail(error));
-      setStep("error");
-    },
-  });
-
-  const generateMutation = useMutation({
-    mutationFn: (query: ReportQueryPayload) => exportReport(query, "pdf"),
-    onSuccess: (file) => {
-      setPreparedFiles({ pdf: file });
-      setFailedAction(null);
-      setErrorDetail(null);
-      setStep("export");
-    },
-    onError: (error) => {
-      setFailedAction({ type: "generate" });
       setErrorDetail(getReportErrorDetail(error));
       setStep("error");
     },
@@ -107,11 +83,7 @@ export function ReportsWorkflow() {
       query: ReportQueryPayload;
       format: ReportFileFormat;
     }) => exportReport(query, format),
-    onSuccess: (file, variables) => {
-      setPreparedFiles((current) => ({
-        ...current,
-        [variables.format]: file,
-      }));
+    onSuccess: (file) => {
       setFailedAction(null);
       setErrorDetail(null);
       setStep("export");
@@ -130,21 +102,12 @@ export function ReportsWorkflow() {
     previewMutation.mutate(buildReportQuery(filters));
   }
 
-  function handleGenerateReport() {
+  function handleProceedToExport() {
     setErrorDetail(null);
-    setStep("generating");
-    generateMutation.mutate(buildReportQuery(filters));
+    setStep("export");
   }
 
   function handleExportFile(format: ReportFileFormat) {
-    const cachedFile = preparedFiles[format];
-
-    if (cachedFile) {
-      downloadBlob(cachedFile.blob, cachedFile.filename);
-      toast.success("Relatório exportado com sucesso.");
-      return;
-    }
-
     setErrorDetail(null);
     setStep("generating");
     exportMutation.mutate({
@@ -160,13 +123,7 @@ export function ReportsWorkflow() {
     }
 
     if (failedAction.type === "preview") {
-      setStep("generating");
       handleRequestPreview();
-      return;
-    }
-
-    if (failedAction.type === "generate") {
-      handleGenerateReport();
       return;
     }
 
@@ -206,7 +163,7 @@ export function ReportsWorkflow() {
         <ReportPreviewStep
           filters={filters}
           preview={previewData}
-          onGenerate={handleGenerateReport}
+          onGenerate={handleProceedToExport}
           onBackToConfig={handleBackToConfig}
         />
       ) : null}
@@ -232,12 +189,10 @@ export function ReportsWorkflow() {
         <ReportErrorState
           message="Não foi possível gerar ou exportar o relatório."
           detail={errorDetail}
-          retrying={
-            previewMutation.isPending ||
-            generateMutation.isPending ||
-            exportMutation.isPending
-          }
+          retrying={previewMutation.isPending || exportMutation.isPending}
           onRetry={handleRetry}
+          secondaryActionLabel="Alterar filtros"
+          onSecondaryAction={handleBackToConfig}
         />
       ) : null}
     </ReportsPageShell>

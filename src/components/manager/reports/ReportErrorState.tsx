@@ -5,6 +5,8 @@ type ReportErrorStateProps = {
   detail?: string | null;
   retrying?: boolean;
   onRetry: () => void;
+  secondaryActionLabel?: string;
+  onSecondaryAction?: () => void;
 };
 
 export function ReportErrorState({
@@ -12,6 +14,8 @@ export function ReportErrorState({
   detail,
   retrying = false,
   onRetry,
+  secondaryActionLabel,
+  onSecondaryAction,
 }: ReportErrorStateProps) {
   return (
     <div className="flex flex-col items-start gap-3">
@@ -49,19 +53,37 @@ export function ReportErrorState({
         ) : null}
       </div>
 
-      <Button
-        variant="secondary"
-        loading={retrying}
-        onClick={onRetry}
-        className="
-          h-10
-          w-full
-          text-[12px]
-          sm:w-[200px]
-        "
-      >
-        Tentar novamente
-      </Button>
+      <div className="flex w-full flex-wrap items-center gap-2">
+        <Button
+          variant="secondary"
+          loading={retrying}
+          onClick={onRetry}
+          className="
+            h-10
+            w-full
+            text-[12px]
+            sm:w-[200px]
+          "
+        >
+          Tentar novamente
+        </Button>
+
+        {secondaryActionLabel && onSecondaryAction ? (
+          <Button
+            variant="secondary"
+            disabled={retrying}
+            onClick={onSecondaryAction}
+            className="
+              h-10
+              w-full
+              text-[12px]
+              sm:w-[170px]
+            "
+          >
+            {secondaryActionLabel}
+          </Button>
+        ) : null}
+      </div>
     </div>
   );
 }

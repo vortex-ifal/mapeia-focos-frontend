@@ -24,7 +24,7 @@ export const REPORT_PERIOD_OPTIONS: ReadonlyArray<{
   { value: "last_90_days", label: "Últimos 90 dias", days: 90 },
 ];
 
-// Keys mirror OccurrenceStatusKey accepted by the T69 ReportQueryDto.
+// Keys mirror the non-rejected OccurrenceStatusKey values accepted by the T69 ReportQueryDto.
 export const REPORT_STATUS_OPTIONS: ReadonlyArray<{
   value: ReportStatusKey;
   label: string;
@@ -35,7 +35,6 @@ export const REPORT_STATUS_OPTIONS: ReadonlyArray<{
   { value: "forwarded_for_inspection", label: "Encaminhada para vistoria" },
   { value: "pending_rescheduling", label: "Pendente / Reprogramação" },
   { value: "resolved", label: "Resolvida" },
-  { value: "rejected", label: "Reprovada" },
 ];
 
 const STATUS_CHART_LABELS: Record<string, string> = {

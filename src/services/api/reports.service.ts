@@ -7,6 +7,7 @@ import type {
   ReportIndicatorsResponse,
   ReportPreviewResponse,
   ReportQueryPayload,
+  ReportTerritory,
 } from "@/types/reports";
 
 /**
@@ -56,6 +57,13 @@ const previewResponseSchema = z.object({
   kpis: kpisSchema,
   statusDistribution: z.array(countItemSchema),
 });
+
+const territoriesResponseSchema = z.array(
+  z.object({
+    id: z.string(),
+    name: z.string(),
+  }),
+);
 
 async function readErrorDetail(response: Response): Promise<string | null> {
   try {
@@ -117,6 +125,23 @@ async function parseJson<T>(
   }
 
   return parsedResponse.data;
+}
+
+export async function getReportTerritories(): Promise<ReportTerritory[]> {
+  const fallbackMessage = "Não foi possível carregar os territórios.";
+
+  const response = await request(
+    "team/territories",
+    {
+      method: "GET",
+      headers: getAuthHeaders({
+        Accept: "application/json",
+      }),
+    },
+    fallbackMessage,
+  );
+
+  return parseJson(response, territoriesResponseSchema, fallbackMessage);
 }
 
 export async function getIndicators(

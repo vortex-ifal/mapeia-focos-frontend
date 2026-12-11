@@ -76,6 +76,9 @@ export function IndicatorsFilterBar({
   const [openMenu, setOpenMenu] = useState<OpenFilterMenu>(null);
   const [regionInput, setRegionInput] = useState(filters.region ?? "");
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const periodTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const regionTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const statusTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const periodMenuId = useId();
   const regionMenuId = useId();
@@ -97,7 +100,15 @@ export function IndicatorsFilterBar({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        const triggerToFocus =
+          openMenu === "period"
+            ? periodTriggerRef.current
+            : openMenu === "region"
+              ? regionTriggerRef.current
+              : statusTriggerRef.current;
+
         setOpenMenu(null);
+        triggerToFocus?.focus();
       }
     }
 
@@ -150,9 +161,11 @@ export function IndicatorsFilterBar({
       {/* Period filter */}
       <div className="relative">
         <FilterButton
+          buttonRef={periodTriggerRef}
           label={periodLabel}
           active={Boolean(filters.period)}
           ariaLabel="Filtrar por período"
+          ariaHasPopup="menu"
           ariaExpanded={openMenu === "period"}
           ariaControls={periodMenuId}
           onClick={() => toggleMenu("period")}
@@ -195,9 +208,11 @@ export function IndicatorsFilterBar({
       {/* Region filter */}
       <div className="relative">
         <FilterButton
+          buttonRef={regionTriggerRef}
           label={regionLabel}
           active={Boolean(filters.region)}
           ariaLabel="Filtrar por região"
+          ariaHasPopup="dialog"
           ariaExpanded={openMenu === "region"}
           ariaControls={regionMenuId}
           onClick={() => toggleMenu("region")}
@@ -299,9 +314,11 @@ export function IndicatorsFilterBar({
       {/* Status filter */}
       <div className="relative">
         <FilterButton
+          buttonRef={statusTriggerRef}
           label={statusLabel}
           active={Boolean(filters.status)}
           ariaLabel="Filtrar por status"
+          ariaHasPopup="menu"
           ariaExpanded={openMenu === "status"}
           ariaControls={statusMenuId}
           onClick={() => toggleMenu("status")}

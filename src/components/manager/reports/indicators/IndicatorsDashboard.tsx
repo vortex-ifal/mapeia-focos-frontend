@@ -14,18 +14,16 @@ import { KpiCards } from "@/components/manager/reports/indicators/KpiCards";
 import { TerritorialDistributionChart } from "@/components/manager/reports/indicators/TerritorialDistributionChart";
 import { WeeklyEvolutionChart } from "@/components/manager/reports/indicators/WeeklyEvolutionChart";
 import {
-  getOccurrenceRegions,
-  mapOccurrenceToListItem,
-} from "@/controllers/manager/occurrences-list.controller";
-import {
   buildReportQuery,
   EMPTY_REPORT_FILTERS,
   getReportContextLabel,
   getReportErrorDetail,
   isIndicatorsEmpty,
 } from "@/controllers/manager/reports.controller";
-import { getAllOccurrences } from "@/services/api/occurrences-list.service";
-import { getIndicators } from "@/services/api/reports.service";
+import {
+  getIndicators,
+  getReportTerritories,
+} from "@/services/api/reports.service";
 import type { ReportFilters } from "@/types/reports";
 
 export function IndicatorsDashboard() {
@@ -47,23 +45,20 @@ export function IndicatorsDashboard() {
     refetchOnWindowFocus: false,
   });
 
-  // Reuses the shared occurrences list query to populate known region options.
-  const occurrencesQuery = useQuery({
-    queryKey: ["manager", "occurrences", "all"],
-    queryFn: getAllOccurrences,
+  const territoriesQuery = useQuery({
+    queryKey: ["manager", "territories"],
+    queryFn: getReportTerritories,
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
 
   const regions = useMemo(() => {
-    if (!occurrencesQuery.data) {
+    if (!territoriesQuery.data) {
       return [];
     }
 
-    return getOccurrenceRegions(
-      occurrencesQuery.data.map(mapOccurrenceToListItem),
-    );
-  }, [occurrencesQuery.data]);
+    return territoriesQuery.data.map((territory) => territory.name);
+  }, [territoriesQuery.data]);
 
   const contextSubtitle = getReportContextLabel(filters);
   const errorDetail = getReportErrorDetail(indicatorsQuery.error);
