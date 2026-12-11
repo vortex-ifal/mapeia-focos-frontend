@@ -32,6 +32,8 @@ export function InstallAppPrompt() {
     });
     function handleBeforeInstall(event: Event) {
       event.preventDefault();
+      // The browser may dispatch this event after the user dismissed the card.
+      if (sessionStorage.getItem(DISMISS_KEY) === "yes") return;
       setManualInstall(false);
       setDeferredPrompt(event as InstallEvent);
       setVisible(true);
@@ -76,6 +78,11 @@ export function InstallAppPrompt() {
       } else {
         dismiss();
       }
+    } catch {
+      // Native installation can fail if the event has expired or the browser
+      // rejects the prompt. Never leave the install button in a broken state.
+      setDeferredPrompt(null);
+      setManualInstall(true);
     } finally {
       setInstalling(false);
     }
@@ -106,7 +113,7 @@ export function InstallAppPrompt() {
       {isIos ? (
         <p className="mt-3 flex items-start gap-2 rounded-mf-md bg-mf-subtle p-3 text-mf-body-sm">
           <Share2 size={19} className="shrink-0 text-mf-primary" aria-hidden="true" />
-          No Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.
+          No iPhone ou iPad, abra esta página no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.
         </p>
       ) : deferredPrompt ? (
         <button type="button" onClick={() => void install()} disabled={installing}

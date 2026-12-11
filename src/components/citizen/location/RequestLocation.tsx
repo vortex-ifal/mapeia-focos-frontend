@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ChevronDown, Layers3, Loader2, MapPin, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "react-toastify";
 
 import {
@@ -66,6 +66,8 @@ export function RequestLocation() {
   const router = useRouter();
 
   const requestVersionRef = useRef(0);
+  const permissionDialogRef = useRef<HTMLElement>(null);
+  const gpsTriggerRef = useRef<HTMLButtonElement>(null);
 
   const [mode, setMode] = useState<ScreenMode>("request");
 
@@ -81,6 +83,38 @@ export function RequestLocation() {
       requestVersionRef.current += 1;
     };
   }, []);
+
+  useEffect(() => {
+    if (showPermissionExplainer) {
+      permissionDialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      return;
+    }
+    // Return keyboard focus to the action that opened the dialog.
+    if (document.activeElement === document.body) gpsTriggerRef.current?.focus();
+  }, [showPermissionExplainer]);
+
+  function handlePermissionDialogKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setShowPermissionExplainer(false);
+      gpsTriggerRef.current?.focus();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(
+      permissionDialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [],
+    );
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   function invalidateGpsRequest() {
     requestVersionRef.current += 1;
@@ -297,6 +331,7 @@ export function RequestLocation() {
           <>
             <button
               type="button"
+              ref={gpsTriggerRef}
               onClick={() => setShowPermissionExplainer(true)}
               disabled={isLocating}
               className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
@@ -325,7 +360,8 @@ export function RequestLocation() {
       {showPermissionExplainer ? (
         <div className="fixed inset-0 z-[100] flex items-end justify-center bg-mf-ink/50 px-4 py-5 sm:items-center"
           onMouseDown={(event) => { if (event.target === event.currentTarget) setShowPermissionExplainer(false); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="location-permission-heading"
+          <section ref={permissionDialogRef} role="dialog" aria-modal="true" aria-labelledby="location-permission-heading"
+            onKeyDown={handlePermissionDialogKeyDown}
             aria-describedby="location-permission-explainer"
             className="w-full max-w-[440px] rounded-mf-lg bg-mf-surface p-5 text-mf-ink shadow-mf-overlay">
             <div className="flex items-start justify-between gap-3">
