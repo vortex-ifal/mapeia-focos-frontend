@@ -23,7 +23,7 @@ export function AssignmentContextPanel({
         min-h-[360px]
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -33,7 +33,7 @@ export function AssignmentContextPanel({
     >
       <h2
         className="
-          text-[26px]
+          text-mf-h2
           font-extrabold
           leading-[33px]
           tracking-[-0.4px]
@@ -46,7 +46,7 @@ export function AssignmentContextPanel({
         <div className="mt-[10px]">
           <StatusBadge
             label="Pendente / Reprogramação"
-            className="bg-[#FAEBC8] text-[#9A6510]"
+            className="bg-mf-warning-soft text-mf-warning"
           />
         </div>
       ) : null}
@@ -57,14 +57,14 @@ export function AssignmentContextPanel({
           min-h-[88px]
           rounded-[12px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           px-3
           py-[11px]
         "
       >
         <p
           className="
-            text-[13px]
+            text-mf-label
             font-bold
           "
         >
@@ -74,8 +74,8 @@ export function AssignmentContextPanel({
         <p
           className="
             mt-1
-            text-[11px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
           "
         >
           {getOccurrenceAssignmentContext(occurrence)}
@@ -89,15 +89,15 @@ export function AssignmentContextPanel({
             min-h-[96px]
             rounded-[12px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             px-3
             py-[11px]
           "
         >
           <p
             className="
-              text-[11px]
-              text-[#716B67]
+              text-mf-caption
+              text-mf-muted
             "
           >
             Responsável
@@ -106,7 +106,7 @@ export function AssignmentContextPanel({
           <p
             className="
               mt-1
-              text-[13px]
+              text-mf-label
               font-bold
             "
           >
@@ -116,8 +116,8 @@ export function AssignmentContextPanel({
           <p
             className="
               mt-2
-              text-[11px]
-              text-[#716B67]
+              text-mf-caption
+              text-mf-muted
             "
           >
             {formatAssignedElapsed(assignment.assignedAt)}

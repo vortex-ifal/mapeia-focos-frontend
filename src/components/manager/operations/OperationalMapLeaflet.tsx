@@ -152,8 +152,8 @@ export function OperationalMapLeaflet({
         overflow-hidden
         rounded-[18px]
         border
-        border-[#E9E0D4]
-        bg-[#F4EFE6]
+        border-mf-border
+        bg-mf-subtle
         lg:h-full
         lg:min-h-0
       "
@@ -183,13 +183,13 @@ export function OperationalMapLeaflet({
             -translate-y-1/2
             rounded-[12px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             px-4
             py-3
             text-center
-            text-[12px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
             shadow-sm
           "
         >

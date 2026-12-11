@@ -29,7 +29,7 @@ export function TerritorialContextPanel({
         min-w-0
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
       "
@@ -40,7 +40,7 @@ export function TerritorialContextPanel({
           text-[18px]
           font-bold
           leading-[23px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         Contexto territorial
@@ -67,9 +67,9 @@ export function TerritorialContextPanel({
       >
         <p
           className="
-            text-[12px]
+            text-mf-caption
             leading-[17px]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Registros próximos ajudam na comparação sem expor dados pessoais.
@@ -81,14 +81,14 @@ export function TerritorialContextPanel({
             onClick={onRetry}
             className="
               shrink-0
-              text-[12px]
+              text-mf-caption
               font-bold
-              text-[#9D352D]
+              text-mf-danger
               underline
               underline-offset-2
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
             "
           >
             Tentar novamente

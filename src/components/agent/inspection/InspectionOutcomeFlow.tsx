@@ -68,14 +68,14 @@ function readInspectionDraft(occurrenceId: string): InspectionDraft {
     return blank;
   }
 }
-const primary = "flex h-[52px] w-full items-center justify-center rounded-[12px] bg-[#C94F32] px-4 text-[14px] font-bold text-white transition hover:bg-[#B9472E] disabled:cursor-not-allowed disabled:opacity-50";
-const secondary = "flex h-[48px] w-full items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white px-4 text-[14px] font-bold text-[#171717] hover:bg-[#F4EFE6]";
+const primary = "flex h-[52px] w-full items-center justify-center rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-50";
+const secondary = "flex h-[48px] w-full items-center justify-center rounded-[12px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink hover:bg-mf-subtle";
 
 function Header({ title, onBack }: { title: string; onBack: () => void }) {
   return (
     <header className="flex h-[52px] items-center gap-[10px]">
-      <button type="button" onClick={onBack} aria-label="Voltar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white"><ArrowLeft size={20} /></button>
-      <h1 className="text-[18px] font-bold text-[#171717]">{title}</h1>
+      <button type="button" onClick={onBack} aria-label="Voltar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white"><ArrowLeft size={20} /></button>
+      <h1 className="text-[18px] font-bold text-mf-ink">{title}</h1>
     </header>
   );
 }
@@ -199,7 +199,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     }
   }
 
-  if (!authorized) return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+  if (!authorized) return <main className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
   if (submittedOutcome) {
     const isPendingOutcome = isPendingReschedulingOutcome(submittedOutcome);
     const outcomeLabel = getInspectionOutcomeLabel(submittedOutcome);
@@ -215,15 +215,15 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
         : "Aplicação de larvicida registrada com sucesso na API.";
 
     return (
-      <main className="min-h-dvh bg-[#FBF8F2] px-[18px] py-8 text-[#171717]">
-        <div className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5">
+      <main className="min-h-dvh bg-mf-canvas px-[18px] py-8 text-mf-ink">
+        <div className="mx-auto max-w-[354px] rounded-[16px] border border-mf-border bg-white p-5">
           {isPendingOutcome ? (
-            <TriangleAlert className="text-[#9A6510]" size={28} aria-hidden="true" />
+            <TriangleAlert className="text-mf-warning" size={28} aria-hidden="true" />
           ) : (
             <CircleCheck className="text-[#137333]" size={28} aria-hidden="true" />
           )}
-          <h1 className="mt-3 text-[20px] font-bold">{title}</h1>
-          <p className="mt-2 text-[13px] leading-[18px] text-[#716B67]">{description}</p>
+          <h1 className="mt-3 text-mf-h3 font-bold">{title}</h1>
+          <p className="mt-2 text-mf-label leading-[18px] text-mf-muted">{description}</p>
           <Link href="/dia-em-campo/prioridades" className={`${primary} mt-5`}>Voltar às prioridades</Link>
         </div>
       </main>
@@ -240,17 +240,17 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
 
   if (occurrenceQuery.data && !canInspect) {
     return (
-      <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+      <main className="min-h-dvh bg-mf-canvas text-mf-ink">
         <div className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col gap-[14px] px-[18px] pb-[22px] pt-[18px] max-[360px]:px-4">
           <Header title="Desfecho da vistoria" onBack={() => router.push(occurrenceDetailsPath)} />
           <div
             role="alert"
-            className="rounded-[14px] border border-[#E9E0D4] bg-white p-5"
+            className="rounded-[14px] border border-mf-border bg-white p-5"
           >
-            <h2 className="text-[15px] font-bold text-[#171717]">
+            <h2 className="text-[15px] font-bold text-mf-ink">
               Vistoria indisponível
             </h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#716B67]">
+            <p className="mt-1.5 text-mf-label leading-relaxed text-mf-muted">
               O desfecho só pode ser registrado quando a ocorrência estiver
               encaminhada para vistoria.
             </p>
@@ -267,57 +267,57 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col gap-[14px] px-[18px] pb-[22px] pt-[18px] max-[360px]:px-4">
         <Header title={stage === 3 ? "Revisar vistoria" : "Desfecho da vistoria"} onBack={back} />
 
         {stage === 1 && <>
-          <p className="text-[16px] text-[#716B67]">Como terminou a tentativa de vistoria? Escolha uma opção.</p>
-          <h2 className="text-[14px] font-bold text-[#716B67]">Verificação realizada</h2>
+          <p className="text-mf-body text-mf-muted">Como terminou a tentativa de vistoria? Escolha uma opção.</p>
+          <h2 className="text-mf-body-sm font-bold text-mf-muted">Verificação realizada</h2>
           {INSPECTION_OUTCOMES.filter((item) => item.group === "completed").map((item) => <OutcomeOption key={item.value} item={item} checked={draft.outcome === item.value} onSelect={() => setDraft({ ...draft, outcome: item.value })} />)}
-          <h2 className="text-[14px] font-bold text-[#716B67]">Visita não concluída ou requer nova ação</h2>
+          <h2 className="text-mf-body-sm font-bold text-mf-muted">Visita não concluída ou requer nova ação</h2>
           {INSPECTION_OUTCOMES.filter((item) => item.group === "pending").map((item) => <OutcomeOption key={item.value} item={item} checked={draft.outcome === item.value} onSelect={() => setDraft({ ...draft, outcome: item.value })} />)}
           <button type="button" disabled={!draft.outcome} className={primary} onClick={() => setStage(2)}>Continuar</button>
-          <p className="text-[12px] text-[#716B67]">Apenas &quot;Foco eliminado&quot; encerra a ocorrência como resolvida. Os desfechos de impedimento devolvem a ocorrência à gestão para reprogramação.</p>
+          <p className="text-mf-caption text-mf-muted">Apenas &quot;Foco eliminado&quot; encerra a ocorrência como resolvida. Os desfechos de impedimento devolvem a ocorrência à gestão para reprogramação.</p>
         </>}
 
         {stage === 2 && <>
-          {selected && <div className="flex h-[72px] items-center gap-2 rounded-[12px] border border-[#E9E0D4] bg-white p-3 text-[13px] font-semibold"><CircleCheck size={20} />{selected.label}</div>}
-          <label htmlFor="inspection-condition" className="rounded-[12px] border border-[#E9E0D4] bg-white p-3">
-            <span className="mb-2 block text-[12px] font-semibold text-[#716B67]">Condição encontrada *</span>
-            <input id="inspection-condition" type="text" maxLength={100} value={draft.condition} onChange={(event) => setDraft({ ...draft, condition: event.target.value })} placeholder="O que foi encontrado no local?" className="w-full bg-transparent text-[14px] outline-none" />
-            <span className="mt-1 block text-right text-[11px] text-[#716B67]">{draft.condition.length}/100</span>
+          {selected && <div className="flex h-[72px] items-center gap-2 rounded-[12px] border border-mf-border bg-white p-3 text-mf-label font-semibold"><CircleCheck size={20} />{selected.label}</div>}
+          <label htmlFor="inspection-condition" className="rounded-[12px] border border-mf-border bg-white p-3">
+            <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Condição encontrada *</span>
+            <input id="inspection-condition" type="text" maxLength={100} value={draft.condition} onChange={(event) => setDraft({ ...draft, condition: event.target.value })} placeholder="O que foi encontrado no local?" className="w-full bg-transparent text-mf-body-sm outline-none" />
+            <span className="mt-1 block text-right text-mf-caption text-mf-muted">{draft.condition.length}/100</span>
           </label>
-          <label htmlFor="inspection-actions" className="rounded-[12px] border border-[#E9E0D4] bg-white p-3">
-            <span className="mb-2 block text-[12px] font-semibold text-[#716B67]">Ações realizadas *</span>
-            <textarea id="inspection-actions" rows={3} value={draft.actionsTaken} onChange={(event) => setDraft({ ...draft, actionsTaken: event.target.value })} placeholder="Descreva as ações realizadas." className="w-full resize-y bg-transparent text-[14px] outline-none" />
+          <label htmlFor="inspection-actions" className="rounded-[12px] border border-mf-border bg-white p-3">
+            <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Ações realizadas *</span>
+            <textarea id="inspection-actions" rows={3} value={draft.actionsTaken} onChange={(event) => setDraft({ ...draft, actionsTaken: event.target.value })} placeholder="Descreva as ações realizadas." className="w-full resize-y bg-transparent text-mf-body-sm outline-none" />
           </label>
-          <label htmlFor="inspection-note" className="rounded-[12px] border border-[#E9E0D4] bg-white p-3">
-            <span className="mb-2 block text-[12px] font-semibold text-[#716B67]">Observação</span>
-            <textarea id="inspection-note" rows={3} maxLength={1000} value={draft.notes} onChange={(event) => setDraft({ ...draft, notes: event.target.value })} placeholder="Descreva a situação encontrada durante a vistoria." className="w-full resize-y bg-transparent text-[14px] text-[#171717] outline-none placeholder:text-[#716B67]" />
+          <label htmlFor="inspection-note" className="rounded-[12px] border border-mf-border bg-white p-3">
+            <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Observação</span>
+            <textarea id="inspection-note" rows={3} maxLength={1000} value={draft.notes} onChange={(event) => setDraft({ ...draft, notes: event.target.value })} placeholder="Descreva a situação encontrada durante a vistoria." className="w-full resize-y bg-transparent text-mf-body-sm text-mf-ink outline-none placeholder:text-mf-muted" />
           </label>
-          {error && <p role="alert" className="text-[12px] text-[#9D352D]">{error}</p>}
-          {draftMessage && <p role="status" className="text-[12px] text-[#716B67]">{draftMessage}</p>}
+          {error && <p role="alert" className="text-mf-caption text-mf-danger">{error}</p>}
+          {draftMessage && <p role="status" className="text-mf-caption text-mf-muted">{draftMessage}</p>}
           <button type="button" className={secondary} disabled={remoteLoading || savingDraft} onClick={() => void saveDraft()}>{savingDraft ? "Salvando..." : "Salvar rascunho"}</button>
           <button type="button" disabled={remoteLoading || !draft.condition.trim() || !draft.actionsTaken.trim()} className={primary} onClick={() => setStage(3)}>Continuar</button>
         </>}
 
         {stage === 3 && <>
-          <div className="flex min-h-[88px] flex-col justify-center gap-[3px] rounded-[12px] border border-[#E9E0D4] bg-white px-3 py-[10px]">
+          <div className="flex min-h-[88px] flex-col justify-center gap-[3px] rounded-[12px] border border-mf-border bg-white px-3 py-[10px]">
             <p className="text-[15px] font-bold">{address?.street ?? (occurrenceQuery.isPending ? "Carregando localização..." : "Endereço não disponível")}</p>
-            <p className="text-[12px] text-[#716B67]">{address?.context ?? "Localização da ocorrência"}</p>
+            <p className="text-mf-caption text-mf-muted">{address?.context ?? "Localização da ocorrência"}</p>
           </div>
-          <section className="flex min-h-[290px] flex-col gap-3 rounded-[16px] border border-[#E9E0D4] bg-white p-4 text-[13px]">
+          <section className="flex min-h-[290px] flex-col gap-3 rounded-[16px] border border-mf-border bg-white p-4 text-mf-label">
             <p><strong>Condição encontrada</strong> · {draft.condition.trim() || "Não informada"}</p>
             <p><strong>Ações realizadas</strong> · {draft.actionsTaken.trim() || "Não informadas"}</p>
             <p><strong>Resultado</strong> · {draft.outcome ? getInspectionOutcomeLabel(draft.outcome) : "Não selecionado"}</p>
             <p><strong>Observação</strong> · {draft.notes.trim() || "Não preenchida"}</p>
           </section>
-          {photos.length > 0 && <div className="flex flex-wrap gap-[10px]" aria-label="Fotos da vistoria">{photos.map((photo) => <div key={photo.id} className="relative flex h-[82px] w-[104px] items-center justify-center overflow-hidden rounded-[10px] border border-[#E9E0D4] bg-[#F4EFE6]">{/* eslint-disable-next-line @next/next/no-img-element */}
+          {photos.length > 0 && <div className="flex flex-wrap gap-[10px]" aria-label="Fotos da vistoria">{photos.map((photo) => <div key={photo.id} className="relative flex h-[82px] w-[104px] items-center justify-center overflow-hidden rounded-[10px] border border-mf-border bg-mf-subtle">{/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo.url} alt="Foto vinculada à vistoria" className="h-full w-full object-cover" /></div>)}</div>}
-          {error && <p role="alert" className="rounded-[12px] bg-[#F8E3E0] p-3 text-[13px] text-[#9D352D]">{error}</p>}
+          {error && <p role="alert" className="rounded-[12px] bg-mf-danger-soft p-3 text-mf-label text-mf-danger">{error}</p>}
           <button type="button" disabled={!draft.outcome || submitting || remoteLoading || !draft.condition.trim() || !draft.actionsTaken.trim()} className={primary} onClick={() => void conclude()}>{submitting ? "Enviando..." : "Concluir vistoria"}</button>
-          {remoteLoading && <p className="text-[12px] text-[#716B67]">Consultando rascunho da API...</p>}
+          {remoteLoading && <p className="text-mf-caption text-mf-muted">Consultando rascunho da API...</p>}
           <button type="button" className={secondary} onClick={() => { setError(null); setStage(1); }}>Voltar e editar</button>
         </>}
       </div>
@@ -327,9 +327,9 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
 
 type OutcomeItem = (typeof INSPECTION_OUTCOMES)[number];
 function OutcomeOption({ item, checked, onSelect }: { item: OutcomeItem; checked: boolean; onSelect: () => void }) {
-  return <button type="button" aria-pressed={checked} onClick={onSelect} className={`flex h-[72px] w-full items-center gap-2 rounded-[12px] border bg-white p-3 text-left text-[13px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32] ${checked ? "border-[#C94F32] bg-[#FFF5F0]" : "border-[#E9E0D4]"}`}>
+  return <button type="button" aria-pressed={checked} onClick={onSelect} className={`flex h-[72px] w-full items-center gap-2 rounded-[12px] border bg-white p-3 text-left text-mf-label font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary ${checked ? "border-mf-primary bg-[#FFF5F0]" : "border-mf-border"}`}>
     {item.icon === "check" ? <CircleCheck size={20} aria-hidden /> : <TriangleAlert size={20} aria-hidden />}
     {item.label}
-    <span className="ml-auto flex h-4 w-4 items-center justify-center rounded-full border border-[#C94F32]" aria-hidden="true">{checked && <span className="h-2 w-2 rounded-full bg-[#C94F32]" />}</span>
+    <span className="ml-auto flex h-4 w-4 items-center justify-center rounded-full border border-mf-primary" aria-hidden="true">{checked && <span className="h-2 w-2 rounded-full bg-mf-primary" />}</span>
   </button>;
 }

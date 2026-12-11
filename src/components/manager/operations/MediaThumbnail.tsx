@@ -41,9 +41,9 @@ export function MediaThumbnail({
           overflow-hidden
           rounded-[10px]
           border
-          border-[#E9E0D4]
-          bg-[#F4EFE6]
-          text-[#584A57]
+          border-mf-border
+          bg-mf-subtle
+          text-mf-info
         `,
         className,
       )}

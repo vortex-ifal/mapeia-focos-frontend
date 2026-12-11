@@ -29,7 +29,7 @@ export function PriorityActionPanel({
         min-h-[360px]
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -38,10 +38,10 @@ export function PriorityActionPanel({
       <fieldset disabled={disabled || saving}>
         <legend
           className="
-            text-[20px]
+            text-mf-h3
             font-bold
             leading-[26px]
-            text-[#171717]
+            text-mf-ink
           "
         >
           Prioridade
@@ -62,19 +62,19 @@ export function PriorityActionPanel({
                     cursor-pointer
                     items-center
                     rounded-full
-                    bg-[#FAEBC8]
+                    bg-mf-warning-soft
                     px-3
-                    text-[12px]
+                    text-mf-caption
                     font-semibold
                     transition
                     focus-within:outline-none
                     focus-within:ring-2
-                    focus-within:ring-[#C94F32]
+                    focus-within:ring-mf-primary
                     focus-within:ring-offset-2
                     hover:bg-[#F6DFAB]
                   `,
-                  priority === "high" ? "text-[#171717]" : "text-[#9A6510]",
-                  selected && "ring-2 ring-[#C94F32] ring-offset-2",
+                  priority === "high" ? "text-mf-ink" : "text-mf-warning",
+                  selected && "ring-2 ring-mf-primary ring-offset-2",
                   (disabled || saving) && "cursor-not-allowed opacity-50",
                 )}
               >
@@ -100,12 +100,12 @@ export function PriorityActionPanel({
           className="
             mt-4
             rounded-[10px]
-            bg-[#F8E3E0]
+            bg-mf-danger-soft
             px-3
             py-2
           "
         >
-          <p className="text-[12px] leading-5 text-[#9D352D]">{errorMessage}</p>
+          <p className="text-mf-caption leading-5 text-mf-danger">{errorMessage}</p>
         </div>
       ) : null}
 

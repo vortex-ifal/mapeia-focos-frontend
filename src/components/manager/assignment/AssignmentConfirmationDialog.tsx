@@ -42,8 +42,8 @@ export function AssignmentConfirmationDialog({
           max-w-[390px]
           rounded-[16px]
           border
-          border-[#E9E0D4]
-          bg-[#FBF8F2]
+          border-mf-border
+          bg-mf-canvas
           p-[22px]
         "
       >
@@ -51,7 +51,7 @@ export function AssignmentConfirmationDialog({
           className="
             rounded-[14px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-5
           "
@@ -59,9 +59,9 @@ export function AssignmentConfirmationDialog({
           <h2
             id="assignment-dialog-title"
             className="
-              text-[20px]
+              text-mf-h3
               font-bold
-              text-[#171717]
+              text-mf-ink
             "
           >
             Confirmar atribuição?
@@ -70,9 +70,9 @@ export function AssignmentConfirmationDialog({
           <p
             className="
               mt-3
-              text-[13px]
+              text-mf-label
               leading-5
-              text-[#716B67]
+              text-mf-muted
             "
           >
             {agent.name} receberá esta ocorrência em sua fila de trabalho.

@@ -31,7 +31,7 @@ export function HeatMapLegend({
           gap-2.5
           rounded-[14px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white/95
           p-3.5
           shadow-md
@@ -42,20 +42,20 @@ export function HeatMapLegend({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[12px] font-bold text-[#171717]">
-          <Flame size={16} className="text-[#C94F32]" aria-hidden="true" />
+        <span className="flex items-center gap-1.5 text-mf-caption font-bold text-mf-ink">
+          <Flame size={16} className="text-mf-primary" aria-hidden="true" />
           Densidade de Risco
         </span>
 
         <span
           className="
             rounded-full
-            bg-[#F8E3E0]
+            bg-mf-danger-soft
             px-2
             py-0.5
-            text-[11px]
+            text-mf-caption
             font-semibold
-            text-[#C94F32]
+            text-mf-primary
           "
         >
           {formatHeatmapTotal(total)}
@@ -76,7 +76,7 @@ export function HeatMapLegend({
           "
         />
 
-        <div className="flex items-center justify-between text-[10px] font-medium text-[#716B67]">
+        <div className="flex items-center justify-between text-mf-caption font-medium text-mf-muted">
           <span>Baixa densidade</span>
           <span>Alta densidade</span>
         </div>
@@ -84,12 +84,12 @@ export function HeatMapLegend({
 
       {onLayerModeChange ? (
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-[#584A57]">
+          <div className="flex items-center justify-between text-mf-caption font-semibold text-mf-info">
             <span className="flex items-center gap-1">
               <Layers3 size={12} aria-hidden="true" />
               Camadas
             </span>
-            <span className="text-[10px] font-normal text-[#716B67]">
+            <span className="text-mf-caption font-normal text-mf-muted">
               {layerMode === "heat"
                 ? "Mancha térmica"
                 : layerMode === "points"
@@ -98,16 +98,16 @@ export function HeatMapLegend({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 rounded-[8px] bg-[#F4EFE6] p-0.5">
+          <div className="grid grid-cols-3 gap-1 rounded-[8px] bg-mf-subtle p-0.5">
             <button
               type="button"
               onClick={() => onLayerModeChange("heat")}
               aria-pressed={layerMode === "heat"}
               className={clsx(
-                "rounded-[6px] py-1 text-center text-[10px] font-medium transition-colors",
+                "rounded-[6px] py-1 text-center text-mf-caption font-medium transition-colors",
                 layerMode === "heat"
-                  ? "bg-white font-bold text-[#171717] shadow-xs"
-                  : "text-[#716B67] hover:text-[#171717]",
+                  ? "bg-white font-bold text-mf-ink shadow-xs"
+                  : "text-mf-muted hover:text-mf-ink",
               )}
             >
               Calor
@@ -117,10 +117,10 @@ export function HeatMapLegend({
               onClick={() => onLayerModeChange("points")}
               aria-pressed={layerMode === "points"}
               className={clsx(
-                "rounded-[6px] py-1 text-center text-[10px] font-medium transition-colors",
+                "rounded-[6px] py-1 text-center text-mf-caption font-medium transition-colors",
                 layerMode === "points"
-                  ? "bg-white font-bold text-[#171717] shadow-xs"
-                  : "text-[#716B67] hover:text-[#171717]",
+                  ? "bg-white font-bold text-mf-ink shadow-xs"
+                  : "text-mf-muted hover:text-mf-ink",
               )}
             >
               Pontos
@@ -130,10 +130,10 @@ export function HeatMapLegend({
               onClick={() => onLayerModeChange("both")}
               aria-pressed={layerMode === "both"}
               className={clsx(
-                "rounded-[6px] py-1 text-center text-[10px] font-medium transition-colors",
+                "rounded-[6px] py-1 text-center text-mf-caption font-medium transition-colors",
                 layerMode === "both"
-                  ? "bg-white font-bold text-[#171717] shadow-xs"
-                  : "text-[#716B67] hover:text-[#171717]",
+                  ? "bg-white font-bold text-mf-ink shadow-xs"
+                  : "text-mf-muted hover:text-mf-ink",
               )}
             >
               Ambos
@@ -155,24 +155,24 @@ export function HeatMapLegend({
             gap-1.5
             rounded-[8px]
             border
-            border-[#E9E0D4]
-            bg-[#FBF8F2]
+            border-mf-border
+            bg-mf-canvas
             px-2.5
             py-1.5
-            text-[11px]
+            text-mf-caption
             font-semibold
-            text-[#584A57]
+            text-mf-info
             transition-colors
-            hover:bg-[#F4EFE6]
-            hover:text-[#171717]
+            hover:bg-mf-subtle
+            hover:text-mf-ink
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-[#C94F32]
+            focus-visible:ring-mf-primary
           "
         >
           <LocateFixed
             size={13}
-            className="text-[#C94F32]"
+            className="text-mf-primary"
             aria-hidden="true"
           />
           Centralizar em Arapiraca

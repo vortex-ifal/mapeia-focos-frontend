@@ -186,8 +186,8 @@ export function HumanTriage() {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -221,7 +221,7 @@ export function HumanTriage() {
               font-extrabold
               leading-[1.2]
               tracking-[-0.6px]
-              text-[#171717]
+              text-mf-ink
             "
           >
             Triagem
@@ -312,10 +312,10 @@ function TriagePageState({ message, error = false }: TriagePageStateProps) {
     <main
       className="
         min-h-dvh
-        bg-[#FBF8F2]
+        bg-mf-canvas
         px-5
         py-[30px]
-        text-[#171717]
+        text-mf-ink
       "
     >
       <div
@@ -351,7 +351,7 @@ function TriagePageState({ message, error = false }: TriagePageStateProps) {
             max-w-[520px]
             rounded-[16px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-5
           "
@@ -359,8 +359,8 @@ function TriagePageState({ message, error = false }: TriagePageStateProps) {
           <p
             className={
               error
-                ? "text-[14px] text-[#9D352D]"
-                : "text-[14px] text-[#716B67]"
+                ? "text-mf-body-sm text-mf-danger"
+                : "text-mf-body-sm text-mf-muted"
             }
           >
             {message}

@@ -86,15 +86,15 @@ export function DayPriorities() {
   );
 
   if (!sessionChecked) {
-    return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+    return <main className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
   }
 
   return (
     <main
       className="
         min-h-dvh
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -129,14 +129,14 @@ export function DayPriorities() {
               justify-center
               rounded-[12px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
-              text-[#171717]
+              text-mf-ink
               transition-colors
-              hover:bg-[#F4EFE6]
+              hover:bg-mf-subtle
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >
@@ -161,7 +161,7 @@ export function DayPriorities() {
         >
           <h1
             className="
-              text-[26px]
+              text-mf-h2
               font-extrabold
               leading-[31px]
               tracking-[-0.4px]
@@ -173,9 +173,9 @@ export function DayPriorities() {
           <p
             className="
               mt-1
-              text-[12px]
+              text-mf-caption
               leading-[17px]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             Veja suas ocorrências atribuídas e identifique o que precisa de
@@ -192,7 +192,7 @@ export function DayPriorities() {
             items-center
             rounded-[12px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-[5px]
           "
@@ -210,18 +210,18 @@ export function DayPriorities() {
                 gap-[5px]
                 rounded-[9px]
                 px-3
-                text-[12px]
+                text-mf-caption
                 font-semibold
                 transition-colors
               `,
               view === "list"
                 ? `
-                    bg-[#F4EFE6]
-                    text-[#171717]
+                    bg-mf-subtle
+                    text-mf-ink
                   `
                 : `
                     bg-transparent
-                    text-[#716B67]
+                    text-mf-muted
                   `,
             )}
           >
@@ -242,18 +242,18 @@ export function DayPriorities() {
                 gap-[5px]
                 rounded-[9px]
                 px-3
-                text-[12px]
+                text-mf-caption
                 font-semibold
                 transition-colors
               `,
               view === "map"
                 ? `
-                    bg-[#F4EFE6]
-                    text-[#171717]
+                    bg-mf-subtle
+                    text-mf-ink
                   `
                 : `
                     bg-transparent
-                    text-[#716B67]
+                    text-mf-muted
                   `,
             )}
           >
@@ -265,11 +265,11 @@ export function DayPriorities() {
         <div className="mt-4">
           <p
             className="
-              text-[11px]
+              text-mf-caption
               font-semibold
               uppercase
               tracking-[0.06em]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             Ordenar por
@@ -294,20 +294,20 @@ export function DayPriorities() {
                   rounded-[12px]
                   border
                   px-[13px]
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
                   transition-colors
                 `,
                 sortBy === "area"
                   ? `
-                      border-[#C94F32]
-                      bg-[#FAEBC8]
-                      text-[#171717]
+                      border-mf-primary
+                      bg-mf-warning-soft
+                      text-mf-ink
                     `
                   : `
-                      border-[#E9E0D4]
+                      border-mf-border
                       bg-white
-                      text-[#171717]
+                      text-mf-ink
                     `,
               )}
             >
@@ -328,20 +328,20 @@ export function DayPriorities() {
                   rounded-[12px]
                   border
                   px-[13px]
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
                   transition-colors
                 `,
                 sortBy === "status"
                   ? `
-                      border-[#C94F32]
-                      bg-[#FAEBC8]
-                      text-[#171717]
+                      border-mf-primary
+                      bg-mf-warning-soft
+                      text-mf-ink
                     `
                   : `
-                      border-[#E9E0D4]
+                      border-mf-border
                       bg-white
-                      text-[#171717]
+                      text-mf-ink
                     `,
               )}
             >
@@ -356,13 +356,13 @@ export function DayPriorities() {
               className="
                 rounded-[12px]
                 border
-                border-[#E9E0D4]
+                border-mf-border
                 bg-white
                 px-4
                 py-10
                 text-center
-                text-[12px]
-                text-[#716B67]
+                text-mf-caption
+                text-mf-muted
               "
             >
               Carregando prioridades...
@@ -375,16 +375,16 @@ export function DayPriorities() {
               className="
                 rounded-[12px]
                 border
-                border-[#F8E3E0]
-                bg-[#F8E3E0]
+                border-mf-danger-soft
+                bg-mf-danger-soft
                 p-4
               "
             >
               <p
                 className="
-                  text-[12px]
+                  text-mf-caption
                   leading-5
-                  text-[#9D352D]
+                  text-mf-danger
                 "
               >
                 {worklistQuery.error instanceof Error
@@ -399,9 +399,9 @@ export function DayPriorities() {
                 }}
                 className="
                   mt-2
-                  text-[12px]
+                  text-mf-caption
                   font-bold
-                  text-[#9D352D]
+                  text-mf-danger
                   underline
                   underline-offset-2
                 "
@@ -418,7 +418,7 @@ export function DayPriorities() {
               className="
                 rounded-[12px]
                 border
-                border-[#E9E0D4]
+                border-mf-border
                 bg-white
                 px-4
                 py-10
@@ -427,9 +427,9 @@ export function DayPriorities() {
             >
               <p
                 className="
-                  text-[13px]
+                  text-mf-label
                   font-semibold
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 Nenhuma ocorrência atribuída
@@ -438,9 +438,9 @@ export function DayPriorities() {
               <p
                 className="
                   mt-1
-                  text-[12px]
+                  text-mf-caption
                   leading-5
-                  text-[#716B67]
+                  text-mf-muted
                 "
               >
                 Quando uma ocorrência for encaminhada para você, ela aparecerá

@@ -34,12 +34,12 @@ export function AgentOption({
         transition
         focus-visible:outline-none
         focus-visible:ring-2
-        focus-visible:ring-[#C94F32]
+        focus-visible:ring-mf-primary
         focus-visible:ring-offset-2
         ${
           selected
-            ? "border-[#C94F32] bg-[#FBF8F2]"
-            : "border-[#E9E0D4] bg-white hover:bg-[#FBF8F2]"
+            ? "border-mf-primary bg-mf-canvas"
+            : "border-mf-border bg-white hover:bg-mf-canvas"
         }
         ${disabled ? "cursor-default" : "cursor-pointer"}
       `}
@@ -54,7 +54,7 @@ export function AgentOption({
           items-center
           justify-center
           rounded-full
-          bg-[#EEE8ED]
+          bg-mf-info-soft
         "
       />
 
@@ -63,9 +63,9 @@ export function AgentOption({
           className="
             block
             truncate
-            text-[13px]
+            text-mf-label
             font-bold
-            text-[#171717]
+            text-mf-ink
           "
         >
           {agent.name}
@@ -76,8 +76,8 @@ export function AgentOption({
             mt-1
             block
             truncate
-            text-[11px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
           "
         >
           {getAgentMetadata(agent)}
@@ -95,7 +95,7 @@ export function AgentOption({
           justify-center
           rounded-full
           border
-          ${selected ? "border-[#C94F32]" : "border-[#E9E0D4]"}
+          ${selected ? "border-mf-primary" : "border-mf-border"}
         `}
       >
         {selected ? (
@@ -104,7 +104,7 @@ export function AgentOption({
               h-2
               w-2
               rounded-full
-              bg-[#C94F32]
+              bg-mf-primary
             "
           />
         ) : null}

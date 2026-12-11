@@ -54,7 +54,7 @@ function CitizenProfileContent() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -78,20 +78,20 @@ function CitizenProfileContent() {
         />
 
         {isLoading ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
-            <Loader2 size={28} className="animate-spin text-[#C94F32]" />
-            <p className="text-[14px] font-medium">Carregando perfil...</p>
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-mf-muted">
+            <Loader2 size={28} className="animate-spin text-mf-primary" />
+            <p className="text-mf-body-sm font-medium">Carregando perfil...</p>
           </div>
         ) : isError || !profile ? (
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-[#C94F32]"
+              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-[14px] font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-[13px] text-[#A83820]">
+                <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
+                <p className="mt-1 text-mf-label text-[#A83820]">
                   Tente carregar novamente ou sair da conta.
                 </p>
               </div>
@@ -119,36 +119,36 @@ function CitizenProfileContent() {
             <section className="mt-[4px] flex items-center gap-[14px]">
               <div
                 aria-hidden="true"
-                className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full bg-[#EFEAE2] text-[#171717]"
+                className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full bg-[#EFEAE2] text-mf-ink"
               >
                 <User size={24} strokeWidth={1.8} />
               </div>
 
               <div>
-                <h2 className="text-[18px] font-bold leading-[23px] text-[#171717]">
+                <h2 className="text-[18px] font-bold leading-[23px] text-mf-ink">
                   {profile.name}
                 </h2>
-                <p className="mt-[2px] text-[13px] leading-[18px] text-[#716B67]">
+                <p className="mt-[2px] text-mf-label leading-[18px] text-mf-muted">
                   Conta do cidadão
                 </p>
               </div>
             </section>
 
             <section className="flex flex-col gap-[12px]">
-              <div className="rounded-[14px] border border-[#E9E0D4] bg-white px-[14px] py-[12px]">
-                <span className="block text-[12px] font-medium leading-[16px] text-[#716B67]">
+              <div className="rounded-[14px] border border-mf-border bg-white px-[14px] py-[12px]">
+                <span className="block text-mf-caption font-medium leading-[16px] text-mf-muted">
                   Nome de exibição
                 </span>
-                <p className="mt-[4px] text-[14px] leading-[20px] text-[#584A57]">
+                <p className="mt-[4px] text-mf-body-sm leading-[20px] text-mf-info">
                   {profile.name}
                 </p>
               </div>
 
-              <div className="rounded-[14px] border border-[#E9E0D4] bg-white px-[14px] py-[12px]">
-                <span className="block text-[12px] font-medium leading-[16px] text-[#716B67]">
+              <div className="rounded-[14px] border border-mf-border bg-white px-[14px] py-[12px]">
+                <span className="block text-mf-caption font-medium leading-[16px] text-mf-muted">
                   E-mail
                 </span>
-                <p className="mt-[4px] break-all text-[14px] leading-[20px] text-[#584A57]">
+                <p className="mt-[4px] break-all text-mf-body-sm leading-[20px] text-mf-info">
                   {profile.email}
                 </p>
               </div>
@@ -158,10 +158,10 @@ function CitizenProfileContent() {
               <Eye
                 size={18}
                 strokeWidth={1.8}
-                className="mt-0.5 shrink-0 text-[#171717]"
+                className="mt-0.5 shrink-0 text-mf-ink"
                 aria-hidden="true"
               />
-              <p className="text-[12px] leading-[1.45] text-[#4E4750]">
+              <p className="text-mf-caption leading-[1.45] text-[#4E4750]">
                 Seu nome e seu e-mail não são exibidos para agentes nem para o
                 público. Eles servem apenas para acesso à conta e acompanhamento
                 dos seus registros.

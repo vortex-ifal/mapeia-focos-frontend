@@ -20,11 +20,11 @@ export function MapControlsLegend({ className }: MapControlsLegendProps) {
           gap-2
           rounded-[12px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           px-[10px]
-          text-[11px]
-          text-[#584A57]
+          text-mf-caption
+          text-mf-info
           shadow-sm
         `,
         className,

@@ -49,10 +49,10 @@ export function CitizenSessionGuard({ children }: CitizenSessionGuardProps) {
 
   if (!isAuthorized) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#FBF8F2] text-[#716B67]">
+      <main className="flex min-h-dvh items-center justify-center bg-mf-canvas text-mf-muted">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 size={28} className="animate-spin text-[#C94F32]" />
-          <p className="text-[14px] font-medium">Verificando sessão...</p>
+          <Loader2 size={28} className="animate-spin text-mf-primary" />
+          <p className="text-mf-body-sm font-medium">Verificando sessão...</p>
         </div>
       </main>
     );

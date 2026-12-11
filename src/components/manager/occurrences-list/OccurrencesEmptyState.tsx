@@ -8,21 +8,21 @@ export function OccurrencesEmptyState({
   return (
     <div
       className="
-        rounded-[12px]
+        mf-empty-state
+        rounded-mf-md
         border
         border-dashed
-        border-[#E9E0D4]
-        bg-[#FBF8F2]
+        border-mf-border
+        bg-mf-canvas
         px-6
         py-12
-        text-center
       "
     >
       <p
         className="
-          text-[13px]
+          text-mf-label
           font-semibold
-          text-[#171717]
+          text-mf-ink
         "
       >
         {filtered
@@ -34,8 +34,8 @@ export function OccurrencesEmptyState({
         <p
           className="
             mt-2
-            text-[12px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
           "
         >
           Tente alterar os termos da busca ou os filtros selecionados.

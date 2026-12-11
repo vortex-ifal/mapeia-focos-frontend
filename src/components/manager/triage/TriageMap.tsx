@@ -19,10 +19,10 @@ const TriageMapLeaflet = dynamic(
           justify-center
           rounded-[14px]
           border
-          border-[#E9E0D4]
-          bg-[#F4EFE6]
-          text-[12px]
-          text-[#716B67]
+          border-mf-border
+          bg-mf-subtle
+          text-mf-caption
+          text-mf-muted
         "
       >
         Carregando mapa...

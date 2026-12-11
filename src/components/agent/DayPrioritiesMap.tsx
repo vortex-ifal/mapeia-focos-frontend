@@ -65,8 +65,8 @@ export function DayPrioritiesMap({ occurrences }: DayPrioritiesMapProps) {
         overflow-hidden
         rounded-[14px]
         border
-        border-[#E9E0D4]
-        bg-[#F4EFE6]
+        border-mf-border
+        bg-mf-subtle
       "
     >
       <div
@@ -130,9 +130,9 @@ export function DayPrioritiesMap({ occurrences }: DayPrioritiesMapProps) {
             px-4
             py-3
             text-center
-            text-[12px]
+            text-mf-caption
             leading-5
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Nenhuma ocorrência possui localização disponível.

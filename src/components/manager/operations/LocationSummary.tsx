@@ -19,7 +19,7 @@ export function LocationSummary({
           w-full
           rounded-[12px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           px-3
           py-[10px]
@@ -32,7 +32,7 @@ export function LocationSummary({
           text-[15px]
           font-bold
           leading-[20px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {address}
@@ -41,9 +41,9 @@ export function LocationSummary({
       <p
         className="
           mt-[3px]
-          text-[12px]
+          text-mf-caption
           leading-4
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {context}

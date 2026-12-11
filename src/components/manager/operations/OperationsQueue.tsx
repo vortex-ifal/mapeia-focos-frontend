@@ -32,7 +32,7 @@ export function OperationsQueue({
         overflow-hidden
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-4
         lg:h-full
@@ -52,10 +52,10 @@ export function OperationsQueue({
           <h2
             id="operations-queue-title"
             className="
-              text-[20px]
+              text-mf-h3
               font-bold
               leading-[1.2]
-              text-[#171717]
+              text-mf-ink
             "
           >
             Atenção agora
@@ -64,9 +64,9 @@ export function OperationsQueue({
           <p
             className="
               mt-1
-              text-[12px]
+              text-mf-caption
               leading-[1.35]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             Fila operacional priorizada
@@ -93,13 +93,13 @@ export function OperationsQueue({
             className="
               rounded-[12px]
               border
-              border-[#E9E0D4]
-              bg-[#FBF8F2]
+              border-mf-border
+              bg-mf-canvas
               px-4
               py-8
               text-center
-              text-[12px]
-              text-[#716B67]
+              text-mf-caption
+              text-mf-muted
             "
           >
             Carregando fila operacional...
@@ -112,17 +112,17 @@ export function OperationsQueue({
             className="
               rounded-[12px]
               border
-              border-[#F8E3E0]
-              bg-[#F8E3E0]
+              border-mf-danger-soft
+              bg-mf-danger-soft
               px-4
               py-5
             "
           >
             <p
               className="
-                text-[12px]
+                text-mf-caption
                 leading-[1.45]
-                text-[#9D352D]
+                text-mf-danger
               "
             >
               {errorMessage}
@@ -134,9 +134,9 @@ export function OperationsQueue({
                 onClick={onRetry}
                 className="
                   mt-3
-                  text-[12px]
+                  text-mf-caption
                   font-bold
-                  text-[#9D352D]
+                  text-mf-danger
                   underline
                   underline-offset-2
                 "
@@ -153,12 +153,12 @@ export function OperationsQueue({
               rounded-[12px]
               border
               border-dashed
-              border-[#E9E0D4]
+              border-mf-border
               px-4
               py-8
               text-center
-              text-[12px]
-              text-[#716B67]
+              text-mf-caption
+              text-mf-muted
             "
           >
             Nenhuma ocorrência aguardando triagem.

@@ -57,7 +57,7 @@ function ChangeCitizenPasswordContent() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -118,14 +118,14 @@ function ChangeCitizenPasswordContent() {
             {...register("confirmNewPassword")}
           />
 
-          <p className="text-[12px] leading-[16px] text-[#716B67]">
+          <p className="text-mf-caption leading-[16px] text-mf-muted">
             A nova senha deve ter pelo menos 8 caracteres.
           </p>
 
           {submitError ? (
             <p
               role="alert"
-              className="rounded-[10px] bg-[#F8E3E0] px-3 py-2 text-[12px] leading-4 text-[#9D352D]"
+              className="rounded-[10px] bg-mf-danger-soft px-3 py-2 text-mf-caption leading-4 text-mf-danger"
             >
               {submitError}
             </p>

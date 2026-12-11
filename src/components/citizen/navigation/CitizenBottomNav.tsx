@@ -69,8 +69,8 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
         bottom-0
         z-40
         bg-gradient-to-t
-        from-[#FBF8F2]
-        via-[#FBF8F2]/95
+        from-mf-canvas
+        via-mf-canvas/95
         to-transparent
         pb-[max(14px,env(safe-area-inset-bottom))]
         pt-2
@@ -95,7 +95,7 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
             gap-1
             rounded-[16px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-[6px]
             shadow-[0_2px_12px_rgba(23,23,23,0.04)]
@@ -124,22 +124,22 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
                     transition
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[#C94F32]
+                    focus-visible:ring-mf-primary
                   `,
                   isActive
-                    ? "bg-[#F3ECE4] text-[#C94F32]"
-                    : "text-[#584A57] hover:bg-[#FAF6F0]",
+                    ? "bg-[#F3ECE4] text-mf-primary"
+                    : "text-mf-info hover:bg-[#FAF6F0]",
                 )}
               >
                 <Icon
                   size={20}
                   strokeWidth={1.9}
                   aria-hidden="true"
-                  className={isActive ? "text-[#C94F32]" : "text-[#171717]"}
+                  className={isActive ? "text-mf-primary" : "text-mf-ink"}
                 />
                 <span
                   className={clsx(
-                    "text-[11px] leading-[14px]",
+                    "text-mf-caption leading-[14px]",
                     isActive ? "font-semibold" : "font-medium",
                   )}
                 >

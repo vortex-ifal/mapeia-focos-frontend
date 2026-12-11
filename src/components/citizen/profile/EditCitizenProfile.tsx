@@ -104,7 +104,7 @@ function EditCitizenProfileContent() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -128,20 +128,20 @@ function EditCitizenProfileContent() {
         />
 
         {isLoading ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
-            <Loader2 size={28} className="animate-spin text-[#C94F32]" />
-            <p className="text-[14px] font-medium">Carregando dados...</p>
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-mf-muted">
+            <Loader2 size={28} className="animate-spin text-mf-primary" />
+            <p className="text-mf-body-sm font-medium">Carregando dados...</p>
           </div>
         ) : isError || !profile ? (
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-[#C94F32]"
+              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-[14px] font-semibold">{loadErrorMessage}</p>
-                <p className="mt-1 text-[13px] text-[#A83820]">
+                <p className="text-mf-body-sm font-semibold">{loadErrorMessage}</p>
+                <p className="mt-1 text-mf-label text-[#A83820]">
                   Tente carregar novamente ou volte para a tela de perfil.
                 </p>
               </div>
@@ -183,16 +183,16 @@ function EditCitizenProfileContent() {
                     px-[14px]
                     py-[12px]
                     transition
-                    focus-within:border-[#C94F32]
+                    focus-within:border-mf-primary
                     focus-within:ring-1
-                    focus-within:ring-[#C94F32]/15
+                    focus-within:ring-mf-primary/15
                   `,
-                  errors.name ? "border-[#9D352D]" : "border-[#E9E0D4]",
+                  errors.name ? "border-mf-danger" : "border-mf-border",
                 )}
               >
                 <label
                   htmlFor="citizen-edit-name"
-                  className="mb-1 text-[12px] font-medium leading-4 text-[#716B67]"
+                  className="mb-1 text-mf-caption font-medium leading-4 text-mf-muted"
                 >
                   Nome de exibição
                 </label>
@@ -212,11 +212,11 @@ function EditCitizenProfileContent() {
                     border-0
                     bg-transparent
                     p-0
-                    text-[14px]
+                    text-mf-body-sm
                     leading-[20px]
-                    text-[#171717]
+                    text-mf-ink
                     outline-none
-                    placeholder:text-[#716B67]
+                    placeholder:text-mf-muted
                   "
                   {...register("name")}
                 />
@@ -226,17 +226,17 @@ function EditCitizenProfileContent() {
                 <p
                   id="citizen-edit-name-error"
                   role="alert"
-                  className="mt-1 text-[12px] leading-4 text-[#9D352D]"
+                  className="mt-1 text-mf-caption leading-4 text-mf-danger"
                 >
                   {errors.name.message}
                 </p>
               ) : null}
             </div>
 
-            <div className="flex min-h-[72px] flex-col justify-center rounded-[14px] border border-[#E9E0D4] bg-[#FDFCF9] px-[14px] py-[12px]">
+            <div className="flex min-h-[72px] flex-col justify-center rounded-[14px] border border-mf-border bg-[#FDFCF9] px-[14px] py-[12px]">
               <label
                 htmlFor="citizen-edit-email"
-                className="mb-1 text-[12px] font-medium leading-4 text-[#716B67]"
+                className="mb-1 text-mf-caption font-medium leading-4 text-mf-muted"
               >
                 E-mail
               </label>
@@ -255,9 +255,9 @@ function EditCitizenProfileContent() {
                   border-0
                   bg-transparent
                   p-0
-                  text-[14px]
+                  text-mf-body-sm
                   leading-[20px]
-                  text-[#716B67]
+                  text-mf-muted
                   outline-none
                 "
               />
@@ -266,7 +266,7 @@ function EditCitizenProfileContent() {
             {submitError ? (
               <p
                 role="alert"
-                className="rounded-[10px] bg-[#F8E3E0] px-3 py-2 text-[12px] leading-4 text-[#9D352D]"
+                className="rounded-[10px] bg-mf-danger-soft px-3 py-2 text-mf-caption leading-4 text-mf-danger"
               >
                 {submitError}
               </p>

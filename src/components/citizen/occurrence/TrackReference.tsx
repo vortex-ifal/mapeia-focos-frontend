@@ -80,7 +80,7 @@ export function TrackReference() {
   const isButtonDisabled = !reference.trim() || isLoading;
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -101,24 +101,24 @@ export function TrackReference() {
             type="button"
             onClick={handleBack}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white transition hover:bg-[#FDFCFA] active:scale-[0.98]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white transition hover:bg-[#FDFCFA] active:scale-[0.98]"
           >
-            <ArrowLeft size={20} className="text-[#171717]" />
+            <ArrowLeft size={20} className="text-mf-ink" />
           </button>
 
-          <h1 className="ml-[10px] text-[18px] font-bold text-[#171717]">
+          <h1 className="ml-[10px] text-[18px] font-bold text-mf-ink">
             Acompanhar ocorrência
           </h1>
         </header>
 
         <section className="mt-[20px]">
-          <p className="text-[14px] leading-[1.4] text-[#716B67]">
+          <p className="text-mf-body-sm leading-[1.4] text-mf-muted">
             Consulte o andamento pelo código de referência.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-[16px]">
-            <label className="relative block rounded-[14px] border border-[#E9E0D4] bg-white px-[14px] py-[10px] shadow-sm transition focus-within:border-[#C94F32] focus-within:ring-1 focus-within:ring-[#C94F32]">
-              <span className="block text-[12px] font-semibold text-[#716B67]">
+            <label className="relative block rounded-[14px] border border-mf-border bg-white px-[14px] py-[10px] shadow-sm transition focus-within:border-mf-primary focus-within:ring-1 focus-within:ring-mf-primary">
+              <span className="block text-mf-caption font-semibold text-mf-muted">
                 Referência
               </span>
 
@@ -130,18 +130,18 @@ export function TrackReference() {
                 placeholder="MF-0248"
                 disabled={isLoading}
                 autoComplete="off"
-                className="mt-[4px] w-full bg-transparent text-[15px] font-semibold text-[#171717] outline-none placeholder:text-[#A39B95] disabled:opacity-60"
+                className="mt-[4px] w-full bg-transparent text-[15px] font-semibold text-mf-ink outline-none placeholder:text-[#A39B95] disabled:opacity-60"
               />
             </label>
 
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-[14px] flex items-start gap-2 rounded-[12px] border border-[#F2C2B8] bg-[#FDF0ED] px-[14px] py-[12px] text-[13px] font-medium text-[#C94F32]"
+                className="mt-[14px] flex items-start gap-2 rounded-[12px] border border-[#F2C2B8] bg-[#FDF0ED] px-[14px] py-[12px] text-mf-label font-medium text-mf-primary"
               >
                 <CircleAlert
                   size={18}
-                  className="mt-0.5 shrink-0 text-[#C94F32]"
+                  className="mt-0.5 shrink-0 text-mf-primary"
                 />
                 <span>{errorMessage}</span>
               </div>
@@ -150,7 +150,7 @@ export function TrackReference() {
             <button
               type="submit"
               disabled={isButtonDisabled}
-              className="mt-[16px] flex h-[52px] w-full items-center justify-center rounded-[14px] bg-[#C94F32] px-4 text-center text-[14px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#C94F32]"
+              className="mt-[16px] flex h-[52px] w-full items-center justify-center rounded-[14px] bg-mf-primary px-4 text-center text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-mf-primary"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">

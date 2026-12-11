@@ -28,38 +28,8 @@ export function Button({
   const isDisabled = disabled || loading;
 
   const classes = clsx(
-    `
-      flex
-      h-12
-      items-center
-      justify-center
-      rounded-[12px]
-      px-4
-      text-center
-      text-[14px]
-      font-bold
-      no-underline
-      transition
-      focus-visible:outline-none
-      focus-visible:ring-2
-      focus-visible:ring-[#C94F32]
-      focus-visible:ring-offset-2
-    `,
-    variant === "primary"
-      ? `
-          bg-[#C94F32]
-          text-white
-          hover:bg-[#B9472E]
-          active:scale-[0.99]
-        `
-      : `
-          border
-          border-[#E9E0D4]
-          bg-white
-          text-[#171717]
-          hover:bg-[#F4EFE6]
-          active:scale-[0.99]
-        `,
+    "mf-button text-center no-underline active:scale-[0.99]",
+    variant === "primary" ? "mf-button-primary" : "mf-button-secondary",
     isDisabled && "cursor-not-allowed opacity-50",
     className,
   );

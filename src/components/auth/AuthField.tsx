@@ -43,17 +43,17 @@ export function AuthField({
             px-[13px]
             py-[10px]
             transition
-            focus-within:border-[#C94F32]
+            focus-within:border-mf-primary
             focus-within:ring-1
-            focus-within:ring-[#C94F32]/15
+            focus-within:ring-mf-primary/15
           `,
-          error ? "border-[#9D352D]" : "border-[#E9E0D4]",
+          error ? "border-mf-danger" : "border-mf-border",
           className,
         )}
       >
         <label
           htmlFor={id}
-          className="mb-1 text-[11px] leading-4 text-[#584A57]"
+          className="mb-1 text-mf-caption leading-4 text-mf-info"
         >
           {label}
         </label>
@@ -71,11 +71,11 @@ export function AuthField({
               border-0
               bg-transparent
               p-0
-              text-[12px]
+              text-mf-caption
               leading-[18px]
-              text-[#171717]
+              text-mf-ink
               outline-none
-              placeholder:text-[#716B67]
+              placeholder:text-mf-muted
             "
           />
 
@@ -92,12 +92,12 @@ export function AuthField({
                 items-center
                 justify-center
                 rounded
-                text-[#716B67]
+                text-mf-muted
                 transition-colors
-                hover:text-[#171717]
+                hover:text-mf-ink
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
               "
             >
               {showPassword ? (
@@ -114,7 +114,7 @@ export function AuthField({
         <p
           id={errorId}
           role="alert"
-          className="mt-1 text-[11px] leading-4 text-[#9D352D]"
+          className="mt-1 text-mf-caption leading-4 text-mf-danger"
         >
           {error}
         </p>

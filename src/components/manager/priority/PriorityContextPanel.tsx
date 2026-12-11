@@ -16,7 +16,7 @@ export function PriorityContextPanel({
         min-h-[360px]
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -24,11 +24,11 @@ export function PriorityContextPanel({
     >
       <h2
         className="
-          text-[26px]
+          text-mf-h2
           font-extrabold
           leading-[33px]
           tracking-[-0.4px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {occurrence.displayCode}
@@ -39,7 +39,7 @@ export function PriorityContextPanel({
           label={getPriorityStatusLabel(occurrence)}
           className={
             occurrence.status.key === "pending_rescheduling"
-              ? "bg-[#FAEBC8] text-[#9A6510]"
+              ? "bg-mf-warning-soft text-mf-warning"
               : undefined
           }
         />
@@ -49,9 +49,9 @@ export function PriorityContextPanel({
         className="
           mt-[10px]
           max-w-[520px]
-          text-[12px]
+          text-mf-caption
           leading-[18px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {occurrence.address}

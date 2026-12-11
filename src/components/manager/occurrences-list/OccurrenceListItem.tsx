@@ -25,24 +25,24 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
         shrink-0
         rounded-[12px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         px-[15px]
         py-[13px]
         transition-colors
-        hover:bg-[#FBF8F2]
+        hover:bg-mf-canvas
         focus-visible:outline-none
         focus-visible:ring-2
-        focus-visible:ring-[#C94F32]
+        focus-visible:ring-mf-primary
         focus-visible:ring-offset-2
       "
     >
       <p
         className="
-          text-[13px]
+          text-mf-label
           font-extrabold
           leading-[17px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {occurrence.displayCode}
@@ -51,12 +51,12 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
       {occurrence.isArchived || isPendingRescheduling ? (
         <div className="mt-[7px] flex flex-wrap gap-1.5">
           {isPendingRescheduling ? (
-            <span className="inline-flex items-center rounded-full bg-[#FAEBC8] px-3 py-1 text-[11px] font-bold text-[#9A6510]">
+            <span className="inline-flex items-center rounded-full bg-mf-warning-soft px-3 py-1 text-mf-caption font-bold text-mf-warning">
               Pendente / Reprogramação
             </span>
           ) : null}
           {occurrence.isArchived ? (
-            <span className="inline-flex items-center rounded-full border border-[#D2CBC5] bg-[#F4EFE6] px-3 py-1 text-[11px] font-bold text-[#584A57]">
+            <span className="inline-flex items-center rounded-full border border-[#D2CBC5] bg-mf-subtle px-3 py-1 text-mf-caption font-bold text-mf-info">
               Arquivada
             </span>
           ) : null}
@@ -66,9 +66,9 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
       <p
         className="
           mt-[5px]
-          text-[12px]
+          text-mf-caption
           leading-4
-          text-[#171717]
+          text-mf-ink
         "
       >
         {isPendingRescheduling
@@ -79,9 +79,9 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
       <p
         className="
           mt-[5px]
-          text-[11px]
+          text-mf-caption
           leading-[14px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {formatElapsedDuration(occurrence.elapsedMinutes)}

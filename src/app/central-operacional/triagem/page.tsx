@@ -15,10 +15,10 @@ export default function HumanTriagePage() {
         <main
           className="
             min-h-dvh
-            bg-[#FBF8F2]
+            bg-mf-canvas
             px-5
             py-8
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Carregando triagem...

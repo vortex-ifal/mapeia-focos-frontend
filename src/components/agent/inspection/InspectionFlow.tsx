@@ -262,7 +262,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
     : "Localização da ocorrência";
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col px-[18px] pb-8 pt-4 max-[360px]:px-4">
         <header className="flex h-12 items-center gap-3">
           <button
@@ -270,18 +270,18 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
             onClick={handleHeaderBack}
             aria-label="Voltar"
             title="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white text-[#171717] shadow-sm transition-colors hover:bg-[#F4EFE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32] focus-visible:ring-offset-2"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white text-mf-ink shadow-sm transition-colors hover:bg-mf-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2"
           >
             <ArrowLeft size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
 
-          <h1 className="text-[18px] font-extrabold leading-tight tracking-[-0.2px] text-[#171717]">
+          <h1 className="text-[18px] font-extrabold leading-tight tracking-[-0.2px] text-mf-ink">
             {headerTitle}
           </h1>
         </header>
 
         {occurrenceQuery.isPending ? (
-          <div className="mt-5 rounded-[14px] border border-[#E9E0D4] bg-white p-6 text-center text-[13px] text-[#716B67]">
+          <div className="mt-5 rounded-[14px] border border-mf-border bg-white p-6 text-center text-mf-label text-mf-muted">
             Carregando informações da ocorrência...
           </div>
         ) : null}
@@ -289,9 +289,9 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         {occurrenceQuery.isError ? (
           <div
             role="alert"
-            className="mt-5 rounded-[14px] border border-[#F8E3E0] bg-[#F8E3E0] p-4 text-left"
+            className="mt-5 rounded-[14px] border border-mf-danger-soft bg-mf-danger-soft p-4 text-left"
           >
-            <p className="text-[13px] leading-5 text-[#9D352D]">
+            <p className="text-mf-label leading-5 text-mf-danger">
               {occurrenceQuery.error instanceof Error
                 ? occurrenceQuery.error.message
                 : "Não foi possível carregar os dados da ocorrência."}
@@ -303,14 +303,14 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
                 onClick={() => {
                   void occurrenceQuery.refetch();
                 }}
-                className="text-[12px] font-bold text-[#9D352D] underline underline-offset-2"
+                className="text-mf-caption font-bold text-mf-danger underline underline-offset-2"
               >
                 Tentar novamente
               </button>
 
               <Link
                 href={occurrenceDetailsPath}
-                className="text-[12px] font-semibold text-[#716B67] underline underline-offset-2"
+                className="text-mf-caption font-semibold text-mf-muted underline underline-offset-2"
               >
                 Voltar aos detalhes
               </Link>
@@ -321,18 +321,18 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         {occurrence && !canInspect ? (
           <div
             role="alert"
-            className="mt-5 rounded-[14px] border border-[#E9E0D4] bg-white p-5"
+            className="mt-5 rounded-[14px] border border-mf-border bg-white p-5"
           >
-            <h2 className="text-[15px] font-bold text-[#171717]">
+            <h2 className="text-[15px] font-bold text-mf-ink">
               Vistoria indisponível
             </h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#716B67]">
+            <p className="mt-1.5 text-mf-label leading-relaxed text-mf-muted">
               A vistoria só pode ser registrada quando a ocorrência estiver
               encaminhada para vistoria.
             </p>
             <Link
               href={occurrenceDetailsPath}
-              className="mt-4 flex h-[48px] w-full items-center justify-center rounded-[14px] border border-[#E9E0D4] bg-white px-4 text-[14px] font-bold text-[#171717] no-underline transition hover:bg-[#F4EFE6]"
+              className="mt-4 flex h-[48px] w-full items-center justify-center rounded-[14px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink no-underline transition hover:bg-mf-subtle"
             >
               Voltar aos detalhes
             </Link>

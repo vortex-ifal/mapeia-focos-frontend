@@ -23,18 +23,18 @@ const selectClasses = `
   cursor-pointer
   rounded-[12px]
   border
-  border-[#E9E0D4]
+  border-mf-border
   bg-white
   px-4
   pr-10
-  text-[12px]
+  text-mf-caption
   font-semibold
-  text-[#171717]
+  text-mf-ink
   outline-none
   transition-colors
-  hover:bg-[#FBF8F2]
+  hover:bg-mf-canvas
   focus:ring-2
-  focus:ring-[#C94F32]
+  focus:ring-mf-primary
   focus:ring-offset-1
 `;
 
@@ -70,7 +70,7 @@ export function OccurrencesFilters({
           gap-3
           rounded-[12px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           px-3
           sm:w-[420px]
@@ -82,7 +82,7 @@ export function OccurrencesFilters({
           strokeWidth={1.8}
           className="
             shrink-0
-            text-[#171717]
+            text-mf-ink
           "
           aria-hidden="true"
         />
@@ -97,10 +97,10 @@ export function OccurrencesFilters({
             min-w-0
             flex-1
             bg-transparent
-            text-[12px]
-            text-[#171717]
+            text-mf-caption
+            text-mf-ink
             outline-none
-            placeholder:text-[#716B67]
+            placeholder:text-mf-muted
           "
         />
       </label>

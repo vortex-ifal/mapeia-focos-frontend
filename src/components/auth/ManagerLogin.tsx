@@ -65,10 +65,10 @@ export function ManagerLogin() {
         grid
         min-h-dvh
         grid-rows-[auto_1fr_auto]
-        bg-[#FBF8F2]
+        bg-mf-canvas
         px-4
         py-7
-        text-[#171717]
+        text-mf-ink
         max-sm:py-5
       "
     >
@@ -80,7 +80,7 @@ export function ManagerLogin() {
             rounded-sm
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-[#C94F32]
+            focus-visible:ring-mf-primary
             focus-visible:ring-offset-2
           "
         >
@@ -110,7 +110,7 @@ export function ManagerLogin() {
             max-w-[558px]
             rounded-[16px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             px-[43px]
             py-[36px]
@@ -121,7 +121,7 @@ export function ManagerLogin() {
           <div>
             <h1
               className="
-                text-[32px]
+                text-mf-h1
                 font-bold
                 leading-[1.2]
                 tracking-[-0.02em]
@@ -134,9 +134,9 @@ export function ManagerLogin() {
               className="
                 mt-2
                 max-w-[472px]
-                text-[12px]
+                text-mf-caption
                 leading-[1.65]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               Use as credenciais disponibilizadas pela equipe responsável para
@@ -171,16 +171,16 @@ export function ManagerLogin() {
               <button
                 type="button"
                 className="
-                  text-[12px]
+                  text-mf-caption
                   font-medium
-                  text-[#C94F32]
+                  text-mf-primary
                   underline
                   underline-offset-2
                   transition-colors
-                  hover:text-[#9D352D]
+                  hover:text-mf-danger
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-[#C94F32]
+                  focus-visible:ring-mf-primary
                   focus-visible:ring-offset-2
                 "
               >
@@ -193,12 +193,12 @@ export function ManagerLogin() {
                   className="
                     mt-3
                     rounded-[8px]
-                    bg-[#F8E3E0]
+                    bg-mf-danger-soft
                     px-3
                     py-2
-                    text-[12px]
+                    text-mf-caption
                     leading-5
-                    text-[#9D352D]
+                    text-mf-danger
                   "
                 >
                   {authenticationError}
@@ -231,16 +231,16 @@ export function ManagerLogin() {
                     justify-center
                     rounded-[12px]
                     border
-                    border-[#E9E0D4]
+                    border-mf-border
                     bg-white
-                    text-[13px]
+                    text-mf-label
                     font-bold
-                    text-[#171717]
+                    text-mf-ink
                     transition-colors
-                    hover:bg-[#F4EFE6]
+                    hover:bg-mf-subtle
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[#C94F32]
+                    focus-visible:ring-mf-primary
                     focus-visible:ring-offset-2
                   "
                 >
@@ -255,9 +255,9 @@ export function ManagerLogin() {
       <p
         className="
           text-center
-          text-[11px]
+          text-mf-caption
           leading-[19px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         Acesso exclusivo à equipe de gestão do Mapeia Focos.

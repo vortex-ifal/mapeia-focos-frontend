@@ -27,16 +27,16 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
           hover:opacity-95
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-[#C94F32]
+          focus-visible:ring-mf-primary
           focus-visible:ring-offset-2
         `,
         highPriority
           ? `
-              border-[#C94F32]
-              bg-[#FAEBC8]
+              border-mf-primary
+              bg-mf-warning-soft
             `
           : `
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
             `,
       )}
@@ -51,10 +51,10 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
       >
         <p
           className="
-            text-[13px]
+            text-mf-label
             font-extrabold
             leading-[17px]
-            text-[#171717]
+            text-mf-ink
           "
         >
           {occurrence.displayCode}
@@ -69,10 +69,10 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
       <p
         className="
           mt-2
-          text-[13px]
+          text-mf-label
           font-semibold
           leading-[17px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {occurrence.region}
@@ -81,9 +81,9 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
       <p
         className="
           mt-[5px]
-          text-[12px]
+          text-mf-caption
           leading-4
-          text-[#584A57]
+          text-mf-info
         "
       >
         {occurrence.statusLabel}
@@ -93,15 +93,15 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
         className="
           mt-3
           border-t
-          border-[#E9E0D4]
+          border-mf-border
           pt-3
         "
       >
         <p
           className="
-            text-[11px]
+            text-mf-caption
             leading-[15px]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Próxima ação
@@ -110,10 +110,10 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
         <p
           className="
             mt-[2px]
-            text-[12px]
+            text-mf-caption
             font-bold
             leading-4
-            text-[#171717]
+            text-mf-ink
           "
         >
           {occurrence.actionLabel}
@@ -139,29 +139,29 @@ function PriorityLabel({ priority, label }: PriorityLabelProps) {
           items-center
           rounded-full
           px-3
-          text-[10px]
+          text-mf-caption
           font-bold
           leading-none
         `,
         priority === "high" &&
           `
-            bg-[#C94F32]
+            bg-mf-primary
             text-white
           `,
         priority === "medium" &&
           `
-            bg-[#F4EFE6]
-            text-[#584A57]
+            bg-mf-subtle
+            text-mf-info
           `,
         priority === "low" &&
           `
-            bg-[#EEE8ED]
-            text-[#584A57]
+            bg-mf-info-soft
+            text-mf-info
           `,
         !priority &&
           `
-            bg-[#F4EFE6]
-            text-[#716B67]
+            bg-mf-subtle
+            text-mf-muted
           `,
       )}
     >

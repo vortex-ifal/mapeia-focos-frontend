@@ -55,7 +55,7 @@ function parseDraft(snapshot: string | null): OccurrenceFormData | null {
 
 function TerritoryMap({ selected }: { selected: boolean }) {
   return (
-    <div className="relative h-[250px] w-full overflow-hidden rounded-[18px] border border-[#E9E0D4] bg-[#F4EFE6]">
+    <div className="relative h-[250px] w-full overflow-hidden rounded-[18px] border border-mf-border bg-mf-subtle">
       {/* Ruas horizontais */}
       <div className="absolute left-[-5%] top-[14%] h-[11px] w-[110%] rotate-[3deg] bg-white" />
       <div className="absolute left-[-5%] top-[31%] h-[9px] w-[110%] -rotate-[1deg] bg-white" />
@@ -70,29 +70,29 @@ function TerritoryMap({ selected }: { selected: boolean }) {
       <div className="absolute left-[86%] top-[-15%] h-[135%] w-[10px] rotate-[2deg] bg-white" />
 
       {selected ? (
-        <div className="absolute left-[66%] top-[36%] flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#C94F32]/40 bg-[#FBF8F2]/70">
-          <span className="h-[14px] w-[14px] rounded-full border-[3px] border-white bg-[#C94F32] shadow-sm" />
+        <div className="absolute left-[66%] top-[36%] flex h-[52px] w-[52px] items-center justify-center rounded-full border border-mf-primary/40 bg-mf-canvas/70">
+          <span className="h-[14px] w-[14px] rounded-full border-[3px] border-white bg-mf-primary shadow-sm" />
         </div>
       ) : (
-        <span className="absolute left-[68%] top-[38%] h-[14px] w-[14px] rounded-full border-[3px] border-white bg-[#584A57] shadow-sm" />
+        <span className="absolute left-[68%] top-[38%] h-[14px] w-[14px] rounded-full border-[3px] border-white bg-mf-info shadow-sm" />
       )}
 
-      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-[#E9E0D4] bg-white px-3 text-[10px]">
-        <div className="flex items-center gap-3 text-[#716B67]">
+      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-mf-border bg-white px-3 text-mf-caption">
+        <div className="flex items-center gap-3 text-mf-muted">
           <span className="flex items-center gap-1">
-            <span className="h-[7px] w-[7px] rounded-full bg-[#584A57]" />
+            <span className="h-[7px] w-[7px] rounded-full bg-mf-info" />
             ocorrência
           </span>
 
           <span className="flex items-center gap-1">
-            <span className="flex h-[20px] w-[20px] items-center justify-center rounded-full border border-[#C94F32]/40">
-              <span className="h-[6px] w-[6px] rounded-full bg-[#C94F32]" />
+            <span className="flex h-[20px] w-[20px] items-center justify-center rounded-full border border-mf-primary/40">
+              <span className="h-[6px] w-[6px] rounded-full bg-mf-primary" />
             </span>
             selecionada
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 font-semibold text-[#171717]">
+        <div className="flex items-center gap-1.5 font-semibold text-mf-ink">
           <Layers3 size={16} />
           Camadas
           <ChevronDown size={14} />
@@ -349,14 +349,14 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div className="mx-auto w-full px-[18px] pb-[22px] pt-[18px] md:max-w-[760px] md:px-8">
         <header className="flex h-[52px] items-center">
           <button
             type="button"
             onClick={() => router.back()}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white"
           >
             <ArrowLeft size={20} />
           </button>
@@ -366,7 +366,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <section className="mt-[14px]">
-            <h2 className="text-[20px] font-bold">Localização</h2>
+            <h2 className="text-mf-h3 font-bold">Localização</h2>
 
             <button
               type="button"
@@ -383,28 +383,28 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
               <button
                 type="button"
                 onClick={handleSelectLocation}
-                className="mt-[14px] block h-[72px] w-full rounded-[12px] border border-[#E9E0D4] bg-white px-[13px] py-[11px] text-left"
+                className="mt-[14px] block h-[72px] w-full rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px] text-left"
               >
-                <span className="block text-[12px] font-semibold text-[#716B67]">
+                <span className="block text-mf-caption font-semibold text-mf-muted">
                   Endereço ou referência
                 </span>
 
-                <span className="mt-[6px] block text-[14px] text-[#666666]">
+                <span className="mt-[6px] block text-mf-body-sm text-mf-placeholder">
                   Informe onde você observou a ocorrência.
                 </span>
               </button>
             ) : (
-              <div className="mt-[14px] min-h-[88px] rounded-[12px] border border-[#E9E0D4] bg-white px-[13px] py-[11px]">
-                <p className="text-[14px] font-bold">{address}</p>
+              <div className="mt-[14px] min-h-[88px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+                <p className="text-mf-body-sm font-bold">{address}</p>
 
-                <p className="mt-1 text-[12px] text-[#716B67]">
+                <p className="mt-1 text-mf-caption text-mf-muted">
                   {draft?.locationContext ?? "Localização definida"}
                 </p>
 
                 <button
                   type="button"
                   onClick={handleSelectLocation}
-                  className="mt-2 text-[11px] font-semibold text-[#C94F32]"
+                  className="mt-2 text-mf-caption font-semibold text-mf-primary"
                 >
                   Alterar localização
                 </button>
@@ -412,14 +412,14 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             )}
 
             {errors.address && (
-              <p className="mt-1 text-[11px] text-red-600">
+              <p className="mt-1 text-mf-caption text-red-600">
                 {errors.address.message}
               </p>
             )}
           </section>
 
           <section className="mt-[14px]">
-            <h2 className="text-[20px] font-bold">Evidências</h2>
+            <h2 className="text-mf-h3 font-bold">Evidências</h2>
 
             <label
               onDragOver={handleDragOver}
@@ -428,8 +428,8 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
               onDrop={handleDrop}
               className={`mt-[14px] flex h-[128px] flex-col items-center justify-center rounded-[12px] border transition-colors ${
                 isDragging
-                  ? "border-[#C94F32] bg-[#F4EFE6]"
-                  : "border-[#E9E0D4] bg-white"
+                  ? "border-mf-primary bg-mf-subtle"
+                  : "border-mf-border bg-white"
               } ${
                 isLimitReached || isCompressing
                   ? "cursor-not-allowed opacity-60"
@@ -438,25 +438,25 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             >
               {isCompressing ? (
                 <>
-                  <Loader2 size={20} className="animate-spin text-[#C94F32]" />
+                  <Loader2 size={20} className="animate-spin text-mf-primary" />
 
-                  <span className="mt-[6px] text-[14px] font-semibold text-[#C94F32]">
+                  <span className="mt-[6px] text-mf-body-sm font-semibold text-mf-primary">
                     Comprimindo imagem...
                   </span>
 
-                  <span className="mt-[6px] text-[12px] text-[#716B67]">
+                  <span className="mt-[6px] text-mf-caption text-mf-muted">
                     {compressionProgress?.fileName}
                   </span>
                 </>
               ) : isLimitReached ? (
                 <>
-                  <CircleCheck size={20} className="text-[#236B4D]" />
+                  <CircleCheck size={20} className="text-mf-success" />
 
-                  <span className="mt-[6px] text-[14px] font-semibold text-[#236B4D]">
+                  <span className="mt-[6px] text-mf-body-sm font-semibold text-mf-success">
                     Limite de {MAX_MEDIA_COUNT} mídias atingido
                   </span>
 
-                  <span className="mt-[6px] text-[12px] text-[#716B67]">
+                  <span className="mt-[6px] text-mf-caption text-mf-muted">
                     Remova uma foto se desejar trocar
                   </span>
                 </>
@@ -464,11 +464,11 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                 <>
                   <Upload size={20} />
 
-                  <span className="mt-[6px] text-[14px] font-semibold">
+                  <span className="mt-[6px] text-mf-body-sm font-semibold">
                     Adicionar mais fotos ou vídeos
                   </span>
 
-                  <span className="mt-[6px] text-[12px] text-[#716B67]">
+                  <span className="mt-[6px] text-mf-caption text-mf-muted">
                     Toque para adicionar mais (
                     {MAX_MEDIA_COUNT - mediaFiles.length} restante
                     {MAX_MEDIA_COUNT - mediaFiles.length !== 1 ? "s" : ""})
@@ -478,11 +478,11 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                 <>
                   <Upload size={20} />
 
-                  <span className="mt-[6px] text-[14px] font-semibold">
+                  <span className="mt-[6px] text-mf-body-sm font-semibold">
                     Adicionar foto ou vídeo
                   </span>
 
-                  <span className="mt-[6px] text-[12px] text-[#716B67]">
+                  <span className="mt-[6px] text-mf-caption text-mf-muted">
                     Imagem ou vídeo
                   </span>
                 </>
@@ -507,7 +507,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                     key={`${name}-${index}`}
                     className="flex items-start gap-3"
                   >
-                    <div className="relative flex h-[82px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[#E9E0D4] bg-[#F4EFE6]">
+                    <div className="relative flex h-[82px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-mf-border bg-mf-subtle">
                       {previewUrls[index] ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -521,9 +521,9 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                     </div>
 
                     <div className="flex flex-1 flex-col pt-1">
-                      <p className="text-[14px] text-[#716B67]">{name}</p>
+                      <p className="text-mf-body-sm text-mf-muted">{name}</p>
 
-                      <p className="mt-1 text-[12px] leading-[17px] text-[#716B67]">
+                      <p className="mt-1 text-mf-caption leading-[17px] text-mf-muted">
                         Imagem selecionada · {index + 1} de {mediaNames.length}
                       </p>
                     </div>
@@ -532,7 +532,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                       type="button"
                       onClick={() => handleRemoveMedia(index)}
                       aria-label={`Remover ${name}`}
-                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[#716B67] transition hover:bg-[#F4EFE6] hover:text-[#C94F32]"
+                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-mf-muted transition hover:bg-mf-subtle hover:text-mf-primary"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -543,17 +543,17 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
           </section>
 
           <section className="mt-[14px]">
-            <h2 className="text-[20px] font-bold">Situação observada</h2>
+            <h2 className="text-mf-h3 font-bold">Situação observada</h2>
 
-            <label className="relative mt-[14px] block h-[72px] rounded-[12px] border border-[#E9E0D4] bg-white px-[13px] py-[11px]">
-              <span className="block text-[12px] font-semibold text-[#716B67]">
+            <label className="relative mt-[14px] block h-[72px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+              <span className="block text-mf-caption font-semibold text-mf-muted">
                 Tipo
               </span>
 
               <select
                 {...register("situationType")}
                 defaultValue=""
-                className="mt-[6px] w-full appearance-none bg-transparent pr-7 text-[14px] outline-none"
+                className="mt-[6px] w-full appearance-none bg-transparent pr-7 text-mf-body-sm outline-none"
               >
                 <option value="" disabled>
                   Escolha uma opção
@@ -579,25 +579,25 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             </label>
 
             {errors.situationType && (
-              <p className="mt-1 text-[11px] text-red-600">
+              <p className="mt-1 text-mf-caption text-red-600">
                 {errors.situationType.message}
               </p>
             )}
 
-            <label className="mt-[14px] block h-[116px] rounded-[12px] border border-[#E9E0D4] bg-white px-[13px] py-[11px]">
-              <span className="block text-[12px] font-semibold text-[#716B67]">
+            <label className="mt-[14px] block h-[116px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+              <span className="block text-mf-caption font-semibold text-mf-muted">
                 Descrição
               </span>
 
               <textarea
                 {...register("description")}
                 placeholder="Descreva apenas o que você observou"
-                className="mt-[6px] h-[68px] w-full resize-none bg-transparent text-[14px] outline-none placeholder:text-[#666666]"
+                className="mt-[6px] h-[68px] w-full resize-none bg-transparent text-mf-body-sm outline-none placeholder:text-mf-placeholder"
               />
             </label>
 
             {errors.description && (
-              <p className="mt-1 text-[11px] text-red-600">
+              <p className="mt-1 text-mf-caption text-red-600">
                 {errors.description.message}
               </p>
             )}
@@ -607,7 +607,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             type={hasLocation ? "submit" : "button"}
             onClick={handlePrimaryAction}
             disabled={isCompressing}
-            className="mt-[14px] h-[52px] w-full rounded-[12px] bg-[#C94F32] text-[14px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-[14px] h-[52px] w-full rounded-[12px] bg-mf-primary text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {hasLocation ? "Revisar ocorrência" : "Selecionar localização"}
           </button>

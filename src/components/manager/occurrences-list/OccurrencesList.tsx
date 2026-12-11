@@ -165,8 +165,8 @@ export function OccurrencesList() {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -226,7 +226,7 @@ export function OccurrencesList() {
               min-w-0
               rounded-[16px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-[17px]
               lg:h-[calc(100dvh-132px)]
@@ -273,13 +273,13 @@ export function OccurrencesList() {
                   className="
                     rounded-[12px]
                     border
-                    border-[#E9E0D4]
-                    bg-[#FBF8F2]
+                    border-mf-border
+                    bg-mf-canvas
                     px-6
                     py-12
                     text-center
-                    text-[12px]
-                    text-[#716B67]
+                    text-mf-caption
+                    text-mf-muted
                   "
                 >
                   Carregando ocorrências...
@@ -292,17 +292,17 @@ export function OccurrencesList() {
                   className="
                     rounded-[12px]
                     border
-                    border-[#F8E3E0]
-                    bg-[#F8E3E0]
+                    border-mf-danger-soft
+                    bg-mf-danger-soft
                     px-5
                     py-5
                   "
                 >
                   <p
                     className="
-                      text-[12px]
+                      text-mf-caption
                       leading-5
-                      text-[#9D352D]
+                      text-mf-danger
                     "
                   >
                     {errorMessage}
@@ -315,9 +315,9 @@ export function OccurrencesList() {
                     }}
                     className="
                       mt-3
-                      text-[12px]
+                      text-mf-caption
                       font-bold
-                      text-[#9D352D]
+                      text-mf-danger
                       underline
                       underline-offset-2
                     "

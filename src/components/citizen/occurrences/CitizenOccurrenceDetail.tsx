@@ -38,7 +38,7 @@ function CitizenOccurrenceDetailContent({
   const statusConfig = resolveStatusConfig(data?.status.key);
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -62,9 +62,9 @@ function CitizenOccurrenceDetailContent({
         />
 
         {isLoading ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
-            <Loader2 size={28} className="animate-spin text-[#C94F32]" />
-            <p className="text-[14px] font-medium">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-mf-muted">
+            <Loader2 size={28} className="animate-spin text-mf-primary" />
+            <p className="text-mf-body-sm font-medium">
               Carregando detalhes da ocorrência...
             </p>
           </div>
@@ -72,12 +72,12 @@ function CitizenOccurrenceDetailContent({
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-[#C94F32]"
+              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-[14px] font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-[13px] text-[#A83820]">
+                <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
+                <p className="mt-1 text-mf-label text-[#A83820]">
                   Verifique sua conexão ou volte para a lista de ocorrências.
                 </p>
               </div>
@@ -101,11 +101,11 @@ function CitizenOccurrenceDetailContent({
           </section>
         ) : (
           <>
-            <div className="flex w-full flex-col gap-[4px] rounded-[14px] border border-[#E9E0D4] bg-white p-[14px]">
-              <span className="text-[12px] font-medium leading-[16px] text-[#716B67]">
+            <div className="flex w-full flex-col gap-[4px] rounded-[14px] border border-mf-border bg-white p-[14px]">
+              <span className="text-mf-caption font-medium leading-[16px] text-mf-muted">
                 Referência
               </span>
-              <p className="text-[15px] font-medium leading-[20px] text-[#171717]">
+              <p className="text-[15px] font-medium leading-[20px] text-mf-ink">
                 {data.protocol.toUpperCase()}
               </p>
             </div>
@@ -123,20 +123,20 @@ function CitizenOccurrenceDetailContent({
               activeDotClassName={statusConfig.dotClass}
             />
 
-            <section className="flex w-full flex-col gap-[6px] rounded-[16px] border border-[#E9E0D4] bg-white p-[16px]">
-              <h2 className="text-[17px] font-bold leading-[22px] text-[#171717]">
+            <section className="flex w-full flex-col gap-[6px] rounded-[16px] border border-mf-border bg-white p-[16px]">
+              <h2 className="text-[17px] font-bold leading-[22px] text-mf-ink">
                 {statusConfig.title}
               </h2>
-              <p className="text-[13px] font-normal leading-[18px] text-[#716B67]">
+              <p className="text-mf-label font-normal leading-[18px] text-mf-muted">
                 {statusConfig.description}
               </p>
             </section>
 
-            <section className="flex w-full flex-col gap-[4px] rounded-[16px] border border-[#E9E0D4] bg-white p-[16px]">
-              <p className="text-[14px] font-bold leading-[20px] text-[#171717]">
+            <section className="flex w-full flex-col gap-[4px] rounded-[16px] border border-mf-border bg-white p-[16px]">
+              <p className="text-mf-body-sm font-bold leading-[20px] text-mf-ink">
                 Registrada em {formatCitizenNumericDate(data.createdAt)}
               </p>
-              <p className="text-[13px] font-normal leading-[18px] text-[#716B67]">
+              <p className="text-mf-label font-normal leading-[18px] text-mf-muted">
                 {formatCitizenOccurrenceLocation(data.address)}
               </p>
             </section>
