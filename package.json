@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:t065": "node --test tests/t065-sync.test.mjs",
     "test:t072": "node --test tests/t072-design-system.test.mjs"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
+    "fake-indexeddb": "^6.2.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

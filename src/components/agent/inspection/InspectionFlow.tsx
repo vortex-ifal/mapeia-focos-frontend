@@ -34,10 +34,25 @@ import {
 } from "@/services/api/inspection.service";
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
 import type { InspectionDraft } from "@/types/inspection";
+import { getAuthSession } from "@/controllers/auth.controller";
+import { readDraftOffline, saveDraftOffline, deleteDraftOffline, markDraftSynced } from "@/services/offline/agent-offline.db";
 
 type InspectionFlowProps = {
   occurrenceId: string;
 };
+
+const pendingDraftSaveTimers = new Map<
+  string,
+  ReturnType<typeof setTimeout>
+>();
+
+function clearPendingDraftSaveTimer(occurrenceId: string): void {
+  const timer = pendingDraftSaveTimers.get(occurrenceId);
+  if (timer) {
+    clearTimeout(timer);
+    pendingDraftSaveTimers.delete(occurrenceId);
+  }
+}
 
 export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   const router = useRouter();
@@ -70,6 +85,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   const occurrenceQuery = useQuery({
     queryKey: ["agent", "occurrence", occurrenceId],
     queryFn: () => getOccurrenceDetails(occurrenceId),
+    networkMode: "always",
     staleTime: 30_000,
     refetchOnWindowFocus: false,
     retry: 1,
@@ -78,27 +94,55 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   const occurrence = occurrenceQuery.data;
   const canInspect = occurrence ? canStartInspection(occurrence.status) : true;
 
-  // Hydrate from sessionStorage once on client mount to avoid SSR hydration mismatches.
+  // IndexedDB survives closing the PWA; legacy sessionStorage remains a migration fallback.
   useEffect(() => {
-    const localDraft = getLocalInspectionDraft(occurrenceId);
-    if (localDraft !== null) {
+    let alive = true;
+    const agentId = getAuthSession()?.id;
+    const legacy = getLocalInspectionDraft(occurrenceId);
+    if (legacy !== null) {
       hasLocalDraftRef.current = true;
-      reset(localDraft);
+      reset(legacy);
     }
-  }, [occurrenceId, reset]);
+    if (agentId) {
+      void readDraftOffline(agentId, occurrenceId).then(saved => {
+        if (!alive || !saved) return;
+        hasLocalDraftRef.current = true;
+        if (
+          !getFieldState("condition").isDirty &&
+          !getFieldState("actionsTaken").isDirty &&
+          !getFieldState("notes").isDirty
+        ) reset(saved);
+      }).catch(() => { });
+    }
+    return () => {
+      alive = false;
+      clearPendingDraftSaveTimer(occurrenceId);
+    };
+  }, [occurrenceId, reset, getFieldState]);
 
-  // Keep sessionStorage synced and clear saved-draft notice when user edits fields.
+  // Keep sessionStorage synced and debounce IndexedDB writes while typing.
   const handleFormChange = useCallback(() => {
     const currentValues = getValues();
     hasLocalDraftRef.current = true;
     setIsDraftSaved(false);
     setDraftError(null);
 
-    saveLocalInspectionDraft(occurrenceId, {
+    const values = {
       condition: currentValues.condition ?? "",
       actionsTaken: currentValues.actionsTaken ?? "",
       notes: currentValues.notes ?? "",
-    });
+    };
+    saveLocalInspectionDraft(occurrenceId, values);
+
+    const agentId = getAuthSession()?.id;
+    if (!agentId) return;
+
+    clearPendingDraftSaveTimer(occurrenceId);
+    const timer = setTimeout(() => {
+      pendingDraftSaveTimers.delete(occurrenceId);
+      void saveDraftOffline(agentId, occurrenceId, values).catch(() => { });
+    }, 250);
+    pendingDraftSaveTimers.set(occurrenceId, timer);
   }, [getValues, occurrenceId]);
 
   // Fetch remote draft once the occurrence is confirmed eligible for inspection.
@@ -151,6 +195,10 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
           return;
         }
 
+        if (typeof navigator !== "undefined" && !navigator.onLine) {
+          setDraftLoadError(null);
+          return;
+        }
         setDraftLoadError(
           error instanceof Error
             ? error.message
@@ -201,11 +249,26 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
       notes: currentValues.notes,
     };
 
+    clearPendingDraftSaveTimer(occurrenceId);
+
     hasLocalDraftRef.current = true;
     saveLocalInspectionDraft(occurrenceId, draftPayload);
-
+    const agentId = getAuthSession()?.id;
     try {
+      if (!agentId) throw new Error("Entre como agente para salvar.");
+      // Durable local write is required before any network request.
+      const savedDraft = await saveDraftOffline(
+        agentId,
+        occurrenceId,
+        draftPayload,
+      );
+      if (!navigator.onLine) {
+        setIsDraftSaved(true);
+        toast.info("Rascunho salvo neste dispositivo. Aguardando internet.");
+        return;
+      }
       await saveInspectionDraft(occurrenceId, draftPayload);
+      await markDraftSynced(agentId, occurrenceId, savedDraft);
       setIsDraftSaved(true);
     } catch (error) {
       const message =
@@ -220,7 +283,10 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   }, [getValues, isSavingDraft, occurrenceId]);
 
   const handleDiscardDraft = useCallback(() => {
+    clearPendingDraftSaveTimer(occurrenceId);
     clearLocalInspectionDraft(occurrenceId);
+    const agentId = getAuthSession()?.id;
+    if (agentId) void deleteDraftOffline(agentId, occurrenceId).catch(() => { });
     hasLocalDraftRef.current = false;
     hasHydratedRemoteRef.current = true;
     setIsDraftSaved(false);
@@ -231,7 +297,8 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   }, [occurrenceId, reset]);
 
   const handleProceedToOutcome = useCallback(
-    (values: InspectionRegistrationFormData) => {
+    async (values: InspectionRegistrationFormData) => {
+      clearPendingDraftSaveTimer(occurrenceId);
       setDraftError(null);
       const validatedDraft: InspectionDraft = {
         condition: values.condition.trim(),
@@ -239,7 +306,16 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         notes: values.notes.trim(),
       };
       saveLocalInspectionDraft(occurrenceId, validatedDraft);
-      router.push(`/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/desfecho`);
+      const agentId = getAuthSession()?.id;
+      if (agentId) {
+        await saveDraftOffline(agentId, occurrenceId, validatedDraft);
+      }
+      const destination = `/dia-em-campo/ocorrencias/${encodeURIComponent(occurrenceId)}/desfecho`;
+      if (navigator.onLine) {
+        router.push(destination);
+      } else {
+        window.location.assign(destination);
+      }
     },
     [occurrenceId, router],
   );
@@ -247,7 +323,11 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
   function handleHeaderBack() {
     setDraftError(null);
 
-    router.push(occurrenceDetailsPath);
+    if (navigator.onLine) {
+      router.push(occurrenceDetailsPath);
+    } else {
+      window.location.assign(occurrenceDetailsPath);
+    }
   }
 
   const headerTitle = occurrenceQuery.isPending
@@ -342,23 +422,23 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
         {occurrence && canInspect ? (
           <div className="mt-4 flex flex-1 flex-col">
             <InspectionRegistrationStep
-                street={street}
-                summaryContext={summaryContext}
-                register={register}
-                control={control}
-                errors={errors}
-                isSavingDraft={isSavingDraft}
-                isDraftSaved={isDraftSaved}
-                draftError={draftError}
-                draftLoadError={draftLoadError}
-                onRetryDraftLoad={handleRetryDraftLoad}
-                onSaveDraft={() => {
-                  void handleSaveDraft();
-                }}
-                onDiscardDraft={handleDiscardDraft}
-                onFormChange={handleFormChange}
-                onSubmit={handleSubmit(handleProceedToOutcome)}
-              />
+              street={street}
+              summaryContext={summaryContext}
+              register={register}
+              control={control}
+              errors={errors}
+              isSavingDraft={isSavingDraft}
+              isDraftSaved={isDraftSaved}
+              draftError={draftError}
+              draftLoadError={draftLoadError}
+              onRetryDraftLoad={handleRetryDraftLoad}
+              onSaveDraft={() => {
+                void handleSaveDraft();
+              }}
+              onDiscardDraft={handleDiscardDraft}
+              onFormChange={handleFormChange}
+              onSubmit={handleSubmit(handleProceedToOutcome)}
+            />
           </div>
         ) : null}
       </div>

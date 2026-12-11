@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import clsx from "clsx";
 
 type FilterButtonProps = {
@@ -5,6 +6,11 @@ type FilterButtonProps = {
   active?: boolean;
   disabled?: boolean;
   onClick?: () => void;
+  ariaLabel?: string;
+  ariaHasPopup?: "menu" | "dialog";
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  buttonRef?: Ref<HTMLButtonElement>;
 };
 
 export function FilterButton({
@@ -12,12 +18,26 @@ export function FilterButton({
   active = false,
   disabled = false,
   onClick,
+  ariaLabel,
+  ariaHasPopup,
+  ariaExpanded,
+  ariaControls,
+  buttonRef,
 }: FilterButtonProps) {
+  const isPopupTrigger = ariaExpanded !== undefined;
+
   return (
     <button
+      ref={buttonRef}
       type="button"
       disabled={disabled}
-      aria-pressed={active}
+      aria-pressed={isPopupTrigger ? undefined : active}
+      aria-haspopup={
+        ariaHasPopup ?? (isPopupTrigger ? "menu" : undefined)
+      }
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-label={ariaLabel}
       onClick={onClick}
       className={clsx(
         `

@@ -68,6 +68,7 @@ export function DayPriorities() {
 
     queryFn: getAgentWorklist,
     enabled: sessionChecked,
+    networkMode: "always",
 
     staleTime: 30_000,
 

@@ -1,0 +1,86 @@
+import clsx from "clsx";
+
+import {
+  formatCount,
+  getBarRatio,
+} from "@/controllers/manager/reports.controller";
+import type { ReportRegionalDistributionItem } from "@/types/reports";
+
+type TerritorialDistributionChartProps = {
+  regions: ReportRegionalDistributionItem[];
+};
+
+const MAX_BLOCK_HEIGHT = 40;
+const MIN_BLOCK_HEIGHT = 16;
+
+export function TerritorialDistributionChart({
+  regions,
+}: TerritorialDistributionChartProps) {
+  if (regions.length === 0) {
+    return (
+      <p className="text-[12px] text-mf-muted">
+        Distribuição territorial indisponível para os dados selecionados.
+      </p>
+    );
+  }
+
+  const maxCount = Math.max(0, ...regions.map((region) => region.count));
+
+  return (
+    <ul
+      className="
+        flex
+        flex-wrap
+        items-end
+        gap-4
+      "
+    >
+      {regions.map((region) => {
+        const ratio = getBarRatio(region.count, maxCount);
+        const height = Math.max(
+          MIN_BLOCK_HEIGHT,
+          Math.round(ratio * MAX_BLOCK_HEIGHT),
+        );
+        const description = `${region.name}: ${formatCount(region.count)} ocorrências`;
+
+        return (
+          <li
+            key={region.key}
+            className="
+              flex
+              w-[72px]
+              flex-col
+              items-center
+              gap-1
+            "
+          >
+            <div
+              role="img"
+              aria-label={description}
+              title={description}
+              className={clsx(
+                "w-[56px] rounded-[8px]",
+                region.count === maxCount ? "bg-mf-primary" : "bg-mf-info",
+              )}
+              style={{ height }}
+            />
+
+            <span
+              aria-hidden="true"
+              title={region.name}
+              className="
+                max-w-full
+                truncate
+                text-center
+                text-[11px]
+                text-mf-muted
+              "
+            >
+              {region.name}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
