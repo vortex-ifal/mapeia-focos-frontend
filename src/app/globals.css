@@ -1,7 +1,126 @@
 @import "tailwindcss";
 
+/* T072 · Tokens extraídos de 01 — Design System / Figma Mapeia Focos.
+   Tailwind CSS v4: tokens são configurados com @theme (não tailwind.config.js). */
+@theme inline {
+  --font-sans: var(--font-atkinson), Arial, sans-serif;
+  --font-display: var(--font-atkinson), Arial, sans-serif;
+
+  --color-mf-canvas: #FBF8F2;
+  --color-mf-surface: #FFFFFF;
+  --color-mf-subtle: #F4EFE6;
+  --color-mf-border: #E9E0D4;
+  --color-mf-ink: #171717;
+  --color-mf-ink-strong: #45413F;
+  --color-mf-muted: #716B67;
+  --color-mf-placeholder: #666666;
+
+  --color-mf-primary: #C94F32;
+  --color-mf-primary-hover: #B9472E;
+  --color-mf-primary-soft: #FBE9E2;
+  --color-mf-info: #584A57;
+  --color-mf-info-soft: #EEE8ED;
+  --color-mf-warning: #9A6510;
+  --color-mf-warning-soft: #FAEBC8;
+  /* Accessible small-text foreground on amber/100: >= 4.5:1 */
+  --color-mf-warning-text: #81540D;
+  --color-mf-danger: #9D352D;
+  --color-mf-danger-soft: #F8E3E0;
+  --color-mf-success: #236B4D;
+  --color-mf-success-soft: #E7F3EB;
+
+  --radius-mf-sm: 8px;
+  --radius-mf-md: 12px;
+  --radius-mf-lg: 18px;
+  --radius-mf-full: 9999px;
+
+  --shadow-mf-floating: 0 8px 24px rgb(23 23 23 / 9%);
+  --shadow-mf-overlay: 0 20px 56px rgb(23 23 23 / 16%);
+
+  --text-mf-display: 40px;
+  --text-mf-display--line-height: 48px;
+  --text-mf-h1: 32px;
+  --text-mf-h1--line-height: 38px;
+  --text-mf-h2: 26px;
+  --text-mf-h2--line-height: 32px;
+  --text-mf-h3: 20px;
+  --text-mf-h3--line-height: 26px;
+  --text-mf-h4: 16px;
+  --text-mf-h4--line-height: 24px;
+  --text-mf-body: 16px;
+  --text-mf-body--line-height: 24px;
+  --text-mf-body-sm: 14px;
+  --text-mf-body-sm--line-height: 20px;
+  --text-mf-label: 13px;
+  --text-mf-label--line-height: 18px;
+  --text-mf-caption: 12px;
+  --text-mf-caption--line-height: 16px;
+}
+
+:root {
+  --mf-focus-ring: #C94F32;
+  color-scheme: light;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-atkinson), Arial, sans-serif;
+  color: var(--color-mf-ink);
+  background: var(--color-mf-canvas);
+  font-synthesis: none;
+}
+
+/* Componentes nativos (inclusive formulários de terceiros) herdam a fonte. */
+button,
+input,
+select,
+textarea,
+option {
+  font-family: inherit;
+}
+
+@layer components {
+  .mf-display { @apply text-mf-display font-extrabold; }
+  .mf-h1 { @apply text-mf-h1 font-extrabold; }
+  .mf-h2 { @apply text-mf-h2 font-bold; }
+  .mf-h3 { @apply text-mf-h3 font-bold; }
+  .mf-h4 { @apply text-mf-h4 font-bold; }
+  .mf-body { @apply text-mf-body font-normal; }
+  .mf-body-sm { @apply text-mf-body-sm font-normal; }
+  .mf-label { @apply text-mf-label font-semibold; }
+  .mf-caption { @apply text-mf-caption font-medium; }
+
+  /* Códigos/protocolos devem ser distinguíveis sem trocar a família oficial. */
+  .mf-protocol {
+    @apply font-sans text-mf-label font-bold tracking-[0.02em] tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .mf-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-mf-md px-4 text-mf-body-sm font-bold;
+    @apply transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .mf-button-primary { @apply bg-mf-primary text-white hover:bg-mf-primary-hover; }
+  .mf-button-secondary { @apply border border-mf-border bg-mf-surface text-mf-ink hover:bg-mf-subtle; }
+  .mf-field {
+    @apply min-h-12 w-full rounded-mf-md border border-mf-border bg-mf-surface px-4 text-mf-body-sm text-mf-ink;
+    @apply placeholder:text-mf-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary;
+    @apply disabled:cursor-not-allowed disabled:bg-mf-subtle disabled:text-mf-muted;
+  }
+  .mf-card { @apply rounded-mf-lg border border-mf-border bg-mf-surface; }
+  .mf-badge { @apply inline-flex min-h-9 w-fit items-center rounded-mf-full px-3 text-mf-caption font-semibold; }
+  .mf-banner { @apply rounded-mf-md border border-mf-border bg-mf-subtle px-4 py-3 text-mf-body-sm; }
+  .mf-empty-state { @apply flex flex-col items-center justify-center gap-3 px-4 py-10 text-center; }
+  .mf-skeleton { @apply animate-pulse rounded-mf-md bg-mf-subtle; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-skeleton { animation: none; }
 }
