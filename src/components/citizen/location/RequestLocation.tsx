@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeft, ChevronDown, Layers3, Loader2 } from "lucide-react";
+import { ArrowLeft, ChevronDown, Layers3, Loader2, MapPin, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "react-toastify";
 
 import {
@@ -66,6 +66,8 @@ export function RequestLocation() {
   const router = useRouter();
 
   const requestVersionRef = useRef(0);
+  const permissionDialogRef = useRef<HTMLElement>(null);
+  const gpsTriggerRef = useRef<HTMLButtonElement>(null);
 
   const [mode, setMode] = useState<ScreenMode>("request");
 
@@ -74,12 +76,45 @@ export function RequestLocation() {
   );
 
   const [isLocating, setIsLocating] = useState(false);
+  const [showPermissionExplainer, setShowPermissionExplainer] = useState(false);
 
   useEffect(() => {
     return () => {
       requestVersionRef.current += 1;
     };
   }, []);
+
+  useEffect(() => {
+    if (showPermissionExplainer) {
+      permissionDialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      return;
+    }
+    // Return keyboard focus to the action that opened the dialog.
+    if (document.activeElement === document.body) gpsTriggerRef.current?.focus();
+  }, [showPermissionExplainer]);
+
+  function handlePermissionDialogKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setShowPermissionExplainer(false);
+      gpsTriggerRef.current?.focus();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(
+      permissionDialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [],
+    );
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   function invalidateGpsRequest() {
     requestVersionRef.current += 1;
@@ -94,6 +129,7 @@ export function RequestLocation() {
   }
 
   function handleOpenManual() {
+    setShowPermissionExplainer(false);
     invalidateGpsRequest();
 
     setMode("manual");
@@ -104,6 +140,7 @@ export function RequestLocation() {
       return;
     }
 
+    setShowPermissionExplainer(false);
     const requestVersion = ++requestVersionRef.current;
 
     setIsLocating(true);
@@ -294,7 +331,8 @@ export function RequestLocation() {
           <>
             <button
               type="button"
-              onClick={() => void handleCurrentLocation()}
+              ref={gpsTriggerRef}
+              onClick={() => setShowPermissionExplainer(true)}
               disabled={isLocating}
               className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
@@ -318,6 +356,45 @@ export function RequestLocation() {
           </>
         )}
       </div>
+
+      {showPermissionExplainer ? (
+        <div className="fixed inset-0 z-[100] flex items-end justify-center bg-mf-ink/50 px-4 py-5 sm:items-center"
+          onMouseDown={(event) => { if (event.target === event.currentTarget) setShowPermissionExplainer(false); }}>
+          <section ref={permissionDialogRef} role="dialog" aria-modal="true" aria-labelledby="location-permission-heading"
+            onKeyDown={handlePermissionDialogKeyDown}
+            aria-describedby="location-permission-explainer"
+            className="w-full max-w-[440px] rounded-mf-lg bg-mf-surface p-5 text-mf-ink shadow-mf-overlay">
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-mf-md bg-mf-primary-soft text-mf-primary">
+                <MapPin size={24} aria-hidden="true" />
+              </span>
+              <button type="button" onClick={() => setShowPermissionExplainer(false)}
+                aria-label="Fechar explicação de localização"
+                className="rounded-mf-sm p-2 text-mf-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary">
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+            <h2 id="location-permission-heading" className="mt-4 text-mf-h3 font-bold">
+              Permitir acesso à localização?
+            </h2>
+            <p id="location-permission-explainer" className="mt-2 text-mf-body-sm text-mf-muted">
+              Usaremos sua localização apenas para ajudar a identificar o endereço da ocorrência.
+              Você poderá conferir o local antes de enviar o registro.
+            </p>
+            <p className="mt-2 text-mf-label text-mf-muted">
+              Ao continuar, seu navegador poderá solicitar a permissão de localização.
+            </p>
+            <button type="button" autoFocus onClick={() => void handleCurrentLocation()}
+              disabled={isLocating} className="mf-button mf-button-primary mt-5 w-full">
+              Continuar e permitir
+            </button>
+            <button type="button" onClick={handleOpenManual}
+              className="mf-button mf-button-secondary mt-2 w-full">
+              Informar endereço manualmente
+            </button>
+          </section>
+        </div>
+      ) : null}
     </main>
   );
 }

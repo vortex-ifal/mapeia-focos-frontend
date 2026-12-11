@@ -56,7 +56,7 @@ function CitizenOccurrenceDetailContent({
         "
       >
         <CitizenPageHeader
-          title="Detalhe da ocorrência"
+          title="Acompanhamento da ocorrência"
           backHref={CITIZEN_OCCURRENCES_ROUTE}
           backAriaLabel="Voltar para minhas ocorrências"
         />
