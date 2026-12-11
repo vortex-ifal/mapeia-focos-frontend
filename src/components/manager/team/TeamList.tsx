@@ -10,7 +10,7 @@ import { TeamAlert, TeamShell, TEAM_ROOT, primaryButton, inputClass, teamDetailP
 
 function MemberCard({member}:{member:TeamMember}){
   const status=member.isActive
-    ? `Ativa · ${member.territory||"Território não informado"} · ${member.activeTasksCount} ${member.activeTasksCount===1?"tarefa":"tarefas"}`
+    ? `Ativa · ${member.territory?.name||"Território não informado"} · ${member.activeTasksCount} ${member.activeTasksCount===1?"tarefa":"tarefas"}`
     : "Acesso desativado · histórico preservado";
   return <Link href={teamDetailPath(member.id)}
     className="group flex min-h-[86px] items-center justify-between gap-3 rounded-[14px] border border-[#E9E0D4] bg-white px-5 py-4 transition hover:border-[#C94F32] hover:bg-[#FFFDFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32]">
@@ -37,7 +37,7 @@ export function TeamList(){
     placeholderData:(previous)=>previous,
   });
   const items=query.data?.data??[];
-  const noResults=!query.isPending && !query.isError && items.length===0;
+  const noResults=!query.isPending && !query.isError && !query.isPlaceholderData && !query.isFetching && items.length===0;
   return <TeamShell>
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <label className="block w-full max-w-[450px]">
@@ -61,7 +61,7 @@ export function TeamList(){
       <h2 className="text-[20px] font-bold">{deferredSearch?"Nenhum agente encontrado":"Nenhum agente cadastrado"}</h2>
       <p className="mt-2 max-w-[340px] text-[14px] leading-6 text-[#716B67]">{deferredSearch?"Tente outro nome ou termo de busca.":"Adicione uma conta interna quando houver equipe disponível."}</p>
     </div>:null}
-    {!query.isError && items.length>0 ? <>
+    {!query.isError && !query.isPlaceholderData && items.length>0 ? <>
       <div className="mt-7 space-y-3" aria-label="Profissionais cadastrados">
         {items.map(member=><MemberCard key={member.id} member={member}/>)}
       </div>

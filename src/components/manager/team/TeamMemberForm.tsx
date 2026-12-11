@@ -7,43 +7,60 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { toast } from "react-toastify";
 import { z } from "zod";
-import { createTeamMember, getTeamMember, TEAM_ROLES, updateTeamMember } from "@/services/api/team.service";
-import type { TeamMemberDetail, TeamRole } from "@/types/team";
+import { createTeamMember, getTeamMember, getTeamTerritories, TEAM_ROLES, updateTeamMember } from "@/services/api/team.service";
+import type { TeamCreatePayload, TeamMemberDetail, TeamRole, TeamUpdatePayload } from "@/types/team";
 import { inputClass, primaryButton, TeamAlert, TeamShell, TEAM_ROOT, teamDetailPath } from "./TeamShell";
 
 const commonSchema=z.object({
   name:z.string().trim().min(3,"Informe o nome completo."),
   email:z.email("Informe um e-mail válido."),
   role:z.enum(["agent","manager"]),
+  territoryId:z.string().optional(),
+}).superRefine((value,ctx)=>{
+  if(value.role==="agent" && !z.uuid().safeParse(value.territoryId).success){
+    ctx.addIssue({code:"custom",path:["territoryId"],message:"Selecione um território para o agente."});
+  }
 });
-const createSchema=commonSchema.extend({
+const createSchema=commonSchema.safeExtend({
   cpf:z.string().regex(/^\d{11}$/,"Informe um CPF com 11 dígitos."),
   password:z.string().min(6,"A senha precisa ter pelo menos 6 caracteres.").max(72),
 });
-type FormState={name:string;email:string;role:TeamRole;cpf:string;password:string};
-const empty:FormState={name:"",email:"",role:"agent",cpf:"",password:""};
+type FormState={name:string;email:string;role:TeamRole;territoryId:string;cpf:string;password:string};
+const empty:FormState={name:"",email:"",role:"agent",territoryId:"",cpf:"",password:""};
 function TeamFormFields({mode,initial}:{mode:"create"|"edit";initial?:TeamMemberDetail}){
   const router=useRouter();
   const client=useQueryClient();
   const [form,setForm]=useState<FormState>(initial?{
-    name:initial.name,email:initial.email,role:initial.role,cpf:"",password:"",
+    name:initial.name,email:initial.email,role:initial.role,territoryId:initial.territory?.id??"",cpf:"",password:"",
   }:empty);
   const [formError,setFormError]=useState("");
+  const territories=useQuery({
+    queryKey:["manager","team","territories"],
+    queryFn:getTeamTerritories,staleTime:5*60_000,
+  });
   const set=(field:keyof FormState,value:string)=>setForm(prev=>({...prev,[field]:value}));
   const valid=useMemo(()=>{
     const data={...form,cpf:form.cpf.replace(/\D/g,"")};
-    return (mode==="create"?createSchema:commonSchema).safeParse(data).success;
-  },[form,mode]);
+    return !territories.isPending && !territories.isError &&
+      (mode==="create"?createSchema:commonSchema).safeParse(data).success;
+  },[form,mode,territories.isPending,territories.isError]);
   const mutation=useMutation({
     mutationFn:async()=>{
       const values={...form,name:form.name.trim(),email:form.email.trim().toLowerCase(),cpf:form.cpf.replace(/\D/g,"")};
       if(mode==="create"){
         const parsed=createSchema.parse(values);
-        return createTeamMember(parsed);
+        const payload:TeamCreatePayload=parsed.role==="agent"
+          ? {...parsed,role:"agent",territoryId:parsed.territoryId!}
+          : {name:parsed.name,email:parsed.email,cpf:parsed.cpf,password:parsed.password,role:"manager"};
+        return createTeamMember(payload);
       }
       if(!initial)throw new Error("Profissional não carregado.");
       const parsed=commonSchema.parse(values);
-      await updateTeamMember(initial.id,parsed);
+      const payload:TeamUpdatePayload={
+        name:parsed.name,email:parsed.email,role:parsed.role,
+        ...(parsed.role==="agent"?{territoryId:parsed.territoryId}:{}),
+      };
+      await updateTeamMember(initial.id,payload);
       return initial.id;
     },
     onSuccess:async id=>{
@@ -70,16 +87,20 @@ function TeamFormFields({mode,initial}:{mode:"create"|"edit";initial?:TeamMember
         placeholder="nome@instituicao.gov.br" className={`${inputClass} mt-2`}/>
     </label>
     <label className="block text-[13px] font-semibold">Nível de acesso *
-      <select name="role" required className={`${inputClass} mt-2`} value={form.role} onChange={e=>set("role",e.target.value)}>
+      <select name="role" required className={`${inputClass} mt-2`} value={form.role} onChange={e=>setForm(prev=>({...prev,role:e.target.value as TeamRole,territoryId:""}))}>
         {TEAM_ROLES.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}
       </select>
     </label>
-    <label className="block text-[13px] font-semibold">Território de atuação
-      <select disabled className={`${inputClass} mt-2`} aria-describedby="team-territory-pending" defaultValue="">
-        <option value="">Aguardando integração da API</option>
+    <label className="block text-[13px] font-semibold">Território de atuação {form.role==="agent"?"*":""}
+      <select name="territoryId" required={form.role==="agent"} disabled={form.role==="manager" || territories.isPending || territories.isError}
+        value={form.role==="manager"?"":form.territoryId} onChange={event=>set("territoryId",event.target.value)}
+        className={`${inputClass} mt-2`}>
+        <option value="">{form.role==="manager"?"Não se aplica a gestores":territories.isPending?"Carregando territórios...":"Selecionar região"}</option>
+        {territories.data?.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
       </select>
     </label>
-    <p id="team-territory-pending" className="text-[12px] leading-5 text-[#8B4C2B]">O Back-end ainda não permite consultar ou salvar território. Este campo será habilitado quando a API for atualizada; nenhum território é inventado ou persistido localmente.</p>
+    {territories.isError?<TeamAlert warning>Não foi possível carregar os territórios. <button type="button" className="underline" onClick={()=>void territories.refetch()}>Tentar novamente</button></TeamAlert>:null}
+    {form.role==="agent" && territories.data?.length===0?<TeamAlert warning>Nenhum território disponível para vincular o agente.</TeamAlert>:null}
     {mode==="create"?<>
       <TeamAlert warning>Para provisionar contas pela API atual, também é obrigatório informar CPF e uma senha inicial. Esses campos não constam nas telas originais do protótipo.</TeamAlert>
       <label className="block text-[13px] font-semibold">CPF *

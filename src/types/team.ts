@@ -1,4 +1,5 @@
 export type TeamRole = "agent" | "manager";
+export type Territory = {id:string;name:string};
 export type TeamMember = {
   id: string;
   name: string;
@@ -6,7 +7,7 @@ export type TeamMember = {
   role: TeamRole;
   isActive: boolean;
   activeTasksCount: number;
-  territory?: string | null;
+  territory: Territory | null;
 };
 export type TeamAssignment = {
   occurrenceId: string;
@@ -24,5 +25,5 @@ export type TeamMemberDetail = Omit<TeamMember, "activeTasksCount"> & {
   assignments: TeamAssignment[];
 };
 export type TeamListResponse = {data:TeamMember[];page:number;pageSize:number;total:number;totalPages:number};
-export type TeamCreatePayload = {name:string;email:string;role:TeamRole;cpf:string;password:string};
-export type TeamUpdatePayload = Partial<Pick<TeamMember,"name"|"email"|"role">>;
+export type TeamCreatePayload = {name:string;email:string;cpf:string;password:string} & ({role:"agent";territoryId:string}|{role:"manager";territoryId?:never});
+export type TeamUpdatePayload = Partial<Pick<TeamMember,"name"|"email"|"role">> & {territoryId?:string};

@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { buildApiUrl, getAuthHeaders } from "@/services/api/api.config";
-import type { TeamCreatePayload, TeamListResponse, TeamMemberDetail, TeamRole, TeamUpdatePayload } from "@/types/team";
+import type { TeamCreatePayload, TeamListResponse, TeamMemberDetail, TeamRole, TeamUpdatePayload, Territory } from "@/types/team";
 
 const role=z.enum(["agent","manager"]);
+const territory=z.object({id:z.string().uuid(),name:z.string()});
 const member=z.object({
   id:z.string().uuid(), name:z.string(),email:z.string(),
   role,isActive:z.boolean(),activeTasksCount:z.number(),
-  territory:z.string().nullish(),
+  territory:territory.nullable(),
 });
 const assignment=z.object({
   occurrenceId:z.string(), protocol:z.string(),address:z.string(),
@@ -30,6 +31,7 @@ async function errorFrom(response:Response):Promise<Error>{
     400:"Verifique os dados informados.",401:"Sessão expirada. Entre novamente.",
     403:"Acesso permitido apenas à gestão.",404:"Profissional não encontrado.",
     409:"Não foi possível realizar a alteração devido a um conflito nos dados.",
+    422:"Território inválido para o nível de acesso selecionado.",
   };
   return new Error(fallback[response.status]??`Não foi possível concluir a operação (HTTP ${response.status}).`);
 }
@@ -51,6 +53,10 @@ export async function getTeamMembers(search:string,page=1,pageSize=10):Promise<T
   if(search.trim())query.set("search",search.trim());
   const response=await request(`team?${query.toString()}`);
   return list.parse(await response.json());
+}
+export async function getTeamTerritories():Promise<Territory[]>{
+  const response=await request("team/territories");
+  return z.array(territory).parse(await response.json());
 }
 export async function getTeamMember(id:string):Promise<TeamMemberDetail>{
   const response=await request(`team/${encodeURIComponent(id)}`);

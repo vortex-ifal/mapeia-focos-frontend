@@ -12,7 +12,7 @@ export function TeamMemberSummary({member}:{member:TeamMemberDetail}){
     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F4EFE6]"><UserRound size={27} className="text-[#584A57]"/></span>
     <span className="min-w-0">
       <strong className="block truncate text-[18px]">{member.name}</strong>
-      <span className="mt-1 block text-[13px] text-[#716B67]">{member.isActive?`Ativa · ${member.territory??"Território não informado"} · ${member.assignments.length} tarefas`:"Acesso desativado · histórico preservado"}</span>
+      <span className="mt-1 block text-[13px] text-[#716B67]">{member.isActive?`Ativa · ${member.territory?.name??"Território não informado"} · ${member.assignments.length} tarefas`:"Acesso desativado · histórico preservado"}</span>
       <span className="block truncate text-[12px] text-[#918A84]">{member.email}</span>
     </span>
   </div>;
