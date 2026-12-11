@@ -9,12 +9,17 @@ import type { TeamAssignment } from "@/types/team";
 import { TeamAlert, TeamShell, TEAM_ROOT, secondaryButton, primaryButton, teamEditPath, teamDeactivatePath } from "./TeamShell";
 import type { TeamMemberDetail } from "@/types/team";
 
-export function TeamMemberSummary({member}:{member:TeamMemberDetail}){
+export function TeamMemberSummary({ member }: { member: TeamMemberDetail }) {
+  const territoryLabel =
+    member.territory?.name ??
+    (member.role === "manager" ? "Gestão" : "Território não informado");
+  const taskLabel = `${member.assignments.length} ${member.assignments.length === 1 ? "tarefa" : "tarefas"}`;
+
   return <div className="flex items-center gap-4 rounded-[14px] border border-[#E9E0D4] px-5 py-5">
     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F4EFE6]"><UserRound size={27} className="text-[#584A57]"/></span>
     <span className="min-w-0">
       <strong className="block truncate text-[18px]">{member.name}</strong>
-      <span className="mt-1 block text-[13px] text-[#716B67]">{member.isActive?`Ativa · ${member.territory?.name??"Território não informado"} · ${member.assignments.length} tarefas`:"Acesso desativado · histórico preservado"}</span>
+      <span className="mt-1 block text-[13px] text-[#716B67]">{member.isActive ? `Ativa · ${territoryLabel} · ${taskLabel}` : "Acesso desativado · histórico preservado"}</span>
       <span className="block truncate text-[12px] text-[#918A84]">{member.email}</span>
     </span>
   </div>;
@@ -48,7 +53,10 @@ export function TeamMemberDetails({id}:{id:string}){
   return <TeamShell>
     <Link href={TEAM_ROOT} className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#584A57] hover:text-[#C94F32]"><ChevronLeft size={17}/>Voltar à equipe</Link>
     {query.isPending?<p role="status">Carregando profissional...</p>:null}
-    {query.isError?<TeamAlert warning>{query.error instanceof Error?query.error.message:"Erro ao carregar profissional."}</TeamAlert>:null}
+    {query.isError ? <div className="space-y-4">
+      <TeamAlert warning>{query.error instanceof Error ? query.error.message : "Erro ao carregar profissional."}</TeamAlert>
+      <button type="button" className="text-[13px] font-bold text-[#C94F32] underline" onClick={() => void query.refetch()}>Tentar novamente</button>
+    </div> : null}
     {member?<div className="mx-auto max-w-[860px] space-y-6">
       <TeamMemberSummary member={member}/>
       <div className="flex gap-3 rounded-[12px] border border-[#E9E0D4] bg-[#FBF8F2] px-4 py-4 text-[13px] leading-6 text-[#584A57]">
