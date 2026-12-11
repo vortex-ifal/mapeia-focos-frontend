@@ -140,7 +140,8 @@ async function warmAgentPages(paths) {
       const url = new URL(path, self.location.origin);
       if (url.origin !== self.location.origin ||
           !(url.pathname === "/dia-em-campo" ||
-            url.pathname.startsWith("/dia-em-campo/"))) continue;
+            url.pathname.startsWith("/dia-em-campo/") ||
+            url.pathname.startsWith("/agente/"))) continue;
       const response = await fetch(url.href, {
         credentials: "include",
         headers: { Accept: "text/html" },

@@ -28,11 +28,25 @@ import {
 } from "@/controllers/agent/inspection.controller";
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
 import {
-  saveDraftOffline, readDraftOffline, deleteDraftOffline, markDraftSynced,
-  enqueueInspection, listQueuedInspections, removeQueuedInspection,
+  deleteDraftOffline,
+  enqueueInspection,
+  listQueuedInspections,
+  markDraftSynced,
+  readDraftOffline,
+  removeQueuedInspection,
+  saveDraftOffline,
+  type OfflineInspection,
 } from "@/services/offline/agent-offline.db";
-import { registerSyncRequest, syncPendingInspections } from "@/services/offline/inspection-sync";
-import { getInspectionDraft, saveInspectionDraft, submitInspectionOutcome } from "@/services/api/inspection-outcome.service";
+import {
+  registerSyncRequest,
+  syncPendingInspections,
+} from "@/services/offline/inspection-sync";
+import {
+  getInspectionDraft,
+  InspectionApiError,
+  saveInspectionDraft,
+  submitInspectionOutcome,
+} from "@/services/api/inspection-outcome.service";
 
 function hasActiveAgentSession(): boolean {
   const user = getAuthSession();
@@ -92,8 +106,9 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedOutcome, setSubmittedOutcome] = useState<InspectionOutcome | null>(null);
-  const [queuedOffline, setQueuedOffline] = useState(false);
+  const [queuedJob, setQueuedJob] = useState<OfflineInspection | null>(null);
   const [syncingQueued, setSyncingQueued] = useState(false);
+  const queuedOffline = queuedJob !== null;
   const [draftHydrated, setDraftHydrated] = useState(false);
   const [savingDraft, setSavingDraft] = useState(false);
   const [draftMessage, setDraftMessage] = useState<string | null>(null);
@@ -134,23 +149,36 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
         ...previous,...saved,outcome:previous.outcome??saved.outcome,
       }));
     }).catch(()=>{}).finally(()=>{if(!cancelled)setDraftHydrated(true);});
-    void listQueuedInspections(agentId).then(jobs=>{
-      if(!cancelled && jobs.some(job=>job.occurrenceId===occurrenceId))setQueuedOffline(true);
-    }).catch(()=>{});
-    return ()=>{cancelled=true;};
-  },[authorized,occurrenceId]);
+    void listQueuedInspections(agentId)
+      .then((jobs) => {
+        if (cancelled) return;
+        const matched =
+          jobs.find((job) => job.occurrenceId === occurrenceId) ?? null;
+        setQueuedJob(matched);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [authorized, occurrenceId]);
 
   useEffect(() => {
-    const onSynced=(event:Event)=>{
-      if(!(event instanceof CustomEvent) || event.detail?.occurrenceId!==occurrenceId)return;
-      setQueuedOffline(false);
+    const onSynced = (event: Event) => {
+      if (
+        !(event instanceof CustomEvent) ||
+        event.detail?.occurrenceId !== occurrenceId
+      ) {
+        return;
+      }
+      setQueuedJob(null);
       setSubmittedOutcome(draft.outcome);
-      void queryClient.invalidateQueries({queryKey:["agent"]});
-      void queryClient.invalidateQueries({queryKey:["manager"]});
+      void queryClient.invalidateQueries({ queryKey: ["agent"] });
+      void queryClient.invalidateQueries({ queryKey: ["manager"] });
     };
-    window.addEventListener("mapeia-inspection-synced",onSynced);
-    return ()=>window.removeEventListener("mapeia-inspection-synced",onSynced);
-  },[occurrenceId,draft.outcome,queryClient]);
+    window.addEventListener("mapeia-inspection-synced", onSynced);
+    return () =>
+      window.removeEventListener("mapeia-inspection-synced", onSynced);
+  }, [occurrenceId, draft.outcome, queryClient]);
 
   useEffect(() => {
     if (!authorized) return;
@@ -169,8 +197,15 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
 
       })
       .catch((reason: unknown) => {
-        if (!cancelled) setDraftMessage(
-          reason instanceof Error ? `Rascunho remoto indisponível: ${reason.message}` : "Não foi possível consultar o rascunho."
+        if (cancelled) return;
+        if (typeof navigator !== "undefined" && !navigator.onLine) {
+          setDraftMessage(null);
+          return;
+        }
+        setDraftMessage(
+          reason instanceof Error
+            ? `Rascunho remoto indisponível: ${reason.message}`
+            : "Não foi possível consultar o rascunho.",
         );
       })
       .finally(() => { if (!cancelled) setRemoteLoading(false); });
@@ -190,6 +225,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     queryKey: ["agent", "occurrence", occurrenceId],
     queryFn: () => getOccurrenceDetails(occurrenceId),
     enabled: authorized,
+    networkMode: "always",
     staleTime: 30_000,
   });
 
@@ -214,22 +250,31 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
       const agentId=getAuthSession()?.id;
       if(!agentId)throw new Error("Faça login como agente antes de registrar.");
       // Persist the immutable completion and timestamp before attempting the API.
-      const job=await enqueueInspection(agentId,occurrenceId,draft);
-      if(!navigator.onLine){
-        await markDraftSynced(agentId,occurrenceId);
-        void registerSyncRequest().catch(()=>{});
-        setQueuedOffline(true);
+      const job = await enqueueInspection(agentId, occurrenceId, draft);
+      if (!navigator.onLine) {
+        void registerSyncRequest().catch(() => {});
+        setQueuedJob(job);
         return;
       }
       try {
-        await submitInspectionOutcome(occurrenceId,draft,{
-          clientRequestId:job.id,performedAt:job.performedAt,
+        await submitInspectionOutcome(occurrenceId, draft, {
+          clientRequestId: job.id,
+          performedAt: job.performedAt,
         });
       } catch (reason) {
-        // Any failed request remains durable; a lost response is safe to retry.
-        setQueuedOffline(true);
-        void registerSyncRequest().catch(()=>{});
-        throw reason;
+        const isClientRejection =
+          reason instanceof InspectionApiError &&
+          [400, 401, 403, 404, 409, 422].includes(reason.status);
+
+        if (isClientRejection) {
+          await removeQueuedInspection(job);
+          throw reason;
+        }
+
+        // Network or 5xx failure: keep durable job for safe idempotent retry.
+        setQueuedJob(job);
+        void registerSyncRequest().catch(() => {});
+        return;
       }
       await removeQueuedInspection(job);
       sessionStorage.removeItem(inspectionDraftKey(occurrenceId, getAuthSession()?.id ?? "anonymous"));
@@ -274,21 +319,91 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
   }
 
   if (!authorized) return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
-  if (queuedOffline) {
+  if (queuedJob) {
+    const needsReview = queuedJob.status === "needs-review";
+
+    async function handleManualSync() {
+      setSyncingQueued(true);
+      try {
+        await syncPendingInspections({ includeNeedsReview: true });
+        const agentId = getAuthSession()?.id;
+        if (!agentId) return;
+        const jobs = await listQueuedInspections(agentId);
+        const remaining =
+          jobs.find((job) => job.occurrenceId === occurrenceId) ?? null;
+        setQueuedJob(remaining);
+        if (!remaining) {
+          setSubmittedOutcome(draft.outcome);
+          await queryClient.invalidateQueries({ queryKey: ["agent"] });
+          await queryClient.invalidateQueries({ queryKey: ["manager"] });
+        }
+      } finally {
+        setSyncingQueued(false);
+      }
+    }
+
+    async function handleEditQueuedInspection() {
+      if (!queuedJob) return;
+      await removeQueuedInspection(queuedJob);
+      setQueuedJob(null);
+      setError(null);
+      setStage(1);
+    }
+
     return (
       <main className="min-h-dvh bg-[#FBF8F2] px-[18px] py-8 text-[#171717]">
-        <div role="status" className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5">
-          <TriangleAlert className="text-[#9A6510]" size={28} aria-hidden="true" />
-          <h1 className="mt-3 text-[20px] font-bold">Aguardando sincronização</h1>
+        <div
+          role="status"
+          className="mx-auto max-w-[354px] rounded-[16px] border border-[#E9E0D4] bg-white p-5"
+        >
+          <TriangleAlert
+            className={needsReview ? "text-[#9D352D]" : "text-[#9A6510]"}
+            size={28}
+            aria-hidden="true"
+          />
+          <h1 className="mt-3 text-[20px] font-bold">
+            {needsReview
+              ? "Revisão necessária antes do envio"
+              : "Aguardando sincronização"}
+          </h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#716B67]">
-            A vistoria está guardada no dispositivo, mas ainda não foi registrada na API.
-            O envio acontece automaticamente quando a internet e a sessão do agente estiverem disponíveis.
+            {needsReview
+              ? "A API recusou o envio desta vistoria. Revise os dados preenchidos ou tente sincronizar novamente."
+              : "A vistoria está guardada no dispositivo, mas ainda não foi registrada na API. O envio acontece automaticamente quando a internet e a sessão do agente estiverem disponíveis."}
           </p>
-          <button type="button" className={`${primary} mt-4`} disabled={syncingQueued}
-            onClick={async()=>{setSyncingQueued(true);try{await syncPendingInspections();const agentId=getAuthSession()?.id;if(agentId){const jobs=await listQueuedInspections(agentId);if(!jobs.some(job=>job.occurrenceId===occurrenceId)){setQueuedOffline(false);setSubmittedOutcome(draft.outcome);await queryClient.invalidateQueries({queryKey:["agent"]});}}}finally{setSyncingQueued(false);}}}>
-            {syncingQueued?"Sincronizando...":"Sincronizar agora"}
+          {queuedJob.lastError && (
+            <p
+              role="alert"
+              className="mt-3 rounded-[10px] bg-[#F8E3E0] p-2.5 text-[12px] text-[#9D352D]"
+            >
+              {queuedJob.lastError}
+            </p>
+          )}
+          <button
+            type="button"
+            className={`${primary} mt-4`}
+            disabled={syncingQueued}
+            onClick={() => void handleManualSync()}
+          >
+            {syncingQueued
+              ? "Sincronizando..."
+              : needsReview
+                ? "Tentar sincronizar novamente"
+                : "Sincronizar agora"}
           </button>
-          <Link href="/dia-em-campo" className={`${secondary} mt-3`}>Voltar ao dia em campo</Link>
+          {needsReview && (
+            <button
+              type="button"
+              className={`${secondary} mt-3`}
+              disabled={syncingQueued}
+              onClick={() => void handleEditQueuedInspection()}
+            >
+              Revisar e editar vistoria
+            </button>
+          )}
+          <Link href="/dia-em-campo" className={`${secondary} mt-3`}>
+            Voltar ao dia em campo
+          </Link>
         </div>
       </main>
     );
@@ -335,7 +450,16 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
     return (
       <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
         <div className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col gap-[14px] px-[18px] pb-[22px] pt-[18px] max-[360px]:px-4">
-          <Header title="Desfecho da vistoria" onBack={() => router.push(occurrenceDetailsPath)} />
+          <Header
+            title="Desfecho da vistoria"
+            onBack={() => {
+              if (navigator.onLine) {
+                router.push(occurrenceDetailsPath);
+              } else {
+                window.location.assign(occurrenceDetailsPath);
+              }
+            }}
+          />
           <div
             role="alert"
             className="rounded-[14px] border border-[#E9E0D4] bg-white p-5"

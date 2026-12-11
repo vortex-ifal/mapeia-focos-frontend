@@ -84,5 +84,29 @@ assert.equal(await newDb.readDraftOffline(session.id,'occ-persisted'),null,'Draf
 await newDb.enqueueInspection(session.id,'occ-error',draft);
 networkResponse=409;
 await newSync.syncPendingInspections();
-assert.equal((await newDb.listQueuedInspections(session.id))[0].status,'needs-review','Conflict requires review');
+const afterConflict=(await newDb.listQueuedInspections(session.id))[0];
+assert.equal(afterConflict.status,'needs-review','Conflict requires review');
+assert.equal(afterConflict.attempts,1,'First conflict increments attempts once');
+
+// Automatic sync must not keep retrying needs-review jobs indefinitely.
+await newSync.syncPendingInspections();
+const afterAutoRetry=(await newDb.listQueuedInspections(session.id))[0];
+assert.equal(afterAutoRetry.attempts,1,'Automatic sync skips needs-review jobs');
+
+// Explicit manual retry (includeNeedsReview) retries and clears on success.
+networkResponse=201;
+await newSync.syncPendingInspections({includeNeedsReview:true});
+assert.equal((await newDb.listQueuedInspections(session.id)).length,0,'Explicit retry clears resolved job');
+
+// Partial registration draft save must preserve previously selected outcome.
+await newDb.saveDraftOffline(session.id,'occ-preserve',{...draft,outcome:'larvicide_applied'});
+await newDb.saveDraftOffline(session.id,'occ-preserve',{condition:'Atualizada',actionsTaken:draft.actionsTaken,notes:draft.notes});
+const preserved=await newDb.readDraftOffline(session.id,'occ-preserve');
+assert.equal(preserved.outcome,'larvicide_applied','Registration save preserves existing outcome');
+assert.equal(preserved.condition,'Atualizada','Registration save updates text fields');
+
+// Enqueuing removes draft-pending so currentSyncState does not double-count.
+await newDb.enqueueInspection(session.id,'occ-preserve',preserved);
+const syncState=await newSync.currentSyncState();
+assert.equal(syncState.pending,1,'Queued occurrence is counted once in pending state');
 });
