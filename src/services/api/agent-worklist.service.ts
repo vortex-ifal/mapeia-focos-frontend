@@ -87,13 +87,13 @@ export async function getAgentWorklist(): Promise<
   try {
     responseData = await response.json();
   } catch {
-    throw new Error("A API retornou uma resposta inválida.");
+    throw new Error("Não foi possível carregar as informações. Tente novamente.");
   }
 
   const parsed = agentWorklistSchema.safeParse(responseData);
 
   if (!parsed.success) {
-    throw new Error("A API retornou as prioridades em formato inesperado.");
+    throw new Error("Não foi possível carregar as prioridades. Tente novamente.");
   }
 
   if (agentId) {

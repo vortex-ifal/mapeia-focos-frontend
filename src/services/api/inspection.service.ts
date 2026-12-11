@@ -69,13 +69,13 @@ async function parseInspectionResponse(
   try {
     payload = await response.json();
   } catch {
-    throw new Error("A API retornou uma resposta inválida para a vistoria.");
+    throw new Error("Não foi possível carregar a vistoria. Tente novamente.");
   }
 
   const parsed = inspectionApiResponseSchema.safeParse(payload);
   if (!parsed.success) {
     throw new Error(
-      "A API retornou os dados da vistoria em formato inesperado.",
+      "Não foi possível carregar os dados da vistoria. Tente novamente.",
     );
   }
 

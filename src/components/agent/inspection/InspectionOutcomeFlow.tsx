@@ -310,7 +310,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
       }
       await saveInspectionDraft(occurrenceId, draft);
       await markDraftSynced(agentId,occurrenceId,draft);
-      setDraftMessage("Rascunho salvo na API.");
+      setDraftMessage("Rascunho salvo com sucesso.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Não foi possível salvar o rascunho.");
     } finally {
@@ -368,8 +368,8 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
           </h1>
           <p className="mt-2 text-mf-label leading-relaxed text-mf-muted">
             {needsReview
-              ? "A API recusou o envio desta vistoria. Revise os dados preenchidos ou tente sincronizar novamente."
-              : "A vistoria está guardada no dispositivo, mas ainda não foi registrada na API. O envio acontece automaticamente quando a internet e a sessão do agente estiverem disponíveis."}
+              ? "Não foi possível enviar esta vistoria. Revise os dados preenchidos ou tente novamente."
+              : "Vistoria salva neste dispositivo e aguardando envio. Ela será sincronizada quando houver internet e sua sessão estiver ativa."}
           </p>
           {queuedJob.lastError && (
             <p
@@ -420,7 +420,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
       ? `Motivo "${outcomeLabel}" salvo. A ocorrência foi devolvida à gestão com status Pendente / Reprogramação para novo agendamento.`
       : submittedOutcome === "focus_eliminated"
         ? "Foco eliminado registrado. A ocorrência foi atualizada para Resolvida."
-        : "Aplicação de larvicida registrada com sucesso na API.";
+        : "Vistoria registrada com sucesso!";
 
     return (
       <main className="min-h-dvh bg-mf-canvas px-[18px] py-8 text-mf-ink">
@@ -534,7 +534,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
             <img src={photo.url} alt="Foto vinculada à vistoria" className="h-full w-full object-cover" /></div>)}</div>}
           {error && <p role="alert" className="rounded-mf-md bg-mf-danger-soft p-3 text-mf-label text-mf-danger">{error}</p>}
           <button type="button" disabled={!draft.outcome || submitting || remoteLoading || !draft.condition.trim() || !draft.actionsTaken.trim()} className={primary} onClick={() => void conclude()}>{submitting ? "Enviando..." : "Concluir vistoria"}</button>
-          {remoteLoading && <p className="text-mf-caption text-mf-muted">Consultando rascunho da API...</p>}
+          {remoteLoading && <p className="text-mf-caption text-mf-muted">Carregando rascunho salvo...</p>}
           <button type="button" className={secondary} onClick={() => { setError(null); setStage(1); }}>Voltar e editar</button>
         </>}
       </div>

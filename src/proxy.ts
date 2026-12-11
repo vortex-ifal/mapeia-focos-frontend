@@ -134,7 +134,9 @@ export function proxy(request: NextRequest) {
   }
 
   // An authenticated agent cannot access citizen pages or the login page.
-  if (authenticatedRole === "agent" && (isCitizenRoute(pathname) || pathname === LOGIN_ROUTE)) {
+  if (authenticatedRole === "agent" &&
+    (isCitizenRoute(pathname) || pathname === LOGIN_ROUTE) &&
+    !pathname.startsWith("/nova-ocorrencia")) {
     return finish(NextResponse.redirect(new URL(AGENT_FIELD_DAY_ROUTE, request.url)));
   }
 

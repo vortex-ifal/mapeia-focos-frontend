@@ -240,7 +240,7 @@ export function FieldDay() {
             <p className="text-mf-caption leading-5 text-mf-danger">
               {dashboardQuery.error instanceof Error
                 ? dashboardQuery.error.message
-                : "Não foi possível carregar as atividades do dia da API."}
+                : "Não foi possível carregar as atividades do dia."}
             </p>
 
             <button
