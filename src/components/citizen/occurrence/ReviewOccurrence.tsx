@@ -305,9 +305,11 @@ export function ReviewOccurrence() {
     try {
       const result = await submitOccurrence(data);
 
-      await queryClient.invalidateQueries({
+      // A failed cache refresh must not turn a confirmed registration into a
+      // retryable submit: the server may already have persisted the record.
+      void queryClient.invalidateQueries({
         queryKey: CITIZEN_OCCURRENCES_QUERY_KEY,
-      });
+      }).catch(() => {});
 
       const generatedReference =
         result.protocol?.trim().toUpperCase() ||

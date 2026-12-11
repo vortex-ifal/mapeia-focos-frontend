@@ -133,7 +133,11 @@ export function AgentOccurrenceDetails({
     if (navigator.onLine) {
       try {
         const refreshed = await occurrenceQuery.refetch();
-        if (refreshed.data?.media?.length) files = refreshed.data.media;
+        if (refreshed.isError) {
+          toast.info("Não foi possível atualizar as imagens. Exibindo a versão disponível.");
+        } else if (refreshed.data?.media?.length) {
+          files = refreshed.data.media;
+        }
       } catch {
         toast.info("Não foi possível atualizar as imagens. Exibindo a versão disponível.");
       }
@@ -151,8 +155,14 @@ export function AgentOccurrenceDetails({
       return;
     }
     void occurrenceQuery.refetch().then((fresh) => {
-      if (fresh.data?.media && selectedMedia) {
-        setSelectedMedia(fresh.data.media.find(item => item.id === selectedMedia.id) ?? selectedMedia);
+      if (fresh.isError || !fresh.data?.media?.length) {
+        toast.error("Não foi possível atualizar a foto. Tente novamente.");
+        return;
+      }
+      if (selectedMedia) {
+        const updated = fresh.data.media.find(item => item.id === selectedMedia.id);
+        if (updated?.url) setSelectedMedia(updated);
+        else toast.info("Esta foto não está mais disponível.");
       }
     }).catch(() => {
       toast.error("Não foi possível atualizar a foto. Tente novamente.");
