@@ -94,7 +94,7 @@ export function AgentOfflineStatus() {
     <div
       role="status"
       aria-live="polite"
-      className="mx-auto max-w-[420px] px-4 pt-2 text-right text-[11px] text-[#716B67]"
+      className="mx-auto max-w-[420px] px-4 pt-2 text-right text-mf-caption text-mf-muted"
     >
       {label}
     </div>

@@ -15,12 +15,12 @@ export function TeamMemberSummary({ member }: { member: TeamMemberDetail }) {
     (member.role === "manager" ? "Gestão" : "Território não informado");
   const taskLabel = `${member.assignments.length} ${member.assignments.length === 1 ? "tarefa" : "tarefas"}`;
 
-  return <div className="flex items-center gap-4 rounded-[14px] border border-mf-border px-5 py-5">
-    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mf-subtle"><UserRound size={27} className="text-mf-info"/></span>
+  return <div className="flex items-center gap-4 rounded-mf-md border border-mf-border px-5 py-5">
+    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-mf-full bg-mf-subtle"><UserRound size={27} className="text-mf-info"/></span>
     <span className="min-w-0">
-      <strong className="block truncate text-[18px]">{member.name}</strong>
-      <span className="mt-1 block text-[13px] text-mf-muted">{member.isActive ? `Ativa · ${territoryLabel} · ${taskLabel}` : "Acesso desativado · histórico preservado"}</span>
-      <span className="block truncate text-[12px] text-[#918A84]">{member.email}</span>
+      <strong className="block truncate text-mf-h3">{member.name}</strong>
+      <span className="mt-1 block text-mf-label text-mf-muted">{member.isActive ? `Ativa · ${territoryLabel} · ${taskLabel}` : "Acesso desativado · histórico preservado"}</span>
+      <span className="block truncate text-mf-caption text-mf-muted">{member.email}</span>
     </span>
   </div>;
 }
@@ -35,15 +35,15 @@ function AssignmentCard({item}:{item:TeamAssignment}){
     retry:1,
   });
   return <Link href={`/central-operacional/ocorrencias/${encodeURIComponent(item.occurrenceId)}`}
-    className="flex items-center justify-between gap-3 rounded-[12px] border border-mf-border px-5 py-4 hover:border-mf-primary">
+    className="flex items-center justify-between gap-3 rounded-mf-md border border-mf-border px-5 py-4 hover:border-mf-primary">
     <span className="min-w-0">
-      <span className="block text-[14px] font-bold">#{item.protocol.replace(/^#/,"")}</span>
-      <span className="mt-1 block text-[13px] text-[#716B67]">
+      <span className="mf-protocol block">#{item.protocol.replace(/^#/,"")}</span>
+      <span className="mt-1 block text-mf-label text-mf-muted">
         {occurrence.data?.situationType?.trim() || (occurrence.isPending?"Carregando tipo da ocorrência...":"Tipo não informado")}
       </span>
-      <span className="mt-1 block text-[13px] text-[#716B67]">{item.address}</span>
+      <span className="mt-1 block text-mf-label text-mf-muted">{item.address}</span>
     </span>
-    <ChevronRight size={18} className="shrink-0 text-[#716B67]" aria-hidden/>
+    <ChevronRight size={18} className="shrink-0 text-mf-muted" aria-hidden/>
   </Link>;
 }
 
@@ -51,21 +51,21 @@ export function TeamMemberDetails({id}:{id:string}){
   const query=useQuery({queryKey:["manager","team","detail",id],queryFn:()=>getTeamMember(id),staleTime:30_000});
   const member=query.data;
   return <TeamShell>
-    <Link href={TEAM_ROOT} className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-mf-info hover:text-mf-primary"><ChevronLeft size={17}/>Voltar à equipe</Link>
+    <Link href={TEAM_ROOT} className="mb-5 inline-flex items-center gap-1.5 text-mf-label font-semibold text-mf-info hover:text-mf-primary"><ChevronLeft size={17}/>Voltar à equipe</Link>
     {query.isPending?<p role="status">Carregando profissional...</p>:null}
     {query.isError ? <div className="space-y-4">
       <TeamAlert warning>{query.error instanceof Error ? query.error.message : "Erro ao carregar profissional."}</TeamAlert>
-      <button type="button" className="text-[13px] font-bold text-mf-primary underline" onClick={() => void query.refetch()}>Tentar novamente</button>
+      <button type="button" className="text-mf-label font-bold text-mf-primary underline" onClick={() => void query.refetch()}>Tentar novamente</button>
     </div> : null}
     {member?<div className="mx-auto max-w-[860px] space-y-6">
       <TeamMemberSummary member={member}/>
-      <div className="flex gap-3 rounded-[12px] border border-mf-border bg-mf-canvas px-4 py-4 text-[13px] leading-6 text-mf-info">
+      <div className="mf-banner flex gap-3 bg-mf-canvas py-4 text-mf-label text-mf-info">
         <ShieldCheck size={22} className="mt-0.5 shrink-0 text-mf-primary" aria-hidden/>
         <p>Acesso provisionado pela gestão. O histórico operacional permanece associado à conta.</p>
       </div>
       <section aria-label="Atribuições atuais">
-        <h2 className="mb-4 text-[19px] font-bold">Atribuições atuais</h2>
-        {member.assignments.length===0?<div className="rounded-[12px] border border-mf-border p-5 text-[14px] text-mf-muted">Nenhuma atribuição atual.</div>:null}
+        <h2 className="mb-4 text-mf-h3 font-bold">Atribuições atuais</h2>
+        {member.assignments.length===0?<div className="rounded-mf-md border border-mf-border p-5 text-mf-body-sm text-mf-muted">Nenhuma atribuição atual.</div>:null}
         <div className="space-y-3">
           {member.assignments.map(item=><AssignmentCard key={item.occurrenceId} item={item}/>)}
         </div>

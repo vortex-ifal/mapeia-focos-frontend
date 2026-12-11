@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* T072 · Tokens extraídos de 01 — Design System / Figma Mapeia Focos.
-   Tailwind CSS v4: tokens são configurados com @theme (não tailwind.config.js). */
+/* T072: Official tokens extracted from 01 - Design System in Figma (Mapeia Focos).
+   Tailwind CSS v4 configures design tokens via @theme inline instead of tailwind.config.js. */
 @theme inline {
   --font-sans: var(--font-atkinson), Arial, sans-serif;
   --font-display: var(--font-atkinson), Arial, sans-serif;
@@ -28,6 +28,14 @@
   --color-mf-danger-soft: #F8E3E0;
   --color-mf-success: #236B4D;
   --color-mf-success-soft: #E7F3EB;
+
+  --spacing-mf-1: 4px;
+  --spacing-mf-2: 8px;
+  --spacing-mf-3: 12px;
+  --spacing-mf-4: 16px;
+  --spacing-mf-5: 20px;
+  --spacing-mf-6: 24px;
+  --spacing-mf-8: 32px;
 
   --radius-mf-sm: 8px;
   --radius-mf-md: 12px;
@@ -59,6 +67,7 @@
 
 :root {
   --mf-focus-ring: #C94F32;
+  --toastify-font-family: var(--font-atkinson), Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -76,12 +85,13 @@ body {
   font-synthesis: none;
 }
 
-/* Componentes nativos (inclusive formulários de terceiros) herdam a fonte. */
+/* Native form controls and map overlays inherit the official font family. */
 button,
 input,
 select,
 textarea,
-option {
+option,
+.leaflet-container {
   font-family: inherit;
 }
 
@@ -96,7 +106,7 @@ option {
   .mf-label { @apply text-mf-label font-semibold; }
   .mf-caption { @apply text-mf-caption font-medium; }
 
-  /* Códigos/protocolos devem ser distinguíveis sem trocar a família oficial. */
+  /* Tracking codes and protocols remain distinguishable within the official font family. */
   .mf-protocol {
     @apply font-sans text-mf-label font-bold tracking-[0.02em] tabular-nums;
     overflow-wrap: anywhere;

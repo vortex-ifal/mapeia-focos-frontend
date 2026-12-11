@@ -109,7 +109,7 @@ export function OccurrenceArchiveAction({
         type="button"
         disabled={isBlocked || mutation.isPending}
         onClick={openDialog}
-        className="flex h-11 w-full items-center justify-center rounded-[12px] border border-mf-border bg-white px-3 text-mf-label font-bold text-mf-ink transition-colors hover:bg-mf-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-mf-subtle disabled:text-[#A8A29E]"
+        className="flex h-11 w-full items-center justify-center rounded-mf-md border border-mf-border bg-mf-surface px-3 text-mf-label font-bold text-mf-ink transition-colors hover:bg-mf-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-mf-subtle disabled:text-mf-muted"
       >
         {verb} ocorrência
       </button>
@@ -154,7 +154,7 @@ export function OccurrenceArchiveAction({
                 type="button"
                 disabled={mutation.isPending}
                 onClick={closeDialog}
-                className="h-11 rounded-[12px] border border-mf-border bg-white px-5 text-mf-label font-bold text-mf-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary disabled:opacity-60"
+                className="h-11 rounded-mf-md border border-mf-border bg-white px-5 text-mf-label font-bold text-mf-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -162,7 +162,7 @@ export function OccurrenceArchiveAction({
                 type="button"
                 disabled={mutation.isPending}
                 onClick={() => mutation.mutate()}
-                className="h-11 rounded-[12px] bg-mf-primary px-5 text-mf-label font-bold text-white hover:bg-mf-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2 disabled:opacity-60"
+                className="h-11 rounded-mf-md bg-mf-primary px-5 text-mf-label font-bold text-white hover:bg-mf-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {mutation.isPending ? "Salvando..." : `Confirmar ${verb.toLowerCase()}`}
               </button>

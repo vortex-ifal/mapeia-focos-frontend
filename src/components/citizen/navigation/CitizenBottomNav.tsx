@@ -93,12 +93,12 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
             grid
             grid-cols-3
             gap-1
-            rounded-[16px]
+            rounded-mf-lg
             border
             border-mf-border
-            bg-white
+            bg-mf-surface
             p-[6px]
-            shadow-[0_2px_12px_rgba(23,23,23,0.04)]
+            shadow-mf-floating
           "
         >
           {NAV_ITEMS.map((item) => {
@@ -117,7 +117,7 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
                     items-center
                     justify-center
                     gap-1
-                    rounded-[12px]
+                    rounded-mf-md
                     px-2
                     py-[8px]
                     no-underline
@@ -127,8 +127,8 @@ export function CitizenBottomNav({ activeTab }: CitizenBottomNavProps) {
                     focus-visible:ring-mf-primary
                   `,
                   isActive
-                    ? "bg-[#F3ECE4] text-mf-primary"
-                    : "text-mf-info hover:bg-[#FAF6F0]",
+                    ? "bg-mf-subtle text-mf-primary"
+                    : "text-mf-info hover:bg-mf-canvas",
                 )}
               >
                 <Icon

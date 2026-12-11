@@ -73,7 +73,7 @@ export function resolveStatusConfig(
         steps: DEFAULT_TIMELINE_STEPS,
         stepIndex: 3,
         badgeLabel: "Resolvida",
-        badgeClass: "bg-[#EBF3EF] text-mf-success",
+        badgeClass: "bg-mf-success-soft text-mf-success",
         dotClass: "bg-mf-success",
         title: "Resolvida",
         description: "A equipe registrou a conclusão do atendimento.",
@@ -84,7 +84,7 @@ export function resolveStatusConfig(
         steps: REJECTED_TIMELINE_STEPS,
         stepIndex: 2,
         badgeLabel: "Reprovada",
-        badgeClass: "bg-[#FDF0ED] text-mf-primary",
+        badgeClass: "bg-mf-danger-soft text-mf-danger",
         dotClass: "bg-mf-primary",
         title: "Reprovada",
         description:
@@ -209,7 +209,7 @@ export function OccurrenceStatus({
             type="button"
             onClick={handleBack}
             aria-label="Voltar para busca de ocorrência"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white transition hover:bg-[#FDFCFA] active:scale-[0.98]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-mf-surface transition hover:bg-mf-subtle active:scale-[0.98]"
           >
             <ArrowLeft size={20} className="text-mf-ink" />
           </button>
@@ -228,12 +228,12 @@ export function OccurrenceStatus({
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[12px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-mf-label text-[#A83820]">
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Verifique o código ou tente novamente mais tarde.
                 </p>
               </div>
@@ -249,11 +249,11 @@ export function OccurrenceStatus({
           </section>
         ) : (
           <>
-            <div className="flex w-full flex-col gap-[6px] rounded-[12px] border border-mf-border bg-white p-[12px]">
-              <span className="text-mf-caption font-semibold leading-[16px] text-mf-muted">
+            <div className="flex w-full flex-col gap-[6px] rounded-mf-md border border-mf-border bg-mf-surface p-[12px]">
+              <span className="text-mf-caption font-semibold text-mf-muted">
                 Código de referência
               </span>
-              <p className="text-mf-body-sm font-normal leading-[18px] text-mf-ink">
+              <p className="mf-protocol text-mf-ink">
                 {formattedProtocol}
               </p>
             </div>

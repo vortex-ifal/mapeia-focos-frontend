@@ -40,7 +40,7 @@ export function OperationsQueueCard({
           shrink-0
           flex-col
           gap-[5px]
-          rounded-[12px]
+          rounded-mf-md
           px-[14px]
           py-3
           text-left

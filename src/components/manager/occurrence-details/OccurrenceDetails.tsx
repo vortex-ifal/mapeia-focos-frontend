@@ -286,7 +286,7 @@ function OccurrenceMainPanel({
 
         <StatusBadge label={statusLabel} className={statusBadgeClassName} />
         {occurrence.isArchived ? (
-          <span className="inline-flex h-9 items-center rounded-full border border-[#D2CBC5] bg-mf-subtle px-3 text-mf-caption font-semibold text-mf-info">Arquivada</span>
+          <span className="mf-badge border border-mf-border bg-mf-subtle text-mf-info">Arquivada</span>
         ) : null}
       </div>
 
@@ -294,7 +294,7 @@ function OccurrenceMainPanel({
         className="
           mt-[10px]
           min-h-[88px]
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           px-3
@@ -329,7 +329,7 @@ function OccurrenceMainPanel({
       <section
         className="
           mt-[10px]
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           px-[14px]
@@ -391,7 +391,7 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
       aria-labelledby="occurrence-evidence-title"
       className="
         mt-[10px]
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         px-[14px]
@@ -578,7 +578,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
         className="
           mt-[10px]
           overflow-hidden
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           px-[14px]
@@ -702,7 +702,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
+                rounded-mf-md
                 bg-mf-primary
                 text-mf-label
                 font-bold
@@ -729,7 +729,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
+                rounded-mf-md
                 border
                 border-mf-border
                 bg-white
@@ -758,7 +758,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
+                rounded-mf-md
                 bg-mf-primary
                 text-mf-label
                 font-bold
@@ -806,13 +806,13 @@ function DisabledActionButton({ children }: DisabledActionButtonProps) {
         cursor-not-allowed
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         bg-mf-subtle
         text-mf-label
         font-bold
-        text-[#A8A29E]
+        text-mf-muted
       "
     >
       {children}

@@ -136,12 +136,12 @@ function EditCitizenProfileContent() {
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-mf-body-sm font-semibold">{loadErrorMessage}</p>
-                <p className="mt-1 text-mf-label text-[#A83820]">
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Tente carregar novamente ou volte para a tela de perfil.
                 </p>
               </div>
@@ -233,7 +233,7 @@ function EditCitizenProfileContent() {
               ) : null}
             </div>
 
-            <div className="flex min-h-[72px] flex-col justify-center rounded-[14px] border border-mf-border bg-[#FDFCF9] px-[14px] py-[12px]">
+            <div className="flex min-h-[72px] flex-col justify-center rounded-mf-md border border-mf-border bg-mf-canvas px-[14px] py-[12px]">
               <label
                 htmlFor="citizen-edit-email"
                 className="mb-1 text-mf-caption font-medium leading-4 text-mf-muted"

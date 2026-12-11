@@ -18,7 +18,7 @@ const OperationalMapLeaflet = dynamic(
           min-w-0
           items-center
           justify-center
-          rounded-[18px]
+          rounded-mf-lg
           border
           border-mf-border
           bg-mf-subtle

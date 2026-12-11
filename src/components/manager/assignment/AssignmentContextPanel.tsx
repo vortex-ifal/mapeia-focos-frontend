@@ -55,7 +55,7 @@ export function AssignmentContextPanel({
         className="
           mt-[10px]
           min-h-[88px]
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           px-3
@@ -87,7 +87,7 @@ export function AssignmentContextPanel({
           className="
             mt-[10px]
             min-h-[96px]
-            rounded-[12px]
+            rounded-mf-md
             border
             border-mf-border
             px-3

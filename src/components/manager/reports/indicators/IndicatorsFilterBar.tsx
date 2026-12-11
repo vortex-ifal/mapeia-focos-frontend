@@ -34,7 +34,7 @@ const menuPanelClasses = `
   top-[calc(100%+6px)]
   z-30
   min-w-[220px]
-  rounded-[12px]
+  rounded-mf-md
   border
   border-mf-border
   bg-white
@@ -49,7 +49,7 @@ function getOptionClasses(selected: boolean): string {
       w-full
       items-center
       justify-between
-      rounded-[8px]
+      rounded-mf-sm
       px-3
       py-2
       text-left
@@ -243,7 +243,7 @@ export function IndicatorsFilterBar({
                   h-9
                   min-w-0
                   flex-1
-                  rounded-[8px]
+                  rounded-mf-sm
                   border
                   border-mf-border
                   bg-white
@@ -262,7 +262,7 @@ export function IndicatorsFilterBar({
                 className="
                   h-9
                   shrink-0
-                  rounded-[8px]
+                  rounded-mf-sm
                   bg-mf-primary
                   px-3
                   text-[12px]
@@ -368,7 +368,7 @@ export function IndicatorsFilterBar({
           }}
           className="
             h-10
-            rounded-[12px]
+            rounded-mf-md
             px-3
             text-[12px]
             font-semibold

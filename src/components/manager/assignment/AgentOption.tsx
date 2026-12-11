@@ -27,7 +27,7 @@ export function AgentOption({
         w-full
         items-center
         gap-3
-        rounded-[12px]
+        rounded-mf-md
         border
         px-3
         text-left

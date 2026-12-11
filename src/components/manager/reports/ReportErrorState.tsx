@@ -22,18 +22,17 @@ export function ReportErrorState({
       <div
         role="alert"
         className="
+          mf-banner
           w-full
-          rounded-[10px]
-          bg-[#F8E3E0]
-          px-[13px]
+          border-mf-danger/30
+          bg-mf-danger-soft
           py-4
         "
       >
         <p
           className="
-            text-[12px]
-            leading-[1.45]
-            text-[#9D352D]
+            text-mf-caption
+            text-mf-danger
           "
         >
           {message}
@@ -43,9 +42,8 @@ export function ReportErrorState({
           <p
             className="
               mt-1
-              text-[12px]
-              leading-[1.45]
-              text-[#9D352D]
+              text-mf-caption
+              text-mf-danger
             "
           >
             {detail}
@@ -61,7 +59,7 @@ export function ReportErrorState({
           className="
             h-10
             w-full
-            text-[12px]
+            text-mf-caption
             sm:w-[200px]
           "
         >
@@ -76,7 +74,7 @@ export function ReportErrorState({
             className="
               h-10
               w-full
-              text-[12px]
+              text-mf-caption
               sm:w-[170px]
             "
           >

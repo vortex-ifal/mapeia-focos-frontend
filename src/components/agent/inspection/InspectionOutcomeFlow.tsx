@@ -87,13 +87,13 @@ function readInspectionDraft(occurrenceId: string): InspectionDraft {
     return blank;
   }
 }
-const primary = "flex h-[52px] w-full items-center justify-center rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-50";
-const secondary = "flex h-[48px] w-full items-center justify-center rounded-[12px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink hover:bg-mf-subtle";
+const primary = "flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-50";
+const secondary = "flex h-[48px] w-full items-center justify-center rounded-mf-md border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink hover:bg-mf-subtle";
 
 function Header({ title, onBack }: { title: string; onBack: () => void }) {
   return (
     <header className="flex h-[52px] items-center gap-[10px]">
-      <button type="button" onClick={onBack} aria-label="Voltar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white"><ArrowLeft size={20} /></button>
+      <button type="button" onClick={onBack} aria-label="Voltar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white"><ArrowLeft size={20} /></button>
       <h1 className="text-[18px] font-bold text-mf-ink">{title}</h1>
     </header>
   );
@@ -428,7 +428,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
           {isPendingOutcome ? (
             <TriangleAlert className="text-mf-warning" size={28} aria-hidden="true" />
           ) : (
-            <CircleCheck className="text-[#137333]" size={28} aria-hidden="true" />
+            <CircleCheck className="text-mf-success" size={28} aria-hidden="true" />
           )}
           <h1 className="mt-3 text-mf-h3 font-bold">{title}</h1>
           <p className="mt-2 text-mf-label leading-[18px] text-mf-muted">{description}</p>
@@ -499,17 +499,17 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
         </>}
 
         {stage === 2 && <>
-          {selected && <div className="flex h-[72px] items-center gap-2 rounded-[12px] border border-mf-border bg-white p-3 text-mf-label font-semibold"><CircleCheck size={20} />{selected.label}</div>}
-          <label htmlFor="inspection-condition" className="rounded-[12px] border border-mf-border bg-white p-3">
+          {selected && <div className="flex h-[72px] items-center gap-2 rounded-mf-md border border-mf-border bg-white p-3 text-mf-label font-semibold"><CircleCheck size={20} />{selected.label}</div>}
+          <label htmlFor="inspection-condition" className="rounded-mf-md border border-mf-border bg-white p-3">
             <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Condição encontrada *</span>
             <input id="inspection-condition" type="text" maxLength={100} value={draft.condition} onChange={(event) => setDraft({ ...draft, condition: event.target.value })} placeholder="O que foi encontrado no local?" className="w-full bg-transparent text-mf-body-sm outline-none" />
             <span className="mt-1 block text-right text-mf-caption text-mf-muted">{draft.condition.length}/100</span>
           </label>
-          <label htmlFor="inspection-actions" className="rounded-[12px] border border-mf-border bg-white p-3">
+          <label htmlFor="inspection-actions" className="rounded-mf-md border border-mf-border bg-white p-3">
             <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Ações realizadas *</span>
             <textarea id="inspection-actions" rows={3} value={draft.actionsTaken} onChange={(event) => setDraft({ ...draft, actionsTaken: event.target.value })} placeholder="Descreva as ações realizadas." className="w-full resize-y bg-transparent text-mf-body-sm outline-none" />
           </label>
-          <label htmlFor="inspection-note" className="rounded-[12px] border border-mf-border bg-white p-3">
+          <label htmlFor="inspection-note" className="rounded-mf-md border border-mf-border bg-white p-3">
             <span className="mb-2 block text-mf-caption font-semibold text-mf-muted">Observação</span>
             <textarea id="inspection-note" rows={3} maxLength={1000} value={draft.notes} onChange={(event) => setDraft({ ...draft, notes: event.target.value })} placeholder="Descreva a situação encontrada durante a vistoria." className="w-full resize-y bg-transparent text-mf-body-sm text-mf-ink outline-none placeholder:text-mf-muted" />
           </label>
@@ -520,7 +520,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
         </>}
 
         {stage === 3 && <>
-          <div className="flex min-h-[88px] flex-col justify-center gap-[3px] rounded-[12px] border border-mf-border bg-white px-3 py-[10px]">
+          <div className="flex min-h-[88px] flex-col justify-center gap-[3px] rounded-mf-md border border-mf-border bg-white px-3 py-[10px]">
             <p className="text-[15px] font-bold">{address?.street ?? (occurrenceQuery.isPending ? "Carregando localização..." : "Endereço não disponível")}</p>
             <p className="text-mf-caption text-mf-muted">{address?.context ?? "Localização da ocorrência"}</p>
           </div>
@@ -532,7 +532,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
           </section>
           {photos.length > 0 && <div className="flex flex-wrap gap-[10px]" aria-label="Fotos da vistoria">{photos.map((photo) => <div key={photo.id} className="relative flex h-[82px] w-[104px] items-center justify-center overflow-hidden rounded-[10px] border border-mf-border bg-mf-subtle">{/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo.url} alt="Foto vinculada à vistoria" className="h-full w-full object-cover" /></div>)}</div>}
-          {error && <p role="alert" className="rounded-[12px] bg-mf-danger-soft p-3 text-mf-label text-mf-danger">{error}</p>}
+          {error && <p role="alert" className="rounded-mf-md bg-mf-danger-soft p-3 text-mf-label text-mf-danger">{error}</p>}
           <button type="button" disabled={!draft.outcome || submitting || remoteLoading || !draft.condition.trim() || !draft.actionsTaken.trim()} className={primary} onClick={() => void conclude()}>{submitting ? "Enviando..." : "Concluir vistoria"}</button>
           {remoteLoading && <p className="text-mf-caption text-mf-muted">Consultando rascunho da API...</p>}
           <button type="button" className={secondary} onClick={() => { setError(null); setStage(1); }}>Voltar e editar</button>
@@ -544,7 +544,7 @@ export function InspectionOutcomeFlow({ occurrenceId }: { occurrenceId: string }
 
 type OutcomeItem = (typeof INSPECTION_OUTCOMES)[number];
 function OutcomeOption({ item, checked, onSelect }: { item: OutcomeItem; checked: boolean; onSelect: () => void }) {
-  return <button type="button" aria-pressed={checked} onClick={onSelect} className={`flex h-[72px] w-full items-center gap-2 rounded-[12px] border bg-white p-3 text-left text-mf-label font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary ${checked ? "border-mf-primary bg-[#FFF5F0]" : "border-mf-border"}`}>
+  return <button type="button" aria-pressed={checked} onClick={onSelect} className={`flex h-[72px] w-full items-center gap-2 rounded-mf-md border bg-mf-surface p-3 text-left text-mf-label font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary ${checked ? "border-mf-primary bg-mf-primary-soft" : "border-mf-border"}`}>
     {item.icon === "check" ? <CircleCheck size={20} aria-hidden /> : <TriangleAlert size={20} aria-hidden />}
     {item.label}
     <span className="ml-auto flex h-4 w-4 items-center justify-center rounded-full border border-mf-primary" aria-hidden="true">{checked && <span className="h-2 w-2 rounded-full bg-mf-primary" />}</span>

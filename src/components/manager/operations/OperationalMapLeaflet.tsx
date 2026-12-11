@@ -150,7 +150,7 @@ export function OperationalMapLeaflet({
         w-full
         min-w-0
         overflow-hidden
-        rounded-[18px]
+        rounded-mf-lg
         border
         border-mf-border
         bg-mf-subtle
@@ -167,7 +167,7 @@ export function OperationalMapLeaflet({
           h-full
           w-full
           min-h-[500px]
-          rounded-[18px]
+          rounded-mf-lg
           focus:outline-none
         "
       />
@@ -181,7 +181,7 @@ export function OperationalMapLeaflet({
             z-[1000]
             -translate-x-1/2
             -translate-y-1/2
-            rounded-[12px]
+            rounded-mf-md
             border
             border-mf-border
             bg-white

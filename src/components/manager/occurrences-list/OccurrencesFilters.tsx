@@ -21,7 +21,7 @@ const selectClasses = `
   shrink-0
   appearance-none
   cursor-pointer
-  rounded-[12px]
+  rounded-mf-md
   border
   border-mf-border
   bg-white
@@ -68,7 +68,7 @@ export function OccurrencesFilters({
           w-full
           items-center
           gap-3
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           bg-white

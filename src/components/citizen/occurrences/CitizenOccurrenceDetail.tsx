@@ -72,12 +72,12 @@ function CitizenOccurrenceDetailContent({
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-mf-label text-[#A83820]">
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Verifique sua conexão ou volte para a lista de ocorrências.
                 </p>
               </div>

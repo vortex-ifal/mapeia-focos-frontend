@@ -98,7 +98,7 @@ export function HeatMapLegend({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 rounded-[8px] bg-mf-subtle p-0.5">
+          <div className="grid grid-cols-3 gap-1 rounded-mf-sm bg-mf-subtle p-0.5">
             <button
               type="button"
               onClick={() => onLayerModeChange("heat")}
@@ -153,7 +153,7 @@ export function HeatMapLegend({
             items-center
             justify-center
             gap-1.5
-            rounded-[8px]
+            rounded-mf-sm
             border
             border-mf-border
             bg-mf-canvas

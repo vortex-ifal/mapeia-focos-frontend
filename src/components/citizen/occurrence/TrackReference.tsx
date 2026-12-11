@@ -101,7 +101,7 @@ export function TrackReference() {
             type="button"
             onClick={handleBack}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white transition hover:bg-[#FDFCFA] active:scale-[0.98]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-mf-surface transition hover:bg-mf-subtle active:scale-[0.98]"
           >
             <ArrowLeft size={20} className="text-mf-ink" />
           </button>
@@ -130,18 +130,18 @@ export function TrackReference() {
                 placeholder="MF-0248"
                 disabled={isLoading}
                 autoComplete="off"
-                className="mt-[4px] w-full bg-transparent text-[15px] font-semibold text-mf-ink outline-none placeholder:text-[#A39B95] disabled:opacity-60"
+                className="mt-[4px] w-full bg-transparent text-mf-body-sm font-semibold text-mf-ink outline-none placeholder:text-mf-placeholder disabled:opacity-60"
               />
             </label>
 
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-[14px] flex items-start gap-2 rounded-[12px] border border-[#F2C2B8] bg-[#FDF0ED] px-[14px] py-[12px] text-mf-label font-medium text-mf-primary"
+                className="mf-banner mt-[14px] flex items-start gap-2 border-mf-danger/30 bg-mf-danger-soft text-mf-label font-medium text-mf-danger"
               >
                 <CircleAlert
                   size={18}
-                  className="mt-0.5 shrink-0 text-mf-primary"
+                  className="mt-0.5 shrink-0 text-mf-danger"
                 />
                 <span>{errorMessage}</span>
               </div>

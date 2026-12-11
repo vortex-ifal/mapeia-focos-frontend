@@ -350,7 +350,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
             onClick={handleHeaderBack}
             aria-label="Voltar"
             title="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white text-mf-ink shadow-sm transition-colors hover:bg-mf-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white text-mf-ink shadow-sm transition-colors hover:bg-mf-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2"
           >
             <ArrowLeft size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>

@@ -60,7 +60,7 @@ function FlowHeader({
         onClick={onBack}
         disabled={disabled}
         aria-label="Voltar"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white disabled:cursor-default"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white disabled:cursor-default"
       >
         <ArrowLeft size={20} />
       </button>
@@ -72,7 +72,7 @@ function FlowHeader({
 
 function ReviewMap() {
   return (
-    <div className="relative aspect-[354/190] w-full overflow-hidden rounded-[18px] border border-mf-border bg-mf-subtle md:aspect-auto md:h-[280px]">
+    <div className="relative aspect-[354/190] w-full overflow-hidden rounded-mf-lg border border-mf-border bg-mf-subtle md:aspect-auto md:h-[280px]">
       <div className="absolute left-[-5%] top-[15%] h-[11px] w-[110%] rotate-[3deg] bg-white" />
 
       <div className="absolute left-[-5%] top-[35%] h-[9px] w-[110%] -rotate-[1deg] bg-white" />
@@ -93,7 +93,7 @@ function ReviewMap() {
         <span className="h-[14px] w-[14px] rounded-full border-[3px] border-white bg-mf-primary shadow-sm" />
       </div>
 
-      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-mf-border bg-white px-3 text-mf-caption">
+      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-mf-md border border-mf-border bg-white px-3 text-mf-caption">
         <div className="flex items-center gap-3 text-mf-muted">
           <span className="flex items-center gap-1">
             <span className="h-[7px] w-[7px] rounded-full bg-mf-info" />
@@ -191,7 +191,7 @@ function SuccessOccurrence({
           </p>
         </div>
 
-        <div className="mt-[14px] flex min-h-[86px] w-full items-center rounded-[12px] border border-mf-border bg-mf-info-soft px-[12px]">
+        <div className="mt-[14px] flex min-h-[86px] w-full items-center rounded-mf-md border border-mf-border bg-mf-info-soft px-[12px]">
           <p className="text-mf-caption font-medium leading-normal text-mf-info">
             A ocorrência entra em análise. Atualizações registradas pela equipe
             aparecerão no acompanhamento.
@@ -200,7 +200,7 @@ function SuccessOccurrence({
 
         <Link
           href={trackOccurrenceHref}
-          className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-mf-primary px-[16px] text-center text-mf-body-sm font-bold text-white no-underline transition hover:bg-mf-primary-hover active:scale-[0.99]"
+          className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-[16px] text-center text-mf-body-sm font-bold text-white no-underline transition hover:bg-mf-primary-hover active:scale-[0.99]"
         >
           Acompanhar ocorrência
         </Link>
@@ -208,7 +208,7 @@ function SuccessOccurrence({
         <button
           type="button"
           onClick={onRegisterAnother}
-          className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-[12px] border border-mf-border bg-white px-[16px] text-mf-body-sm font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99]"
+          className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-mf-md border border-mf-border bg-white px-[16px] text-mf-body-sm font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99]"
         >
           Registrar outra
         </button>
@@ -378,7 +378,7 @@ export function ReviewOccurrence() {
         <section className="mt-[14px]">
           <ReviewMap />
 
-          <div className="mt-[14px] min-h-[88px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+          <div className="mt-[14px] min-h-[88px] rounded-mf-md border border-mf-border bg-white px-[13px] py-[11px]">
             <p className="text-mf-body-sm font-bold">{reviewOccurrence.address}</p>
 
             <p className="mt-1 text-mf-caption text-mf-muted">
@@ -391,7 +391,7 @@ export function ReviewOccurrence() {
           <h2 className="text-[18px] font-bold">Evidências</h2>
 
           {lostMedia ? (
-            <div className="mt-[14px] rounded-[12px] border border-mf-border bg-mf-subtle p-[14px] text-mf-label text-mf-muted">
+            <div className="mt-[14px] rounded-mf-md border border-mf-border bg-mf-subtle p-[14px] text-mf-label text-mf-muted">
               <p className="font-semibold text-mf-ink">
                 Mídias precisam ser selecionadas novamente
               </p>
@@ -411,7 +411,7 @@ export function ReviewOccurrence() {
             </div>
           ) : hasMedia ? (
             <>
-              <div className="mt-[14px] flex h-[56px] items-center justify-center gap-2 rounded-[12px] border border-mf-border bg-white">
+              <div className="mt-[14px] flex h-[56px] items-center justify-center gap-2 rounded-mf-md border border-mf-border bg-white">
                 <CircleCheck size={20} className="text-mf-success" />
 
                 <span className="text-mf-body-sm font-semibold text-mf-success">
@@ -482,7 +482,7 @@ export function ReviewOccurrence() {
         </section>
 
         {submitError && (
-          <div className="mt-[14px] flex min-h-[86px] w-full items-center rounded-[12px] border border-mf-border bg-mf-danger-soft px-[12px]">
+          <div className="mt-[14px] flex min-h-[86px] w-full items-center rounded-mf-md border border-mf-border bg-mf-danger-soft px-[12px]">
             <p className="text-mf-caption font-medium leading-normal text-mf-danger">
               {submitError}
             </p>
@@ -491,7 +491,7 @@ export function ReviewOccurrence() {
 
         {hasPendingMedia ? (
           <>
-            <div className="mt-[14px] rounded-[12px] border border-mf-primary/30 bg-[#FBF2EF] p-[14px] text-mf-label text-mf-muted">
+            <div className="mf-banner mt-[14px] border-mf-primary/30 bg-mf-primary-soft p-[14px] text-mf-label text-mf-ink-strong">
               <p className="font-semibold text-mf-primary">
                 Ocorrência registrada, fotos pendentes
               </p>
@@ -507,7 +507,7 @@ export function ReviewOccurrence() {
               type="button"
               onClick={() => void handleSend()}
               disabled={isSubmitting}
-              className="mt-[14px] h-[52px] w-full rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-[14px] h-[52px] w-full rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Reenviando fotos..." : "Tentar reenviar fotos"}
             </button>
@@ -516,7 +516,7 @@ export function ReviewOccurrence() {
               type="button"
               onClick={handleDiscardAndFinish}
               disabled={isSubmitting}
-              className="mt-[14px] h-[48px] w-full rounded-[12px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-muted transition hover:bg-mf-subtle"
+              className="mt-[14px] h-[48px] w-full rounded-mf-md border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-muted transition hover:bg-mf-subtle"
             >
               Concluir sem fotos
             </button>
@@ -527,7 +527,7 @@ export function ReviewOccurrence() {
               type="button"
               onClick={() => void handleSend()}
               disabled={isSubmitting}
-              className="mt-[14px] h-[52px] w-full rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-[14px] h-[52px] w-full rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitError ? "Tentar novamente" : "Enviar ocorrência"}
             </button>
@@ -535,7 +535,7 @@ export function ReviewOccurrence() {
             <button
               type="button"
               onClick={handleEdit}
-              className="mt-[14px] h-[48px] w-full rounded-[12px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink"
+              className="mt-[14px] h-[48px] w-full rounded-mf-md border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink"
             >
               Voltar e editar
             </button>

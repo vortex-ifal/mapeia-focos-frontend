@@ -59,7 +59,7 @@ export function TerritorialDistributionChart({
               aria-label={description}
               title={description}
               className={clsx(
-                "w-[56px] rounded-[8px]",
+                "w-[56px] rounded-mf-sm",
                 region.count === maxCount ? "bg-mf-primary" : "bg-mf-info",
               )}
               style={{ height }}

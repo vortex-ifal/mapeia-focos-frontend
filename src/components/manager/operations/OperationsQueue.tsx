@@ -91,7 +91,7 @@ export function OperationsQueue({
         {loading ? (
           <div
             className="
-              rounded-[12px]
+              rounded-mf-md
               border
               border-mf-border
               bg-mf-canvas
@@ -110,7 +110,7 @@ export function OperationsQueue({
           <div
             role="alert"
             className="
-              rounded-[12px]
+              rounded-mf-md
               border
               border-mf-danger-soft
               bg-mf-danger-soft
@@ -150,7 +150,7 @@ export function OperationsQueue({
         {!loading && !errorMessage && occurrences.length === 0 ? (
           <div
             className="
-              rounded-[12px]
+              rounded-mf-md
               border
               border-dashed
               border-mf-border

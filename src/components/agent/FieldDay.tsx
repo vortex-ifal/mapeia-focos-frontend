@@ -599,8 +599,8 @@ export function FieldDay() {
                   `
                 : `
                     cursor-not-allowed
-                    text-[#A8A29E]
-                    decoration-[#A8A29E]
+                    text-mf-muted
+                    decoration-mf-muted
                     opacity-60
                   `,
             )}

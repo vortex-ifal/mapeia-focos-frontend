@@ -82,7 +82,7 @@ export function ReportsPageShell({
               w-full
               min-w-0
               flex-col
-              rounded-[18px]
+              rounded-mf-lg
               border
               border-mf-border
               bg-white

@@ -18,7 +18,7 @@ export function MapControlsLegend({ className }: MapControlsLegendProps) {
           max-w-[calc(100%-28px)]
           items-center
           gap-2
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           bg-white

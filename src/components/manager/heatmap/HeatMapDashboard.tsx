@@ -123,7 +123,7 @@ export function HeatMapDashboard() {
               w-full
               min-w-0
               overflow-hidden
-              rounded-[18px]
+              rounded-mf-lg
               border
               border-mf-border
               bg-mf-subtle
@@ -246,7 +246,7 @@ export function HeatMapDashboard() {
                       top-6
                       z-[1000]
                       -translate-x-1/2
-                      rounded-[12px]
+                      rounded-mf-md
                       border
                       border-mf-border
                       bg-white/95

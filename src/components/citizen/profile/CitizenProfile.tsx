@@ -86,12 +86,12 @@ function CitizenProfileContent() {
           <section className="mt-2 flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-mf-label text-[#A83820]">
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Tente carregar novamente ou sair da conta.
                 </p>
               </div>
@@ -119,7 +119,7 @@ function CitizenProfileContent() {
             <section className="mt-[4px] flex items-center gap-[14px]">
               <div
                 aria-hidden="true"
-                className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full bg-[#EFEAE2] text-mf-ink"
+                className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-mf-full bg-mf-subtle text-mf-ink"
               >
                 <User size={24} strokeWidth={1.8} />
               </div>
@@ -154,14 +154,14 @@ function CitizenProfileContent() {
               </div>
             </section>
 
-            <aside className="flex items-start gap-[12px] rounded-[14px] border border-[#E5DDD2] bg-[#EFEAE2] px-[14px] py-[14px]">
+            <aside className="mf-banner flex items-start gap-[12px] border-mf-border bg-mf-subtle px-[14px] py-[14px]">
               <Eye
                 size={18}
                 strokeWidth={1.8}
                 className="mt-0.5 shrink-0 text-mf-ink"
                 aria-hidden="true"
               />
-              <p className="text-mf-caption leading-[1.45] text-[#4E4750]">
+              <p className="text-mf-caption text-mf-info">
                 Seu nome e seu e-mail não são exibidos para agentes nem para o
                 público. Eles servem apenas para acesso à conta e acompanhamento
                 dos seus registros.

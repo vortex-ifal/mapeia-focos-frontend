@@ -17,7 +17,7 @@ export function ReportSkeleton({ label, caption }: ReportSkeletonProps) {
           animate-pulse
           flex-col
           gap-[10px]
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           bg-white

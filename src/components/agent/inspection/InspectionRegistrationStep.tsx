@@ -71,7 +71,7 @@ export function InspectionRegistrationStep({
       {draftLoadError ? (
         <div
           role="alert"
-          className="rounded-[12px] bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
+          className="rounded-mf-md bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
         >
           <p>{draftLoadError}</p>
           <button
@@ -215,7 +215,7 @@ export function InspectionRegistrationStep({
       {draftError ? (
         <p
           role="alert"
-          className="rounded-[12px] bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
+          className="rounded-mf-md bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
         >
           {draftError}
         </p>

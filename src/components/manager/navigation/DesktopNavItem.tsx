@@ -23,7 +23,7 @@ export function DesktopNavItem({
       shrink-0
       items-center
       justify-center
-      rounded-[12px]
+      rounded-mf-md
       text-mf-info
       transition-colors
       focus-visible:outline-none

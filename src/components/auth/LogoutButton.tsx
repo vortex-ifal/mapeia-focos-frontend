@@ -82,16 +82,16 @@ export function LogoutButton({ hasUnsavedDraft = false }: LogoutButtonProps) {
           items-center
           justify-center
           gap-1.5
-          rounded-[10px]
+          rounded-mf-sm
           border
           border-mf-border
-          bg-white
+          bg-mf-surface
           px-3
           text-mf-caption
           font-semibold
           text-mf-info
           transition
-          hover:border-[#D8CEC4]
+          hover:border-mf-muted/40
           hover:bg-mf-subtle
           hover:text-mf-primary
           active:scale-[0.98]
@@ -152,7 +152,7 @@ function LogoutConfirmationModal({
         className="
           w-full
           max-w-[360px]
-          rounded-[18px]
+          rounded-mf-lg
           border
           border-mf-border
           bg-white
@@ -204,7 +204,7 @@ function LogoutConfirmationModal({
               h-11
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               border
               border-mf-border
               bg-white
@@ -231,7 +231,7 @@ function LogoutConfirmationModal({
               h-11
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               bg-mf-primary
               px-4
               text-mf-label

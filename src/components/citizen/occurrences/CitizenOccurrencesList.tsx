@@ -85,12 +85,12 @@ function CitizenOccurrencesListContent() {
           <section className="mt-[18px] flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-mf-primary"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-mf-label text-[#A83820]">
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Verifique sua conexão e tente novamente.
                 </p>
               </div>
@@ -132,7 +132,7 @@ function CitizenOccurrencesListContent() {
         ) : (
           <section className="mt-[14px] flex flex-col gap-[14px]">
             <div>
-              <span className="inline-flex w-fit items-center rounded-full bg-[#EFE9DF] px-3 py-1 text-mf-caption font-medium text-mf-info">
+              <span className="mf-badge min-h-0 bg-mf-subtle py-1 font-medium text-mf-info">
                 {occurrences.length}{" "}
                 {occurrences.length === 1 ? "ocorrência" : "ocorrências"}
               </span>
@@ -147,15 +147,12 @@ function CitizenOccurrencesListContent() {
                     <Link
                       href={`${CITIZEN_OCCURRENCES_ROUTE}/${encodeURIComponent(occurrence.id)}`}
                       className="
+                        mf-card
                         block
-                        rounded-[14px]
-                        border
-                        border-mf-border
-                        bg-white
-                        p-[16px]
+                        p-4
                         no-underline
                         transition
-                        hover:border-[#D8CEC4]
+                        hover:border-mf-muted/40
                         active:scale-[0.995]
                         focus-visible:outline-none
                         focus-visible:ring-2
@@ -165,7 +162,7 @@ function CitizenOccurrencesListContent() {
                       "
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-[15px] font-bold leading-[20px] text-mf-ink">
+                        <span className="mf-protocol text-mf-ink">
                           #{occurrence.protocol.toUpperCase()}
                         </span>
 

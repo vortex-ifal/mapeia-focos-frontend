@@ -17,51 +17,51 @@ export type LocationDetailsPresentation = {
 const priorityPresentations: Record<OperationalPriority, BadgePresentation> = {
   high: {
     label: "Prioridade alta",
-    className: "bg-[#FAEBC8] text-[#171717]",
+    className: "bg-mf-warning-soft text-mf-ink",
   },
   medium: {
     label: "Prioridade média",
-    className: "bg-[#FEF3C7] text-[#92400E]",
+    className: "bg-mf-warning-soft text-mf-warning-text",
   },
   low: {
     label: "Prioridade baixa",
-    className: "bg-[#EEE8ED] text-[#584A57]",
+    className: "bg-mf-info-soft text-mf-info",
   },
 };
 
 const defaultPriorityPresentation: BadgePresentation = {
   label: "Sem prioridade",
-  className: "bg-[#F4EFE6] text-[#716B67]",
+  className: "bg-mf-subtle text-mf-muted",
 };
 
 const statusPresentations: Record<string, BadgePresentation> = {
   accepted: {
     label: "Validada",
-    className: "bg-[#EEE8ED] text-[#584A57]",
+    className: "bg-mf-info-soft text-mf-info",
   },
   forwarded_for_inspection: {
     label: "Pronta para vistoria",
-    className: "bg-[#EEE8ED] text-[#584A57]",
+    className: "bg-mf-info-soft text-mf-info",
   },
   pending_rescheduling: {
     label: "Pendente / Reprogramação",
-    className: "bg-[#FAEBC8] text-[#9A6510]",
+    className: "bg-mf-warning-soft text-mf-warning-text",
   },
   under_review: {
     label: "Em análise",
-    className: "bg-[#EEE8ED] text-[#584A57]",
+    className: "bg-mf-info-soft text-mf-info",
   },
   registered: {
     label: "Em triagem",
-    className: "bg-[#EEE8ED] text-[#584A57]",
+    className: "bg-mf-info-soft text-mf-info",
   },
   resolved: {
     label: "Resolvida",
-    className: "bg-[#E6F4EA] text-[#137333]",
+    className: "bg-mf-success-soft text-mf-success",
   },
   rejected: {
     label: "Encerrada",
-    className: "bg-[#FCE8E6] text-[#C5221F]",
+    className: "bg-mf-danger-soft text-mf-danger",
   },
 };
 
@@ -92,7 +92,7 @@ export function getAgentOccurrenceStatusPresentation(
   if (!status) {
     return {
       label: "Não informada",
-      className: "bg-[#EEE8ED] text-[#584A57]",
+      className: "bg-mf-info-soft text-mf-info",
     };
   }
 
@@ -102,7 +102,7 @@ export function getAgentOccurrenceStatusPresentation(
   return (
     statusPresentations[key] ?? {
       label: name || "Status desconhecido",
-      className: "bg-[#EEE8ED] text-[#584A57]",
+      className: "bg-mf-info-soft text-mf-info",
     }
   );
 }

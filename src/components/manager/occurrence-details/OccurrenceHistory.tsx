@@ -227,7 +227,7 @@ function HistoryContainer({ children }: HistoryContainerProps) {
       aria-labelledby="occurrence-history-title"
       className="
         mt-[10px]
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         px-[14px]

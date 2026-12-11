@@ -49,7 +49,7 @@ export function OccurrenceContextPanel({
         <div
           className="
             mt-8
-            rounded-[12px]
+            rounded-mf-md
             bg-mf-canvas
             p-4
           "

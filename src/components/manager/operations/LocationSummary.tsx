@@ -17,7 +17,7 @@ export function LocationSummary({
         `
           min-h-[61px]
           w-full
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
           bg-white

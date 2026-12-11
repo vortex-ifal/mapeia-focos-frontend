@@ -192,7 +192,7 @@ export function ManagerLogin() {
                   role="alert"
                   className="
                     mt-3
-                    rounded-[8px]
+                    rounded-mf-sm
                     bg-mf-danger-soft
                     px-3
                     py-2
@@ -229,7 +229,7 @@ export function ManagerLogin() {
                     w-full
                     items-center
                     justify-center
-                    rounded-[12px]
+                    rounded-mf-md
                     border
                     border-mf-border
                     bg-white

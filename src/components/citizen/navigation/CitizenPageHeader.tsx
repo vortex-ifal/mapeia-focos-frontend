@@ -50,13 +50,13 @@ export function CitizenPageHeader({
           shrink-0
           items-center
           justify-center
-          rounded-[12px]
+          rounded-mf-md
           border
           border-mf-border
-          bg-white
+          bg-mf-surface
           text-mf-ink
           transition
-          hover:bg-[#FDFCFA]
+          hover:bg-mf-subtle
           active:scale-[0.98]
           focus-visible:outline-none
           focus-visible:ring-2

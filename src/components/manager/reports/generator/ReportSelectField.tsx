@@ -31,7 +31,7 @@ export function ReportSelectField({
         relative
         flex
         flex-col
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         bg-white

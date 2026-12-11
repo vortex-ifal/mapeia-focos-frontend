@@ -10,7 +10,7 @@ export function IndicatorsEmptyState() {
         flex-col
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         bg-white

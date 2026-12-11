@@ -128,7 +128,7 @@ export function DayPriorities() {
               shrink-0
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               border
               border-mf-border
               bg-white
@@ -191,7 +191,7 @@ export function DayPriorities() {
             h-[42px]
             w-fit
             items-center
-            rounded-[12px]
+            rounded-mf-md
             border
             border-mf-border
             bg-white
@@ -292,7 +292,7 @@ export function DayPriorities() {
                   flex
                   h-10
                   items-center
-                  rounded-[12px]
+                  rounded-mf-md
                   border
                   px-[13px]
                   text-mf-caption
@@ -326,7 +326,7 @@ export function DayPriorities() {
                   flex
                   h-10
                   items-center
-                  rounded-[12px]
+                  rounded-mf-md
                   border
                   px-[13px]
                   text-mf-caption
@@ -355,7 +355,7 @@ export function DayPriorities() {
           {worklistQuery.isPending ? (
             <div
               className="
-                rounded-[12px]
+                rounded-mf-md
                 border
                 border-mf-border
                 bg-white
@@ -374,7 +374,7 @@ export function DayPriorities() {
             <div
               role="alert"
               className="
-                rounded-[12px]
+                rounded-mf-md
                 border
                 border-mf-danger-soft
                 bg-mf-danger-soft
@@ -417,7 +417,7 @@ export function DayPriorities() {
           occurrences.length === 0 ? (
             <div
               className="
-                rounded-[12px]
+                rounded-mf-md
                 border
                 border-mf-border
                 bg-white

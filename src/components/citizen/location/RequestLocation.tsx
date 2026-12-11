@@ -17,7 +17,7 @@ type ScreenMode = "request" | "manual" | "denied";
 
 function TerritoryMap() {
   return (
-    <div className="relative h-[300px] w-full overflow-hidden rounded-[18px] border border-mf-border bg-mf-subtle">
+    <div className="relative h-[300px] w-full overflow-hidden rounded-mf-lg border border-mf-border bg-mf-subtle">
       {/* Ruas horizontais */}
       <div className="absolute left-[-5%] top-[12%] h-[12px] w-[110%] rotate-[3deg] bg-white" />
       <div className="absolute left-[-5%] top-[27%] h-[10px] w-[110%] -rotate-[2deg] bg-white" />
@@ -37,7 +37,7 @@ function TerritoryMap() {
       </div>
 
       {/* Legenda */}
-      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-mf-border bg-white px-[10px] text-mf-caption">
+      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-mf-md border border-mf-border bg-white px-[10px] text-mf-caption">
         <div className="flex items-center gap-2 text-mf-muted">
           <span className="flex items-center gap-1">
             <span className="h-[7px] w-[7px] rounded-full bg-mf-info" />
@@ -223,7 +223,7 @@ export function RequestLocation() {
             type="button"
             onClick={handleBack}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white"
           >
             <ArrowLeft size={20} />
           </button>
@@ -240,7 +240,7 @@ export function RequestLocation() {
         </div>
 
         <div
-          className={`mt-[14px] flex items-center rounded-[12px] border border-mf-border px-[12px] ${
+          className={`mt-[14px] flex items-center rounded-mf-md border border-mf-border px-[12px] ${
             mode === "denied"
               ? "min-h-[94px] bg-mf-warning-soft"
               : showManualField
@@ -265,7 +265,7 @@ export function RequestLocation() {
               handleManualLocation();
             }}
           >
-            <label className="mt-[14px] block min-h-[72px] rounded-[12px] border border-mf-border bg-white px-[12px] py-[10px]">
+            <label className="mt-[14px] block min-h-[72px] rounded-mf-md border border-mf-border bg-white px-[12px] py-[10px]">
               <span className="block text-mf-caption font-semibold text-mf-muted">
                 Endereço ou referência
               </span>
@@ -285,7 +285,7 @@ export function RequestLocation() {
 
             <button
               type="submit"
-              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99]"
+              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99]"
             >
               Confirmar localização
             </button>
@@ -296,7 +296,7 @@ export function RequestLocation() {
               type="button"
               onClick={() => void handleCurrentLocation()}
               disabled={isLocating}
-              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLocating ? (
                 <>
@@ -311,7 +311,7 @@ export function RequestLocation() {
             <button
               type="button"
               onClick={handleOpenManual}
-              className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-[12px] border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99]"
+              className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-mf-md border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99]"
             >
               Informar manualmente
             </button>

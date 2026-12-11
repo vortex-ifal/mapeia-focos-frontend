@@ -19,7 +19,7 @@ export function DayPriorityCard({ occurrence }: DayPriorityCardProps) {
         `
           block
           w-full
-          rounded-[12px]
+          rounded-mf-md
           border
           px-[15px]
           py-[14px]

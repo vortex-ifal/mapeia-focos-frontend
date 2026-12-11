@@ -23,7 +23,7 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
         h-auto
         min-h-[94px]
         shrink-0
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         bg-white
@@ -56,7 +56,7 @@ export function OccurrenceListItem({ occurrence }: OccurrenceListItemProps) {
             </span>
           ) : null}
           {occurrence.isArchived ? (
-            <span className="inline-flex items-center rounded-full border border-[#D2CBC5] bg-mf-subtle px-3 py-1 text-mf-caption font-bold text-mf-info">
+            <span className="mf-badge min-h-0 border border-mf-border bg-mf-subtle py-1 font-bold text-mf-info">
               Arquivada
             </span>
           ) : null}

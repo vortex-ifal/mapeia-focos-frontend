@@ -55,7 +55,7 @@ function parseDraft(snapshot: string | null): OccurrenceFormData | null {
 
 function TerritoryMap({ selected }: { selected: boolean }) {
   return (
-    <div className="relative h-[250px] w-full overflow-hidden rounded-[18px] border border-mf-border bg-mf-subtle">
+    <div className="relative h-[250px] w-full overflow-hidden rounded-mf-lg border border-mf-border bg-mf-subtle">
       {/* Ruas horizontais */}
       <div className="absolute left-[-5%] top-[14%] h-[11px] w-[110%] rotate-[3deg] bg-white" />
       <div className="absolute left-[-5%] top-[31%] h-[9px] w-[110%] -rotate-[1deg] bg-white" />
@@ -77,7 +77,7 @@ function TerritoryMap({ selected }: { selected: boolean }) {
         <span className="absolute left-[68%] top-[38%] h-[14px] w-[14px] rounded-full border-[3px] border-white bg-mf-info shadow-sm" />
       )}
 
-      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-mf-border bg-white px-3 text-mf-caption">
+      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-mf-md border border-mf-border bg-white px-3 text-mf-caption">
         <div className="flex items-center gap-3 text-mf-muted">
           <span className="flex items-center gap-1">
             <span className="h-[7px] w-[7px] rounded-full bg-mf-info" />
@@ -356,7 +356,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             type="button"
             onClick={() => router.back()}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-mf-border bg-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white"
           >
             <ArrowLeft size={20} />
           </button>
@@ -383,7 +383,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
               <button
                 type="button"
                 onClick={handleSelectLocation}
-                className="mt-[14px] block h-[72px] w-full rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px] text-left"
+                className="mt-[14px] block h-[72px] w-full rounded-mf-md border border-mf-border bg-white px-[13px] py-[11px] text-left"
               >
                 <span className="block text-mf-caption font-semibold text-mf-muted">
                   Endereço ou referência
@@ -394,7 +394,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                 </span>
               </button>
             ) : (
-              <div className="mt-[14px] min-h-[88px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+              <div className="mt-[14px] min-h-[88px] rounded-mf-md border border-mf-border bg-white px-[13px] py-[11px]">
                 <p className="text-mf-body-sm font-bold">{address}</p>
 
                 <p className="mt-1 text-mf-caption text-mf-muted">
@@ -426,7 +426,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
               onDragEnter={handleDragOver}
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
-              className={`mt-[14px] flex h-[128px] flex-col items-center justify-center rounded-[12px] border transition-colors ${
+              className={`mt-[14px] flex h-[128px] flex-col items-center justify-center rounded-mf-md border transition-colors ${
                 isDragging
                   ? "border-mf-primary bg-mf-subtle"
                   : "border-mf-border bg-white"
@@ -532,7 +532,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
                       type="button"
                       onClick={() => handleRemoveMedia(index)}
                       aria-label={`Remover ${name}`}
-                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-mf-muted transition hover:bg-mf-subtle hover:text-mf-primary"
+                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-mf-sm text-mf-muted transition hover:bg-mf-subtle hover:text-mf-primary"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -545,7 +545,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
           <section className="mt-[14px]">
             <h2 className="text-mf-h3 font-bold">Situação observada</h2>
 
-            <label className="relative mt-[14px] block h-[72px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+            <label className="relative mt-[14px] block h-[72px] rounded-mf-md border border-mf-border bg-white px-[13px] py-[11px]">
               <span className="block text-mf-caption font-semibold text-mf-muted">
                 Tipo
               </span>
@@ -584,7 +584,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
               </p>
             )}
 
-            <label className="mt-[14px] block h-[116px] rounded-[12px] border border-mf-border bg-white px-[13px] py-[11px]">
+            <label className="mt-[14px] block h-[116px] rounded-mf-md border border-mf-border bg-white px-[13px] py-[11px]">
               <span className="block text-mf-caption font-semibold text-mf-muted">
                 Descrição
               </span>
@@ -607,7 +607,7 @@ function NewOccurrenceForm({ draft }: { draft: OccurrenceFormData | null }) {
             type={hasLocation ? "submit" : "button"}
             onClick={handlePrimaryAction}
             disabled={isCompressing}
-            className="mt-[14px] h-[52px] w-full rounded-[12px] bg-mf-primary text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-[14px] h-[52px] w-full rounded-mf-md bg-mf-primary text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {hasLocation ? "Revisar ocorrência" : "Selecionar localização"}
           </button>

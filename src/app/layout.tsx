@@ -53,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className={`${atkinson.variable} font-sans`}>
+    <html lang="pt-BR" className={atkinson.variable}>
+      <body className="font-sans">
         <Providers>{children}</Providers>
       </body>
     </html>

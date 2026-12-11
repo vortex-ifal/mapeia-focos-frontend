@@ -271,7 +271,7 @@ export function OccurrencesList() {
               {occurrencesQuery.isPending ? (
                 <div
                   className="
-                    rounded-[12px]
+                    rounded-mf-md
                     border
                     border-mf-border
                     bg-mf-canvas
@@ -290,7 +290,7 @@ export function OccurrencesList() {
                 <div
                   role="alert"
                   className="
-                    rounded-[12px]
+                    rounded-mf-md
                     border
                     border-mf-danger-soft
                     bg-mf-danger-soft

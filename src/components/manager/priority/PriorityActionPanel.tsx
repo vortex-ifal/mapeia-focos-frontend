@@ -71,9 +71,9 @@ export function PriorityActionPanel({
                     focus-within:ring-2
                     focus-within:ring-mf-primary
                     focus-within:ring-offset-2
-                    hover:bg-[#F6DFAB]
+                    hover:bg-mf-warning-soft/80
                   `,
-                  priority === "high" ? "text-mf-ink" : "text-mf-warning",
+                  priority === "high" ? "text-mf-ink" : "text-mf-warning-text",
                   selected && "ring-2 ring-mf-primary ring-offset-2",
                   (disabled || saving) && "cursor-not-allowed opacity-50",
                 )}

@@ -182,7 +182,7 @@ export function CitizenLogin() {
               role="alert"
               className="
                 mt-3
-                rounded-[8px]
+                rounded-mf-sm
                 bg-mf-danger-soft
                 px-3
                 py-2

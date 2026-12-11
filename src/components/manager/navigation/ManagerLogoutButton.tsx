@@ -27,7 +27,7 @@ export function ManagerLogoutButton() {
         shrink-0
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
         border-mf-border
         bg-white

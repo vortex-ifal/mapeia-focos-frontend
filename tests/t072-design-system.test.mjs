@@ -1,56 +1,170 @@
 import assert from "node:assert/strict";
-import {readFileSync,readdirSync} from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
-import {test} from "node:test";
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const css=readFileSync(path.join(root,"src/app/globals.css"),"utf8");
-const layout=readFileSync(path.join(root,"src/app/layout.tsx"),"utf8");
-const allTsx=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>
- e.isDirectory()?allTsx(path.join(dir,e.name)):
- e.name.endsWith(".tsx")?[path.join(dir,e.name)]:[]);
-const files=allTsx(path.join(root,"src"));
-const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
-const luminosity=h=>[.2126,.7152,.0722].reduce((acc,w,i)=>
- acc+w*linear(parseInt(h.slice(i*2+1,i*2+3),16)/255),0);
-const contrast=(a,b)=>{
- const [hi,lo]=[luminosity(a),luminosity(b)].sort((x,y)=>y-x);
- return (hi+.05)/(lo+.05);
-};
-test("T072 — Atkinson Hyperlegible Next aplicada via next/font",()=>{
- assert.match(layout,/Atkinson_Hyperlegible_Next/);
- assert.match(layout,/variable:\s*"--font-atkinson"/);
- assert.match(layout,/atkinson\.variable/);
- assert.match(css,/--font-sans:\s*var\(--font-atkinson\)/);
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const css = readFileSync(path.join(root, "src/app/globals.css"), "utf8");
+const layout = readFileSync(path.join(root, "src/app/layout.tsx"), "utf8");
+
+function collectSourceFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      return collectSourceFiles(fullPath);
+    }
+    if (entry.name.endsWith(".tsx") || entry.name.endsWith(".ts")) {
+      return [fullPath];
+    }
+    return [];
+  });
+}
+
+const sourceFiles = collectSourceFiles(path.join(root, "src"));
+
+function linearize(channel) {
+  return channel <= 0.04045
+    ? channel / 12.92
+    : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance(hex) {
+  return [0.2126, 0.7152, 0.0722].reduce(
+    (acc, weight, index) =>
+      acc +
+      weight *
+        linearize(parseInt(hex.slice(index * 2 + 1, index * 2 + 3), 16) / 255),
+    0,
+  );
+}
+
+function contrastRatio(foreground, background) {
+  const [lighter, darker] = [
+    relativeLuminance(foreground),
+    relativeLuminance(background),
+  ].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+test("T072 - Atkinson Hyperlegible Next is configured globally via next/font", () => {
+  assert.match(layout, /Atkinson_Hyperlegible_Next/);
+  assert.match(layout, /variable:\s*"--font-atkinson"/);
+  assert.match(layout, /<html[^>]*className=\{atkinson\.variable\}/);
+  assert.match(css, /--font-sans:\s*var\(--font-atkinson\)/);
+  assert.match(css, /--toastify-font-family:\s*var\(--font-atkinson\)/);
 });
-test("T072 — escala oficial inclui tamanho e line-height",()=>{
- for(const [name,size,line] of [["display",40,48],["h1",32,38],["h2",26,32],
-  ["h3",20,26],["body",16,24],["body-sm",14,20],["label",13,18],["caption",12,16]]){
-  assert.ok(css.includes(`--text-mf-${name}: ${size}px;`),name);
-  assert.ok(css.includes(`--text-mf-${name}--line-height: ${line}px;`),name);
- }
- assert.match(css,/--text-mf-h4: 16px/);
- assert.match(css,/\.mf-protocol/);
+
+test("T072 - Typography scale defines size and line-height tokens", () => {
+  const scale = [
+    ["display", 40, 48],
+    ["h1", 32, 38],
+    ["h2", 26, 32],
+    ["h3", 20, 26],
+    ["h4", 16, 24],
+    ["body", 16, 24],
+    ["body-sm", 14, 20],
+    ["label", 13, 18],
+    ["caption", 12, 16],
+  ];
+
+  for (const [name, size, lineHeight] of scale) {
+    assert.ok(css.includes(`--text-mf-${name}: ${size}px;`), name);
+    assert.ok(
+      css.includes(`--text-mf-${name}--line-height: ${lineHeight}px;`),
+      name,
+    );
+  }
+
+  assert.match(css, /\.mf-protocol/);
 });
-test("T072 — tokens e primitivas compartilhadas registrados",()=>{
- for(const key of ["canvas","surface","subtle","border","ink","primary",
-  "primary-hover","info","warning","warning-text","danger","success"])
-  assert.ok(css.includes("--color-mf-"+key+":"),key);
- for(const key of ["mf-button","mf-field","mf-card","mf-badge",
-  "mf-banner","mf-empty-state","mf-skeleton"])
-  assert.ok(css.includes("."+key),key);
+
+test("T072 - Color, spacing, radius, shadow tokens and shared primitives exist", () => {
+  const colorTokens = [
+    "canvas",
+    "surface",
+    "subtle",
+    "border",
+    "ink",
+    "ink-strong",
+    "muted",
+    "placeholder",
+    "primary",
+    "primary-hover",
+    "primary-soft",
+    "info",
+    "info-soft",
+    "warning",
+    "warning-soft",
+    "warning-text",
+    "danger",
+    "danger-soft",
+    "success",
+    "success-soft",
+  ];
+  for (const token of colorTokens) {
+    assert.ok(css.includes(`--color-mf-${token}:`), token);
+  }
+
+  for (const space of ["1", "2", "3", "4", "5", "6", "8"]) {
+    assert.ok(css.includes(`--spacing-mf-${space}:`), `spacing-mf-${space}`);
+  }
+
+  for (const radius of ["sm", "md", "lg", "full"]) {
+    assert.ok(css.includes(`--radius-mf-${radius}:`), `radius-mf-${radius}`);
+  }
+
+  for (const shadow of ["floating", "overlay"]) {
+    assert.ok(css.includes(`--shadow-mf-${shadow}:`), `shadow-mf-${shadow}`);
+  }
+
+  const primitives = [
+    "mf-button",
+    "mf-button-primary",
+    "mf-button-secondary",
+    "mf-field",
+    "mf-card",
+    "mf-badge",
+    "mf-banner",
+    "mf-empty-state",
+    "mf-skeleton",
+  ];
+  for (const primitive of primitives) {
+    assert.ok(css.includes(`.${primitive}`), primitive);
+  }
 });
-test("T072 — contraste de texto igual ou superior a 4,5:1",()=>{
- for(const [a,b] of [["#FFFFFF","#C94F32"],["#171717","#FBF8F2"],
-  ["#716B67","#FBF8F2"],["#81540D","#FAEBC8"],
-  ["#584A57","#EEE8ED"],["#9D352D","#F8E3E0"]])
-  assert.ok(contrast(a,b)>=4.5,`${a}/${b}: ${contrast(a,b).toFixed(2)}`);
+
+test("T072 - Official text/background pairs meet WCAG AA contrast (>= 4.5:1)", () => {
+  const pairs = [
+    ["#FFFFFF", "#C94F32"],
+    ["#FFFFFF", "#B9472E"],
+    ["#171717", "#FBF8F2"],
+    ["#716B67", "#FBF8F2"],
+    ["#716B67", "#FFFFFF"],
+    ["#716B67", "#F4EFE6"],
+    ["#666666", "#FFFFFF"],
+    ["#81540D", "#FAEBC8"],
+    ["#584A57", "#EEE8ED"],
+    ["#9D352D", "#F8E3E0"],
+    ["#236B4D", "#E7F3EB"],
+  ];
+
+  for (const [fg, bg] of pairs) {
+    const ratio = contrastRatio(fg, bg);
+    assert.ok(ratio >= 4.5, `${fg} on ${bg}: ${ratio.toFixed(2)}`);
+  }
 });
-test("T072 — evitar classes inválidas e cores oficiais duplicadas",()=>{
- const legacy=/#(?:C94F32|B9472E|E9E0D4|171717|FBF8F2|F4EFE6)\]/i;
- for(const file of files){
-  const source=readFileSync(file,"utf8");
-  assert.ok(!source.includes("--mf-"),"Duplo hífen: "+file);
-  assert.ok(!legacy.test(source),"Cor oficial repetida: "+file);
- }
+
+test("T072 - Components and controllers avoid duplicated official hex tokens", () => {
+  const duplicatedHexInClass =
+    /#(?:C94F32|B9472E|E9E0D4|171717|FBF8F2|F4EFE6|716B67|584A57|EEE8ED|9A6510|FAEBC8|9D352D|F8E3E0|236B4D|E7F3EB)\]/i;
+
+  for (const file of sourceFiles) {
+    const source = readFileSync(file, "utf8");
+    assert.ok(!source.includes("--mf-"), `Invalid double hyphen in ${file}`);
+    assert.ok(
+      !duplicatedHexInClass.test(source),
+      `Duplicated official hex token in ${file}`,
+    );
+  }
 });

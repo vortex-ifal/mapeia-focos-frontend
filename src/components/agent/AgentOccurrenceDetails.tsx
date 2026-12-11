@@ -137,7 +137,7 @@ export function AgentOccurrenceDetails({
               shrink-0
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               border
               border-mf-border
               bg-white
@@ -352,7 +352,7 @@ export function AgentOccurrenceDetails({
                         aspect-square
                         w-full
                         overflow-hidden
-                        rounded-[12px]
+                        rounded-mf-md
                         border
                         border-mf-border
                         bg-mf-subtle
@@ -486,15 +486,15 @@ export function AgentOccurrenceDetails({
                       cursor-not-allowed
                       items-center
                       justify-center
-                      rounded-[14px]
+                      rounded-mf-md
                       border
                       border-mf-border
                       bg-mf-subtle
                       px-4
                       text-center
-                      text-[15px]
+                      text-mf-body-sm
                       font-bold
-                      text-[#A8A29E]
+                      text-mf-muted
                       opacity-60
                     "
                   >
@@ -588,7 +588,7 @@ export function AgentOccurrenceDetails({
                   items-center
                   justify-center
                   overflow-hidden
-                  rounded-[12px]
+                  rounded-mf-md
                   bg-mf-subtle
                   select-none
                 "
@@ -639,7 +639,7 @@ export function AgentOccurrenceDetails({
                         w-12
                         shrink-0
                         overflow-hidden
-                        rounded-[8px]
+                        rounded-mf-sm
                         border
                         transition-colors
                         ${

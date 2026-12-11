@@ -31,7 +31,7 @@ export function OccurrenceTimeline({
       role="region"
       aria-label="Linha do tempo do progresso"
       className={clsx(
-        "flex w-full flex-col gap-[10px] rounded-[12px] border border-mf-border bg-white p-[12px]",
+        "flex w-full flex-col gap-[10px] rounded-mf-md border border-mf-border bg-white p-[12px]",
         className,
       )}
     >
