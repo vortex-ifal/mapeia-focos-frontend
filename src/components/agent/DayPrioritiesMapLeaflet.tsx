@@ -8,20 +8,13 @@ import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM, OSM_ATTRIBUTION, OSM_TILE_URL } f
 import { createOccurrenceDivIcon } from "@/components/manager/map/leaflet-icons";
 import { getAgentOccurrenceDetailsPath } from "@/controllers/agent/agent-occurrence-details.controller";
 import type { AgentPriorityItem } from "@/types/agent-priorities";
-
-function validPosition(item: AgentPriorityItem): item is AgentPriorityItem & { latitude: number; longitude: number } {
-  return typeof item.latitude === "number" && Number.isFinite(item.latitude) &&
-    item.latitude >= -90 && item.latitude <= 90 &&
-    typeof item.longitude === "number" && Number.isFinite(item.longitude) &&
-    item.longitude >= -180 && item.longitude <= 180 &&
-    !(item.latitude === 0 && item.longitude === 0);
-}
+import { hasValidCoordinates } from "@/utils/map-coordinates";
 
 export function DayPrioritiesMapLeaflet({ occurrences }: { occurrences: AgentPriorityItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
-  const mapped = useMemo(() => occurrences.filter(validPosition), [occurrences]);
+  const mapped = useMemo(() => occurrences.filter(hasValidCoordinates), [occurrences]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -89,7 +82,7 @@ export function DayPrioritiesMapLeaflet({ occurrences }: { occurrences: AgentPri
       ) : null}
       {mapped.length < occurrences.length ? (
         <ul className="mt-1 space-y-1 text-mf-label">
-          {occurrences.filter((item) => !validPosition(item)).map((item) => (
+          {occurrences.filter((item) => !hasValidCoordinates(item)).map((item) => (
             <li key={item.id}>
               <Link className="font-semibold text-mf-primary underline" href={getAgentOccurrenceDetailsPath(item.id)}>
                 {item.displayCode} — {item.address}

@@ -12,6 +12,7 @@ import {
   OSM_TILE_URL,
 } from "@/components/manager/map/map-constants";
 import { createOccurrenceDivIcon } from "@/components/manager/map/leaflet-icons";
+import { hasValidCoordinates } from "@/utils/map-coordinates";
 
 export type AgentOccurrenceMapProps = {
   latitude: number | null;
@@ -30,14 +31,10 @@ export function AgentOccurrenceMapLeaflet({
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
 
-  const hasCoordinates = typeof latitude === "number" && Number.isFinite(latitude) &&
-    latitude >= -90 && latitude <= 90 &&
-    typeof longitude === "number" && Number.isFinite(longitude) &&
-    longitude >= -180 && longitude <= 180 &&
-    !(latitude === 0 && longitude === 0);
+  const hasCoordinates = hasValidCoordinates({ latitude, longitude });
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current || !hasCoordinates) {
+    if (!containerRef.current || mapRef.current || !hasCoordinates || latitude === null || longitude === null) {
       return;
     }
 
@@ -75,7 +72,7 @@ export function AgentOccurrenceMapLeaflet({
     const map = mapRef.current;
     const layerGroup = layerGroupRef.current;
 
-    if (!map || !layerGroup || !hasCoordinates) {
+    if (!map || !layerGroup || !hasCoordinates || latitude === null || longitude === null) {
       return;
     }
 

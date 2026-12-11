@@ -136,6 +136,8 @@ export async function getOccurrenceDetails(
       headers: getAuthHeaders({
         Accept: "application/json",
       }),
+      // Signed media URLs expire; never reuse a cached detail response.
+      cache: "no-store",
     });
   } catch (networkError) {
     const agent = getAuthSession();

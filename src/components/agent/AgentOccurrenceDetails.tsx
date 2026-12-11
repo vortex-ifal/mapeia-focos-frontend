@@ -32,7 +32,7 @@ function EvidenceImage({ src, alt, className, onRetry }: EvidenceImageProps) {
 
   if (failed) {
     return (
-      <div role="status" className="flex h-full w-full flex-col items-center justify-center gap-2 p-2 text-center text-mf-caption text-mf-muted">
+      <div role="status" className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-2 bg-mf-subtle p-2 text-center text-mf-caption text-mf-muted">
         <LucideImage size={20} aria-hidden="true" />
         <span>Foto indisponível</span>
         <button type="button" onClick={() => { setFailed(false); onRetry(); }}
@@ -129,8 +129,15 @@ export function AgentOccurrenceDetails({
       return;
     }
     // Refresh short-lived signed URLs when the user opens a photo.
-    const latest = navigator.onLine ? await occurrenceQuery.refetch() : null;
-    const files = latest?.data?.media?.length ? latest.data.media : mediaList;
+    let files = mediaList;
+    if (navigator.onLine) {
+      try {
+        const refreshed = await occurrenceQuery.refetch();
+        if (refreshed.data?.media?.length) files = refreshed.data.media;
+      } catch {
+        toast.info("Não foi possível atualizar as imagens. Exibindo a versão disponível.");
+      }
+    }
     const chosen = files.find((item) => item.id === mediaId) ?? files[0];
     setSelectedMedia(chosen);
     setIsViewerOpen(true);
@@ -147,6 +154,8 @@ export function AgentOccurrenceDetails({
       if (fresh.data?.media && selectedMedia) {
         setSelectedMedia(fresh.data.media.find(item => item.id === selectedMedia.id) ?? selectedMedia);
       }
+    }).catch(() => {
+      toast.error("Não foi possível atualizar a foto. Tente novamente.");
     });
   }
 
