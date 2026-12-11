@@ -12,7 +12,7 @@ import {
   OSM_TILE_URL,
 } from "@/components/manager/map/map-constants";
 import { createOccurrenceDivIcon } from "@/components/manager/map/leaflet-icons";
-import { MapMarker } from "@/components/manager/map/MapMarker";
+import { hasValidCoordinates } from "@/utils/map-coordinates";
 
 export type AgentOccurrenceMapProps = {
   latitude: number | null;
@@ -20,15 +20,6 @@ export type AgentOccurrenceMapProps = {
   displayCode?: string;
   className?: string;
 };
-
-const fallbackRoadSegments = [
-  { left: "-10%", top: "18%", width: "120%", height: "16px", rotation: "12deg" },
-  { left: "-8%", top: "45%", width: "118%", height: "14px", rotation: "-10deg" },
-  { left: "-12%", top: "70%", width: "124%", height: "16px", rotation: "6deg" },
-  { left: "20%", top: "-8%", width: "14px", height: "116%", rotation: "16deg" },
-  { left: "55%", top: "-10%", width: "16px", height: "120%", rotation: "-8deg" },
-  { left: "82%", top: "-8%", width: "14px", height: "116%", rotation: "12deg" },
-];
 
 export function AgentOccurrenceMapLeaflet({
   latitude,
@@ -40,10 +31,10 @@ export function AgentOccurrenceMapLeaflet({
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
 
-  const hasCoordinates = latitude !== null && longitude !== null;
+  const hasCoordinates = hasValidCoordinates({ latitude, longitude });
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current || !hasCoordinates) {
+    if (!containerRef.current || mapRef.current || !hasCoordinates || latitude === null || longitude === null) {
       return;
     }
 
@@ -52,8 +43,12 @@ export function AgentOccurrenceMapLeaflet({
     const map = L.map(containerRef.current, {
       center: centerLatLng,
       zoom: DETAIL_MAP_ZOOM,
-      zoomControl: false,
+      zoomControl: true,
     });
+
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(containerRef.current);
+    const frame = requestAnimationFrame(() => map.invalidateSize());
 
     L.tileLayer(OSM_TILE_URL, {
       attribution: OSM_ATTRIBUTION,
@@ -65,6 +60,8 @@ export function AgentOccurrenceMapLeaflet({
     mapRef.current = map;
 
     return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
@@ -75,7 +72,7 @@ export function AgentOccurrenceMapLeaflet({
     const map = mapRef.current;
     const layerGroup = layerGroupRef.current;
 
-    if (!map || !layerGroup || !hasCoordinates) {
+    if (!map || !layerGroup || !hasCoordinates || latitude === null || longitude === null) {
       return;
     }
 
@@ -135,49 +132,13 @@ export function AgentOccurrenceMapLeaflet({
           className="h-full w-full rounded-[16px] focus:outline-none"
         />
       ) : (
-        /* Schematic map fallback when coordinates are not available */
-        <div
-          aria-hidden="true"
-          className="relative h-full w-full overflow-hidden"
-        >
-          {fallbackRoadSegments.map((road, index) => (
-            <span
-              key={index}
-              className="absolute bg-white/90"
-              style={{
-                left: road.left,
-                top: road.top,
-                width: road.width,
-                height: road.height,
-                transform: `rotate(${road.rotation})`,
-                transformOrigin: "center",
-              }}
-            />
-          ))}
-
-          {/* Halo and marker centered */}
-          <div
-            className="
-              absolute
-              left-1/2
-              top-1/2
-              flex
-              h-32
-              w-32
-              -translate-x-1/2
-              -translate-y-1/2
-              items-center
-              justify-center
-              rounded-full
-              bg-mf-warning-soft/70
-            "
-          >
-            <MapMarker selected size="map" />
-          </div>
+        <div role="status" className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center text-mf-body-sm text-mf-muted">
+          <strong className="text-mf-ink">Localização exata não disponível</strong>
+          <span>Esta ocorrência não possui coordenadas geográficas. Consulte o endereço informado.</span>
         </div>
       )}
 
-      <MapControlsLegend
+      {hasCoordinates ? <MapControlsLegend
         className="
           absolute
           bottom-3
@@ -188,7 +149,7 @@ export function AgentOccurrenceMapLeaflet({
           !max-w-none
           shadow-sm
         "
-      />
+      /> : null}
     </div>
   );
 }

@@ -20,6 +20,34 @@ import {
 import { getOccurrenceDetails } from "@/services/api/occurrence-details.service";
 import type { OccurrenceDetailMedia } from "@/types/occurrence-details";
 
+type EvidenceImageProps = {
+  src: string;
+  alt: string;
+  className: string;
+  onRetry: () => void;
+};
+
+function EvidenceImage({ src, alt, className, onRetry }: EvidenceImageProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div role="status" className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-2 bg-mf-subtle p-2 text-center text-mf-caption text-mf-muted">
+        <LucideImage size={20} aria-hidden="true" />
+        <span>Foto indisponível</span>
+        <button type="button" onClick={() => { setFailed(false); onRetry(); }}
+          className="font-bold text-mf-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary">
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer"
+    draggable={false} onDragStart={(event) => event.preventDefault()}
+    onError={() => setFailed(true)} className={className} />;
+}
+
 type AgentOccurrenceDetailsProps = {
   occurrenceId: string;
 };
@@ -95,14 +123,51 @@ export function AgentOccurrenceDetails({
     mediaList[2] ?? null,
   ];
 
-  const handleOpenEvidenceViewer = () => {
+  async function openEvidence(mediaId?: string) {
     if (mediaList.length === 0) {
       toast.info("Nenhuma imagem anexada a esta ocorrência.");
       return;
     }
-    setSelectedMedia(mediaList[0]);
+    // Refresh short-lived signed URLs when the user opens a photo.
+    let files = mediaList;
+    if (navigator.onLine) {
+      try {
+        const refreshed = await occurrenceQuery.refetch();
+        if (refreshed.isError) {
+          toast.info("Não foi possível atualizar as imagens. Exibindo a versão disponível.");
+        } else if (refreshed.data?.media?.length) {
+          files = refreshed.data.media;
+        }
+      } catch {
+        toast.info("Não foi possível atualizar as imagens. Exibindo a versão disponível.");
+      }
+    }
+    const chosen = files.find((item) => item.id === mediaId) ?? files[0];
+    setSelectedMedia(chosen);
     setIsViewerOpen(true);
-  };
+  }
+
+  const handleOpenEvidenceViewer = () => { void openEvidence(); };
+
+  function retryEvidenceImage() {
+    if (!navigator.onLine) {
+      toast.info("Conecte-se à internet para carregar esta foto.");
+      return;
+    }
+    void occurrenceQuery.refetch().then((fresh) => {
+      if (fresh.isError || !fresh.data?.media?.length) {
+        toast.error("Não foi possível atualizar a foto. Tente novamente.");
+        return;
+      }
+      if (selectedMedia) {
+        const updated = fresh.data.media.find(item => item.id === selectedMedia.id);
+        if (updated?.url) setSelectedMedia(updated);
+        else toast.info("Esta foto não está mais disponível.");
+      }
+    }).catch(() => {
+      toast.error("Não foi possível atualizar a foto. Tente novamente.");
+    });
+  }
 
   if (!sessionChecked) {
     return <main className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
@@ -363,29 +428,18 @@ export function AgentOccurrenceDetails({
                     >
                       {hasImage && item?.url ? (
                         <>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <EvidenceImage
+                            key={item.url}
                             src={item.url}
                             alt={`Evidência ${index + 1}`}
-                            loading="lazy"
-                            draggable={false}
-                            onDragStart={(e) => e.preventDefault()}
-                            className="
-                              pointer-events-none
-                              h-full
-                              w-full
-                              select-none
-                              object-cover
-                            "
+                            onRetry={retryEvidenceImage}
+                            className="pointer-events-none h-full w-full select-none object-cover"
                           />
 
                           {/* Transparent protective layer to block native touch-callout and camera roll saves */}
                           <button
                             type="button"
-                            onClick={() => {
-                              setSelectedMedia(item);
-                              setIsViewerOpen(true);
-                            }}
+                            onClick={() => { void openEvidence(item.id); }}
                             aria-label={`Visualizar miniatura da evidência ${index + 1}`}
                             className="
                               absolute
@@ -596,19 +650,12 @@ export function AgentOccurrenceDetails({
               >
                 {selectedMedia.url ? (
                   <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <EvidenceImage
+                      key={selectedMedia.url}
                       src={selectedMedia.url}
                       alt="Evidência ampliada"
-                      draggable={false}
-                      onDragStart={(e) => e.preventDefault()}
-                      className="
-                        pointer-events-none
-                        max-h-[360px]
-                        w-full
-                        select-none
-                        object-contain
-                      "
+                      onRetry={retryEvidenceImage}
+                      className="pointer-events-none max-h-[360px] w-full select-none object-contain"
                     />
 
                     {/* Transparent anti-save overlay */}
@@ -650,10 +697,11 @@ export function AgentOccurrenceDetails({
                       `}
                     >
                       {m.url ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
+                        <EvidenceImage
+                          key={m.url}
                           src={m.url}
                           alt={`Miniatura ${idx + 1}`}
+                          onRetry={retryEvidenceImage}
                           className="pointer-events-none h-full w-full object-cover"
                         />
                       ) : (

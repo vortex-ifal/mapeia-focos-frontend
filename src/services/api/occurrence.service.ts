@@ -74,12 +74,24 @@ export async function createOccurrence(
     throw new Error(errorMessage);
   }
 
+  let created: unknown;
   try {
-    const data = await response.json();
-    return data ?? {};
+    created = await response.json();
   } catch {
-    return {};
+    throw new Error("Não foi possível confirmar o registro da ocorrência. Verifique antes de reenviar.");
   }
+
+  if (
+    !created ||
+    typeof created !== "object" ||
+    !("id" in created) ||
+    typeof created.id !== "string" ||
+    !created.id.trim()
+  ) {
+    throw new Error("Não foi possível confirmar o registro da ocorrência. Verifique antes de reenviar.");
+  }
+
+  return created as OccurrenceResponse;
 }
 
 export async function getOccurrenceStatusByProtocol(

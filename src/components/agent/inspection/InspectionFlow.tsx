@@ -274,7 +274,7 @@ export function InspectionFlow({ occurrenceId }: InspectionFlowProps) {
       const message =
         error instanceof Error
           ? error.message
-          : "Não foi possível salvar o rascunho na API.";
+          : "Não foi possível salvar o rascunho. Tente novamente.";
       setIsDraftSaved(false);
       setDraftError(message);
     } finally {

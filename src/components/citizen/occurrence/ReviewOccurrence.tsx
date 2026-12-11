@@ -19,6 +19,7 @@ import {
 } from "react";
 
 import {
+  getAuthSession,
   CITIZEN_OCCURRENCES_ROUTE,
   getAuthSessionSnapshot,
   hasActiveCitizenSession,
@@ -162,7 +163,9 @@ function SuccessOccurrence({
 
   const trackOccurrenceHref = isAuthenticatedCitizen
     ? CITIZEN_OCCURRENCES_ROUTE
-    : `/acompanhar-referencia${
+    : getAuthSession()?.role === "agent"
+      ? "/dia-em-campo/prioridades"
+      : `/acompanhar-referencia${
         reference && reference !== "Referência indisponível"
           ? `?referencia=${encodeURIComponent(reference)}`
           : ""
@@ -302,9 +305,11 @@ export function ReviewOccurrence() {
     try {
       const result = await submitOccurrence(data);
 
-      await queryClient.invalidateQueries({
+      // A failed cache refresh must not turn a confirmed registration into a
+      // retryable submit: the server may already have persisted the record.
+      void queryClient.invalidateQueries({
         queryKey: CITIZEN_OCCURRENCES_QUERY_KEY,
-      });
+      }).catch(() => {});
 
       const generatedReference =
         result.protocol?.trim().toUpperCase() ||
@@ -336,7 +341,7 @@ export function ReviewOccurrence() {
 
     setActiveOccurrence(null);
 
-    router.push("/inicio");
+    router.push(getAuthSession()?.role === "agent" ? "/dia-em-campo" : "/inicio");
   }
 
   function handleEdit() {
@@ -350,7 +355,7 @@ export function ReviewOccurrence() {
     setActiveOccurrence(null);
     setSubmitError(null);
 
-    router.push("/inicio");
+    router.push(getAuthSession()?.role === "agent" ? "/dia-em-campo" : "/inicio");
   }
 
   if (view === "submitting") {

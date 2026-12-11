@@ -136,6 +136,8 @@ export async function getOccurrenceDetails(
       headers: getAuthHeaders({
         Accept: "application/json",
       }),
+      // Signed media URLs expire; never reuse a cached detail response.
+      cache: "no-store",
     });
   } catch (networkError) {
     const agent = getAuthSession();
@@ -186,14 +188,14 @@ export async function getOccurrenceDetails(
   try {
     responseData = await response.json();
   } catch {
-    throw new Error("A API retornou uma resposta inválida.");
+    throw new Error("Não foi possível carregar as informações. Tente novamente.");
   }
 
   const parsed = occurrenceDetailSchema.safeParse(responseData);
 
   if (!parsed.success) {
     throw new Error(
-      "A API retornou os detalhes da ocorrência em formato inesperado.",
+      "Não foi possível carregar os detalhes da ocorrência. Tente novamente.",
     );
   }
 
@@ -240,7 +242,7 @@ export async function getOccurrenceHistory(
     responseData = await response.json();
   } catch {
     throw new Error(
-      "A API retornou uma resposta inválida para o histórico da ocorrência.",
+      "Não foi possível carregar o histórico. Tente novamente.",
     );
   }
 
@@ -248,7 +250,7 @@ export async function getOccurrenceHistory(
 
   if (!parsed.success) {
     throw new Error(
-      "A API retornou o histórico da ocorrência em formato inesperado.",
+      "Não foi possível carregar o histórico. Tente novamente.",
     );
   }
 
