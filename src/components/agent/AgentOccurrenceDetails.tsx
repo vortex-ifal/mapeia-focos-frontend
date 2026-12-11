@@ -68,6 +68,7 @@ export function AgentOccurrenceDetails({
     queryKey: ["agent", "occurrence", occurrenceId],
     queryFn: () => getOccurrenceDetails(occurrenceId),
     enabled: sessionChecked,
+    networkMode: "always",
     staleTime: 30_000,
     refetchOnWindowFocus: false,
     retry: 1,

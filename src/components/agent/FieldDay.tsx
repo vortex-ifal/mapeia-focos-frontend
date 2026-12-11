@@ -4,10 +4,22 @@ import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { LogoutButton } from "@/components/auth/LogoutButton";
-import { AUTH_EVENT, clearAuthSession, hasActiveAgentSession, LOGIN_ROUTE } from "@/controllers/auth.controller";
+import {
+  AUTH_EVENT,
+  clearAuthSession,
+  getAuthSession,
+  hasActiveAgentSession,
+  LOGIN_ROUTE,
+} from "@/controllers/auth.controller";
+import {
+  listDraftEntries,
+  listQueuedInspections,
+  OFFLINE_CHANGE_EVENT,
+} from "@/services/offline/agent-offline.db";
 import {
   formatCardNumber,
   formatWaitingTime,
@@ -20,7 +32,45 @@ import {
 import { getAgentDashboard } from "@/services/api/field-day.service";
 
 export function FieldDay() {
+  const router = useRouter();
   const [sessionChecked, setSessionChecked] = useState(false);
+  const [resumeOccurrenceId, setResumeOccurrenceId] = useState<string | null>(
+    null,
+  );
+
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => {
+      const agentId = getAuthSession()?.id;
+      if (!agentId) return;
+      void Promise.all([
+        listDraftEntries(agentId),
+        listQueuedInspections(agentId),
+      ])
+        .then(([entries, queuedJobs]) => {
+          if (!alive) return;
+          const queuedIds = new Set(queuedJobs.map((job) => job.occurrenceId));
+          const saved = entries.find(
+            (entry) =>
+              !queuedIds.has(entry.occurrenceId) &&
+              Boolean(
+                entry.draft.condition ||
+                  entry.draft.actionsTaken ||
+                  entry.draft.notes ||
+                  entry.draft.outcome,
+              ),
+          );
+          setResumeOccurrenceId(saved?.occurrenceId ?? null);
+        })
+        .catch(() => {});
+    };
+    window.addEventListener(OFFLINE_CHANGE_EVENT, refresh);
+    refresh();
+    return () => {
+      alive = false;
+      window.removeEventListener(OFFLINE_CHANGE_EVENT, refresh);
+    };
+  }, []);
 
   useEffect(() => {
     let redirecting = false;
@@ -65,12 +115,13 @@ export function FieldDay() {
     () => "empty",
   );
 
-  const hasSavedSurvey = surveySnapshot === "saved";
+  const hasSavedSurvey = surveySnapshot === "saved" || resumeOccurrenceId !== null;
 
   const dashboardQuery = useQuery({
     queryKey: ["agent", "dashboard"],
     queryFn: getAgentDashboard,
     enabled: sessionChecked,
+    networkMode: "always",
     staleTime: 30_000,
     refetchOnWindowFocus: false,
     retry: 1,
@@ -510,7 +561,14 @@ export function FieldDay() {
             type="button"
             disabled={!hasSavedSurvey}
             aria-disabled={!hasSavedSurvey}
-            onClick={handleResumeSavedSurvey}
+            onClick={()=>{
+              if(resumeOccurrenceId) {
+                const href=`/dia-em-campo/ocorrencias/${encodeURIComponent(resumeOccurrenceId)}/vistoria`;
+                if(navigator.onLine)router.push(href);
+                // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Cached offline pages require full document navigation.
+                else window.location.assign(href);
+              } else handleResumeSavedSurvey();
+            }}
             className={clsx(
               `
                 mt-1

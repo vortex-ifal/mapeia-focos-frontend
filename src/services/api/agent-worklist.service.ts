@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { buildApiUrl, getAuthHeaders } from "@/services/api/api.config";
 import type { AgentWorkOccurrenceApiItem } from "@/types/agent-priorities";
+import { getAuthSession } from "@/controllers/auth.controller";
+import { cacheWorklist, readWorklist } from "@/services/offline/agent-offline.db";
 
 const operationalStatusSchema = z.object({
   key: z.string(),
@@ -56,12 +58,20 @@ export async function getAgentWorklist(): Promise<
 > {
   const endpoint = buildApiUrl("agents/occurrences");
 
-  const response = await fetch(endpoint, {
-    method: "GET",
-    headers: getAuthHeaders({
-      Accept: "application/json",
-    }),
-  });
+  const agentId = getAuthSession()?.id;
+  let response: Response;
+  try {
+    response = await fetch(endpoint, {
+      method: "GET",
+      headers: getAuthHeaders({ Accept: "application/json" }),
+      cache: "no-store",
+    });
+  } catch (error) {
+    if (!agentId) throw error;
+    const cached = await readWorklist(agentId);
+    if (cached) return cached;
+    throw error;
+  }
 
   if (!response.ok) {
     throw new Error(
@@ -86,5 +96,18 @@ export async function getAgentWorklist(): Promise<
     throw new Error("A API retornou as prioridades em formato inesperado.");
   }
 
+  if (agentId) {
+    try { await cacheWorklist(agentId, parsed.data); }
+    catch { /* Online data remains available if IndexedDB is blocked. */ }
+  }
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+    const paths=parsed.data.flatMap(item=>{
+      const base=`/dia-em-campo/ocorrencias/${encodeURIComponent(item.id)}`;
+      return [base,`${base}/vistoria`,`${base}/desfecho`];
+    });
+    void navigator.serviceWorker.ready.then(registration=>{
+      registration.active?.postMessage({type:"CACHE_AGENT_ROUTES",paths});
+    }).catch(()=>{});
+  }
   return parsed.data;
 }
