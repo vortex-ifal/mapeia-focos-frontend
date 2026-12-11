@@ -63,3 +63,40 @@ test('fix(agent): map coordinates accept real positions and reject invalid ones'
   assert.equal(hasValidCoordinates({ latitude: NaN, longitude: -36.66 }), false);
   assert.equal(hasValidCoordinates({ latitude: -9.75, longitude: 181 }), false);
 });
+
+
+test('fix(agent): detail requests fresh signed evidence URLs', async () => {
+  let count = 0;
+  const requested = [];
+  const detail = load('src/services/api/occurrence-details.service.ts', {
+    '@/services/api/api.config': {
+      buildApiUrl: (p) => '/api/' + p,
+      getAuthHeaders: (headers) => ({ ...headers, Authorization: 'Bearer authenticated-agent' }),
+    },
+    '@/controllers/auth.controller': { getAuthSession: () => null },
+    '@/services/offline/agent-offline.db': {
+      putOffline: async () => {}, readOffline: async () => null, readWorklist: async () => [],
+    },
+    zod: require('zod'),
+  }, {
+    fetch: async (url, options) => {
+      requested.push({ url, options });
+      count += 1;
+      return { ok: true, json: async () => ({
+        id: 'occ-1', protocol: 'AB123', address: 'Rua Teste',
+        description: 'Teste', situationType: null,
+        latitude: -9.75, longitude: -36.66,
+        createdAt: '2026-12-11T00:00:00Z', updatedAt: '2026-12-11T00:00:00Z',
+        status: { key: 'accepted', name: 'Validada' },
+        priority: 'high', isArchived: false, archivedAt: null, assignedAgent: null,
+        media: [{ id: 'photo-1', url: 'https://example.invalid/image.jpg?signature=' + count, type: 'photo' }],
+      }) };
+    },
+  });
+  const first = await detail.getOccurrenceDetails('occ-1');
+  const refreshed = await detail.getOccurrenceDetails('occ-1');
+  assert.equal(requested[0].url, '/api/occurrences/occ-1');
+  assert.equal(requested[0].options.cache, 'no-store');
+  assert.equal(requested[1].options.cache, 'no-store');
+  assert.notEqual(first.media[0].url, refreshed.media[0].url, 'Refetch uses newly signed URL');
+});

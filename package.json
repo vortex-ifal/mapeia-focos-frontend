@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:t065": "node --test tests/t065-sync.test.mjs",
-    "test:t072": "node --test tests/t072-design-system.test.mjs"
+    "test:t072": "node --test tests/t072-design-system.test.mjs",
+    "test:agent": "node --test tests/fix-agent-registration-maps.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
