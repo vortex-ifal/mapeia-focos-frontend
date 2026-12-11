@@ -41,8 +41,8 @@ function TeamFormFields({mode,initial}:{mode:"create"|"edit";initial?:TeamMember
   const set=(field:keyof FormState,value:string)=>setForm(prev=>({...prev,[field]:value}));
   const valid=useMemo(()=>{
     const data={...form,cpf:form.cpf.replace(/\D/g,"")};
-    return !territories.isPending && !territories.isError &&
-      (mode==="create"?createSchema:commonSchema).safeParse(data).success;
+    const territoryReady = form.role === "manager" || (!territories.isPending && !territories.isError);
+    return territoryReady && (mode==="create"?createSchema:commonSchema).safeParse(data).success;
   },[form,mode,territories.isPending,territories.isError]);
   const mutation=useMutation({
     mutationFn:async()=>{
@@ -73,7 +73,7 @@ function TeamFormFields({mode,initial}:{mode:"create"|"edit";initial?:TeamMember
     },
     onError:e=>setFormError(e instanceof Error?e.message:"Não foi possível salvar os dados."),
   });
-  return <form className="mx-auto max-w-[700px] space-y-5" onSubmit={event=>{
+  return <form className="w-full max-w-[620px] space-y-5" onSubmit={event=>{
     event.preventDefault();
     setFormError("");
     if(valid && !mutation.isPending)mutation.mutate();
@@ -102,7 +102,6 @@ function TeamFormFields({mode,initial}:{mode:"create"|"edit";initial?:TeamMember
     {territories.isError?<TeamAlert warning>Não foi possível carregar os territórios. <button type="button" className="underline" onClick={()=>void territories.refetch()}>Tentar novamente</button></TeamAlert>:null}
     {form.role==="agent" && territories.data?.length===0?<TeamAlert warning>Nenhum território disponível para vincular o agente.</TeamAlert>:null}
     {mode==="create"?<>
-      <TeamAlert warning>Para provisionar contas pela API atual, também é obrigatório informar CPF e uma senha inicial. Esses campos não constam nas telas originais do protótipo.</TeamAlert>
       <label className="block text-[13px] font-semibold">CPF *
         <input name="cpf" inputMode="numeric" autoComplete="off" required maxLength={14} value={form.cpf} onChange={e=>set("cpf",e.target.value)}
           placeholder="Somente números" className={`${inputClass} mt-2`}/>
