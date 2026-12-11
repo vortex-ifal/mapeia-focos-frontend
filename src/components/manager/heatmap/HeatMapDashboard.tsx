@@ -26,10 +26,10 @@ const RiskHeatMap = dynamic(
           min-h-[500px]
           items-center
           justify-center
-          bg-[#F4EFE6]
+          bg-mf-subtle
         "
       >
-        <span className="text-[12px] text-[#716B67]">
+        <span className="text-mf-caption text-mf-muted">
           Inicializando mapa...
         </span>
       </div>
@@ -58,8 +58,8 @@ export function HeatMapDashboard() {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -94,7 +94,7 @@ export function HeatMapDashboard() {
                 font-extrabold
                 leading-[1.2]
                 tracking-[-0.6px]
-                text-[#171717]
+                text-mf-ink
               "
             >
               Mapa de Calor
@@ -123,10 +123,10 @@ export function HeatMapDashboard() {
               w-full
               min-w-0
               overflow-hidden
-              rounded-[18px]
+              rounded-mf-lg
               border
-              border-[#E9E0D4]
-              bg-[#F4EFE6]
+              border-mf-border
+              bg-mf-subtle
               shadow-xs
               lg:h-[calc(100dvh-132px)]
               lg:min-h-[560px]
@@ -146,7 +146,7 @@ export function HeatMapDashboard() {
                   items-center
                   justify-center
                   gap-3
-                  bg-[#F4EFE6]/90
+                  bg-mf-subtle/90
                   px-4
                   text-center
                 "
@@ -159,11 +159,11 @@ export function HeatMapDashboard() {
                     animate-spin
                     rounded-full
                     border-3
-                    border-[#C94F32]
+                    border-mf-primary
                     border-t-transparent
                   "
                 />
-                <span className="text-[13px] font-medium text-[#716B67]">
+                <span className="text-mf-label font-medium text-mf-muted">
                   Carregando mapa de calor de risco...
                 </span>
               </div>
@@ -183,22 +183,22 @@ export function HeatMapDashboard() {
                   -translate-y-1/2
                   rounded-[16px]
                   border
-                  border-[#F8E3E0]
+                  border-mf-danger-soft
                   bg-white
                   p-6
                   text-center
                   shadow-md
                 "
               >
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#F8E3E0] text-[#C94F32]">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-mf-danger-soft text-mf-primary">
                   <AlertCircle size={22} aria-hidden="true" />
                 </div>
 
-                <h2 className="mt-3 text-[15px] font-bold text-[#171717]">
+                <h2 className="mt-3 text-[15px] font-bold text-mf-ink">
                   Erro ao carregar mapa
                 </h2>
 
-                <p className="mt-1 text-[13px] leading-5 text-[#716B67]">
+                <p className="mt-1 text-mf-label leading-5 text-mf-muted">
                   {errorMessage}
                 </p>
 
@@ -213,17 +213,17 @@ export function HeatMapDashboard() {
                     items-center
                     gap-2
                     rounded-[10px]
-                    bg-[#C94F32]
+                    bg-mf-primary
                     px-4
                     py-2.5
-                    text-[13px]
+                    text-mf-label
                     font-semibold
                     text-white
                     transition-opacity
                     hover:opacity-90
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[#C94F32]
+                    focus-visible:ring-mf-primary
                     focus-visible:ring-offset-2
                   "
                 >
@@ -246,16 +246,16 @@ export function HeatMapDashboard() {
                       top-6
                       z-[1000]
                       -translate-x-1/2
-                      rounded-[12px]
+                      rounded-mf-md
                       border
-                      border-[#E9E0D4]
+                      border-mf-border
                       bg-white/95
                       px-4
                       py-2.5
                       text-center
-                      text-[12px]
+                      text-mf-caption
                       font-medium
-                      text-[#716B67]
+                      text-mf-muted
                       shadow-sm
                       backdrop-blur-sm
                     "

@@ -26,16 +26,16 @@ export function TeamMemberDeactivate({id}:{id:string}){
   });
   const member=query.data;
   return <TeamShell>
-    <Link href={teamDetailPath(id)} className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#584A57] hover:text-[#C94F32]"><ChevronLeft size={17}/>Voltar aos detalhes</Link>
+    <Link href={teamDetailPath(id)} className="mb-5 inline-flex items-center gap-1.5 text-mf-label font-semibold text-mf-info hover:text-mf-primary"><ChevronLeft size={17}/>Voltar aos detalhes</Link>
     {query.isPending?<p role="status">Carregando profissional...</p>:null}
     {query.isError ? <div className="space-y-4">
       <TeamAlert warning>{query.error instanceof Error ? query.error.message : "Não foi possível carregar o profissional."}</TeamAlert>
-      <button type="button" className="text-[13px] font-bold text-[#C94F32] underline" onClick={() => void query.refetch()}>Tentar novamente</button>
+      <button type="button" className="text-mf-label font-bold text-mf-primary underline" onClick={() => void query.refetch()}>Tentar novamente</button>
     </div> : null}
     {member?<div className="mx-auto max-w-[770px] space-y-6">
-      <h2 className="text-[20px] font-bold">Revisar desativação</h2>
+      <h2 className="text-mf-h3 font-bold">Revisar desativação</h2>
       <TeamMemberSummary member={member}/>
-      <div className="flex gap-3 rounded-[12px] border border-[#EAC6B5] bg-[#FFF7ED] px-4 py-4 text-[13px] leading-6 text-[#8B4C2B]">
+      <div className="mf-banner flex gap-3 border-mf-warning/30 bg-mf-warning-soft py-4 text-mf-label text-mf-warning-text">
         <TriangleAlert size={23} className="mt-0.5 shrink-0" aria-hidden/>
         <p>Desativar o acesso impede novos logins sem apagar o histórico da profissional.</p>
       </div>

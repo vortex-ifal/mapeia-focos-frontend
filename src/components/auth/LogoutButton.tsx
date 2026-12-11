@@ -82,24 +82,24 @@ export function LogoutButton({ hasUnsavedDraft = false }: LogoutButtonProps) {
           items-center
           justify-center
           gap-1.5
-          rounded-[10px]
+          rounded-mf-sm
           border
-          border-[#E9E0D4]
-          bg-white
+          border-mf-border
+          bg-mf-surface
           px-3
-          text-[12px]
+          text-mf-caption
           font-semibold
-          text-[#584A57]
+          text-mf-info
           transition
-          hover:border-[#D8CEC4]
-          hover:bg-[#F4EFE6]
-          hover:text-[#C94F32]
+          hover:border-mf-muted/40
+          hover:bg-mf-subtle
+          hover:text-mf-primary
           active:scale-[0.98]
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-[#C94F32]
+          focus-visible:ring-mf-primary
           focus-visible:ring-offset-2
-          focus-visible:ring-offset-[#FBF8F2]
+          focus-visible:ring-offset-mf-canvas
         "
       >
         <LogOut size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -152,9 +152,9 @@ function LogoutConfirmationModal({
         className="
           w-full
           max-w-[360px]
-          rounded-[18px]
+          rounded-mf-lg
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           p-5
           shadow-xl
@@ -166,7 +166,7 @@ function LogoutConfirmationModal({
             text-[19px]
             font-bold
             leading-[1.3]
-            text-[#171717]
+            text-mf-ink
           "
         >
           Sair mesmo assim?
@@ -176,9 +176,9 @@ function LogoutConfirmationModal({
           id="logout-confirmation-description"
           className="
             mt-2
-            text-[13px]
+            text-mf-label
             leading-[1.5]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Você possui uma vistoria salva neste dispositivo que ainda pode não
@@ -204,19 +204,19 @@ function LogoutConfirmationModal({
               h-11
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               px-4
-              text-[13px]
+              text-mf-label
               font-bold
-              text-[#171717]
+              text-mf-ink
               transition
-              hover:bg-[#F4EFE6]
+              hover:bg-mf-subtle
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >
@@ -231,17 +231,17 @@ function LogoutConfirmationModal({
               h-11
               items-center
               justify-center
-              rounded-[12px]
-              bg-[#C94F32]
+              rounded-mf-md
+              bg-mf-primary
               px-4
-              text-[13px]
+              text-mf-label
               font-bold
               text-white
               transition
-              hover:bg-[#B9472E]
+              hover:bg-mf-primary-hover
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >

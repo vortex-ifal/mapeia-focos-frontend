@@ -50,25 +50,25 @@ export function CitizenPageHeader({
           shrink-0
           items-center
           justify-center
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
-          bg-white
-          text-[#171717]
+          border-mf-border
+          bg-mf-surface
+          text-mf-ink
           transition
-          hover:bg-[#FDFCFA]
+          hover:bg-mf-subtle
           active:scale-[0.98]
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-[#C94F32]
+          focus-visible:ring-mf-primary
           focus-visible:ring-offset-2
-          focus-visible:ring-offset-[#FBF8F2]
+          focus-visible:ring-offset-mf-canvas
         "
       >
         <ArrowLeft size={20} aria-hidden="true" />
       </button>
 
-      <h1 className="text-[18px] font-bold leading-[23px] text-[#171717]">
+      <h1 className="text-[18px] font-bold leading-[23px] text-mf-ink">
         {title}
       </h1>
     </header>

@@ -20,7 +20,7 @@ export function StatusDistributionChart({
 
   if (items.length === 0) {
     return (
-      <p className="text-[12px] text-[#716B67]">
+      <p className="text-[12px] text-mf-muted">
         Sem dados para este contexto.
       </p>
     );
@@ -45,7 +45,7 @@ export function StatusDistributionChart({
               className="
                 truncate
                 text-[12px]
-                text-[#171717]
+                text-mf-ink
               "
               title={item.label}
             >
@@ -63,8 +63,8 @@ export function StatusDistributionChart({
                   className={clsx(
                     "h-3 rounded-full",
                     item.key === HIGHLIGHTED_STATUS_KEY
-                      ? "bg-[#C94F32]"
-                      : "bg-[#584A57]",
+                      ? "bg-mf-primary"
+                      : "bg-mf-info",
                   )}
                   style={{
                     width: ratio > 0 ? `max(12px, ${ratio * 100}%)` : "0",

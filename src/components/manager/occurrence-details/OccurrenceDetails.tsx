@@ -74,8 +74,8 @@ export function OccurrenceDetails({ occurrenceId }: OccurrenceDetailsProps) {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -119,13 +119,13 @@ export function OccurrenceDetails({ occurrenceId }: OccurrenceDetailsProps) {
                 items-center
                 justify-center
                 rounded-[10px]
-                text-[#584A57]
+                text-mf-info
                 transition-colors
-                hover:bg-[#F4EFE6]
-                hover:text-[#C94F32]
+                hover:bg-mf-subtle
+                hover:text-mf-primary
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               "
             >
@@ -221,7 +221,7 @@ function OccurrenceMainPanel({
   const statusLabel = getOccurrenceStatusLabel(occurrence.status);
   const statusBadgeClassName =
     occurrence.status.key === "pending_rescheduling"
-      ? "bg-[#FAEBC8] text-[#9A6510]"
+      ? "bg-mf-warning-soft text-mf-warning"
       : undefined;
 
   const locationContext = getLocationContext(
@@ -237,7 +237,7 @@ function OccurrenceMainPanel({
         min-w-0
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -274,9 +274,9 @@ function OccurrenceMainPanel({
               h-9
               items-center
               rounded-full
-              bg-[#FAEBC8]
+              bg-mf-warning-soft
               px-3
-              text-[12px]
+              text-mf-caption
               font-semibold
             "
           >
@@ -286,7 +286,7 @@ function OccurrenceMainPanel({
 
         <StatusBadge label={statusLabel} className={statusBadgeClassName} />
         {occurrence.isArchived ? (
-          <span className="inline-flex h-9 items-center rounded-full border border-[#D2CBC5] bg-[#F4EFE6] px-3 text-[12px] font-semibold text-[#584A57]">Arquivada</span>
+          <span className="mf-badge border border-mf-border bg-mf-subtle text-mf-info">Arquivada</span>
         ) : null}
       </div>
 
@@ -294,16 +294,16 @@ function OccurrenceMainPanel({
         className="
           mt-[10px]
           min-h-[88px]
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
+          border-mf-border
           px-3
           py-[11px]
         "
       >
         <p
           className="
-            text-[13px]
+            text-mf-label
             font-bold
           "
         >
@@ -313,8 +313,8 @@ function OccurrenceMainPanel({
         <p
           className="
             mt-1
-            text-[12px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
           "
         >
           {locationContext}
@@ -329,16 +329,16 @@ function OccurrenceMainPanel({
       <section
         className="
           mt-[10px]
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
+          border-mf-border
           px-[14px]
           py-[14px]
         "
       >
         <h3
           className="
-            text-[14px]
+            text-mf-body-sm
             font-bold
           "
         >
@@ -348,7 +348,7 @@ function OccurrenceMainPanel({
         <p
           className="
             mt-2
-            text-[13px]
+            text-mf-label
             leading-[1.45]
           "
         >
@@ -377,8 +377,8 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
       <p
         className="
           mt-[10px]
-          text-[13px]
-          text-[#716B67]
+          text-mf-label
+          text-mf-muted
         "
       >
         Nenhuma evidência anexada a esta ocorrência.
@@ -391,9 +391,9 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
       aria-labelledby="occurrence-evidence-title"
       className="
         mt-[10px]
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
+        border-mf-border
         px-[14px]
         py-[14px]
       "
@@ -401,7 +401,7 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
       <h3
         id="occurrence-evidence-title"
         className="
-          text-[14px]
+          text-mf-body-sm
           font-bold
         "
       >
@@ -444,7 +444,7 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
                     hover:opacity-90
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[#C94F32]
+                    focus-visible:ring-mf-primary
                     focus-visible:ring-offset-2
                   "
             >
@@ -457,8 +457,8 @@ function EvidenceSection({ media, protocol }: EvidenceSectionProps) {
       <p
         className="
           mt-[10px]
-          text-[13px]
-          text-[#716B67]
+          text-mf-label
+          text-mf-muted
         "
       >
         {media.length}{" "}
@@ -477,7 +477,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
   const statusLabel = getOccurrenceStatusLabel(occurrence.status);
   const statusBadgeClassName =
     occurrence.status.key === "pending_rescheduling"
-      ? "bg-[#FAEBC8] text-[#9A6510]"
+      ? "bg-mf-warning-soft text-mf-warning"
       : undefined;
 
   const priorityLabel = getOccurrencePriorityLabel(occurrence.priority);
@@ -508,7 +508,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
         min-w-0
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -518,7 +518,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
     >
       <h2
         className="
-          text-[20px]
+          text-mf-h3
           font-bold
         "
       >
@@ -530,16 +530,16 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
           mt-[10px]
           min-h-[52px]
           rounded-[10px]
-          bg-[#EEE8ED]
+          bg-mf-info-soft
           px-3
           py-[10px]
         "
       >
         <p
           className="
-            text-[12px]
+            text-mf-caption
             leading-[1.45]
-            text-[#584A57]
+            text-mf-info
           "
         >
           Consulte localização, evidências, status e histórico antes de agir.
@@ -553,18 +553,18 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
             mt-[10px]
             rounded-[10px]
             border
-            border-[#E9E0D4]
-            bg-[#F4EFE6]
+            border-mf-border
+            bg-mf-subtle
             px-3
             py-3
           "
         >
           <p
             className="
-              text-[12px]
+              text-mf-caption
               font-semibold
               leading-[1.45]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             {occurrence.isArchived
@@ -578,9 +578,9 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
         className="
           mt-[10px]
           overflow-hidden
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
+          border-mf-border
           px-[14px]
           py-[10px]
         "
@@ -606,10 +606,10 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
               <span
                 className="
                   rounded-full
-                  bg-[#FAEBC8]
+                  bg-mf-warning-soft
                   px-3
                   py-2
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
                 "
               >
@@ -628,7 +628,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
               <span
                 className="
                   font-semibold
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 {occurrence.assignedAgent.name}
@@ -637,7 +637,7 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
               <span
                 className="
                   font-semibold
-                  text-[#716B67]
+                  text-mf-muted
                 "
               >
                 Não atribuído
@@ -678,9 +678,9 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
         <h3
           id="occurrence-actions-title"
           className="
-            text-[13px]
+            text-mf-label
             font-bold
-            text-[#171717]
+            text-mf-ink
           "
         >
           Ações
@@ -702,16 +702,16 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
-                bg-[#C94F32]
-                text-[13px]
+                rounded-mf-md
+                bg-mf-primary
+                text-mf-label
                 font-bold
                 text-white
                 transition-colors
-                hover:bg-[#B9472E]
+                hover:bg-mf-primary-hover
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               "
             >
@@ -729,18 +729,18 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
+                rounded-mf-md
                 border
-                border-[#E9E0D4]
+                border-mf-border
                 bg-white
-                text-[13px]
+                text-mf-label
                 font-bold
-                text-[#171717]
+                text-mf-ink
                 transition-colors
-                hover:bg-[#F4EFE6]
+                hover:bg-mf-subtle
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               "
             >
@@ -758,16 +758,16 @@ function OperationalDetailsPanel({ occurrence }: OperationalDetailsPanelProps) {
                 h-11
                 items-center
                 justify-center
-                rounded-[12px]
-                bg-[#C94F32]
-                text-[13px]
+                rounded-mf-md
+                bg-mf-primary
+                text-mf-label
                 font-bold
                 text-white
                 transition-colors
-                hover:bg-[#B9472E]
+                hover:bg-mf-primary-hover
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               "
             >
@@ -806,13 +806,13 @@ function DisabledActionButton({ children }: DisabledActionButtonProps) {
         cursor-not-allowed
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
-        bg-[#F4EFE6]
-        text-[13px]
+        border-mf-border
+        bg-mf-subtle
+        text-mf-label
         font-bold
-        text-[#A8A29E]
+        text-mf-muted
       "
     >
       {children}
@@ -838,14 +838,14 @@ function OperationalRow({ label, value }: OperationalRowProps) {
     >
       <span
         className="
-          text-[13px]
-          text-[#716B67]
+          text-mf-label
+          text-mf-muted
         "
       >
         {label}
       </span>
 
-      <div className="text-[13px]">{value}</div>
+      <div className="text-mf-label">{value}</div>
     </div>
   );
 }
@@ -857,7 +857,7 @@ function OperationalDivider() {
       className="
         h-px
         w-full
-        bg-[#E9E0D4]
+        bg-mf-border
       "
     />
   );
@@ -875,11 +875,11 @@ function OccurrenceState({ children, error = false }: OccurrenceStateProps) {
         rounded-[16px]
         border
         p-5
-        text-[13px]
+        text-mf-label
         ${
           error
-            ? "border-[#F8E3E0] bg-[#F8E3E0] text-[#9D352D]"
-            : "border-[#E9E0D4] bg-white text-[#716B67]"
+            ? "border-mf-danger-soft bg-mf-danger-soft text-mf-danger"
+            : "border-mf-border bg-white text-mf-muted"
         }
       `}
     >

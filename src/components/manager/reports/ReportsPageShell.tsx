@@ -19,8 +19,8 @@ export function ReportsPageShell({
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -54,7 +54,7 @@ export function ReportsPageShell({
               font-extrabold
               leading-[1.2]
               tracking-[-0.6px]
-              text-[#171717]
+              text-mf-ink
               sm:text-[30px]
             "
           >
@@ -82,9 +82,9 @@ export function ReportsPageShell({
               w-full
               min-w-0
               flex-col
-              rounded-[18px]
+              rounded-mf-lg
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-3
               lg:min-h-[560px]

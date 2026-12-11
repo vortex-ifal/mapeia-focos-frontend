@@ -17,7 +17,7 @@ type ScreenMode = "request" | "manual" | "denied";
 
 function TerritoryMap() {
   return (
-    <div className="relative h-[300px] w-full overflow-hidden rounded-[18px] border border-[#E9E0D4] bg-[#F4EFE6]">
+    <div className="relative h-[300px] w-full overflow-hidden rounded-mf-lg border border-mf-border bg-mf-subtle">
       {/* Ruas horizontais */}
       <div className="absolute left-[-5%] top-[12%] h-[12px] w-[110%] rotate-[3deg] bg-white" />
       <div className="absolute left-[-5%] top-[27%] h-[10px] w-[110%] -rotate-[2deg] bg-white" />
@@ -32,27 +32,27 @@ function TerritoryMap() {
       <div className="absolute left-[84%] top-[-12%] h-[130%] w-[10px] rotate-[4deg] bg-white" />
 
       {/* Localização selecionada */}
-      <div className="absolute left-[66%] top-[30%] flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border border-[#C94F32]/40 bg-[#FBF8F2]/70">
-        <span className="h-[14px] w-[14px] rounded-full border-[3px] border-white bg-[#C94F32] shadow-sm" />
+      <div className="absolute left-[66%] top-[30%] flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border border-mf-primary/40 bg-mf-canvas/70">
+        <span className="h-[14px] w-[14px] rounded-full border-[3px] border-white bg-mf-primary shadow-sm" />
       </div>
 
       {/* Legenda */}
-      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-[12px] border border-[#E9E0D4] bg-white px-[10px] text-[11px]">
-        <div className="flex items-center gap-2 text-[#716B67]">
+      <div className="absolute bottom-3 left-3 right-3 flex h-[44px] items-center justify-between rounded-mf-md border border-mf-border bg-white px-[10px] text-mf-caption">
+        <div className="flex items-center gap-2 text-mf-muted">
           <span className="flex items-center gap-1">
-            <span className="h-[7px] w-[7px] rounded-full bg-[#584A57]" />
+            <span className="h-[7px] w-[7px] rounded-full bg-mf-info" />
             ocorrência
           </span>
 
           <span className="flex items-center gap-1">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#C94F32]/40">
-              <span className="h-[6px] w-[6px] rounded-full bg-[#C94F32]" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-mf-primary/40">
+              <span className="h-[6px] w-[6px] rounded-full bg-mf-primary" />
             </span>
             selecionada
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 font-semibold text-[#171717]">
+        <div className="flex items-center gap-1.5 font-semibold text-mf-ink">
           <Layers3 size={18} />
           Camadas
           <ChevronDown size={16} />
@@ -216,14 +216,14 @@ export function RequestLocation() {
   const showManualField = mode === "manual" || mode === "denied";
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div className="mx-auto min-h-dvh w-full px-[18px] pb-[22px] pt-[18px] md:max-w-[760px] md:px-8">
         <header className="flex h-[52px] items-center">
           <button
             type="button"
             onClick={handleBack}
             aria-label="Voltar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-mf-md border border-mf-border bg-white"
           >
             <ArrowLeft size={20} />
           </button>
@@ -240,15 +240,15 @@ export function RequestLocation() {
         </div>
 
         <div
-          className={`mt-[14px] flex items-center rounded-[12px] border border-[#E9E0D4] px-[12px] ${
+          className={`mt-[14px] flex items-center rounded-mf-md border border-mf-border px-[12px] ${
             mode === "denied"
-              ? "min-h-[94px] bg-[#FAEBC8]"
+              ? "min-h-[94px] bg-mf-warning-soft"
               : showManualField
-                ? "min-h-[94px] bg-[#EEE8ED]"
-                : "min-h-[80px] bg-[#EEE8ED]"
+                ? "min-h-[94px] bg-mf-info-soft"
+                : "min-h-[80px] bg-mf-info-soft"
           }`}
         >
-          <p className="text-[12px] font-medium leading-[16px] text-[#584A57]">
+          <p className="text-mf-caption font-medium leading-[16px] text-mf-info">
             {mode === "denied"
               ? "A localização não foi permitida. Você ainda pode informar o endereço manualmente."
               : mode === "manual"
@@ -265,8 +265,8 @@ export function RequestLocation() {
               handleManualLocation();
             }}
           >
-            <label className="mt-[14px] block min-h-[72px] rounded-[12px] border border-[#E9E0D4] bg-white px-[12px] py-[10px]">
-              <span className="block text-[12px] font-semibold text-[#716B67]">
+            <label className="mt-[14px] block min-h-[72px] rounded-mf-md border border-mf-border bg-white px-[12px] py-[10px]">
+              <span className="block text-mf-caption font-semibold text-mf-muted">
                 Endereço ou referência
               </span>
 
@@ -279,13 +279,13 @@ export function RequestLocation() {
                     ? "Digite uma rua, bairro ou ponto de referência"
                     : "Rua, bairro ou ponto de referência"
                 }
-                className="mt-[6px] w-full bg-transparent text-[14px] text-[#171717] outline-none placeholder:text-[#666666]"
+                className="mt-[6px] w-full bg-transparent text-mf-body-sm text-mf-ink outline-none placeholder:text-mf-placeholder"
               />
             </label>
 
             <button
               type="submit"
-              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-[#C94F32] px-4 text-[14px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99]"
+              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99]"
             >
               Confirmar localização
             </button>
@@ -296,7 +296,7 @@ export function RequestLocation() {
               type="button"
               onClick={() => void handleCurrentLocation()}
               disabled={isLocating}
-              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-[12px] bg-[#C94F32] px-4 text-[14px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-[14px] flex h-[52px] w-full items-center justify-center rounded-mf-md bg-mf-primary px-4 text-mf-body-sm font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLocating ? (
                 <>
@@ -311,7 +311,7 @@ export function RequestLocation() {
             <button
               type="button"
               onClick={handleOpenManual}
-              className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-[12px] border border-[#E9E0D4] bg-white px-4 text-[14px] font-bold text-[#171717] transition hover:bg-[#F4EFE6] active:scale-[0.99]"
+              className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-mf-md border border-mf-border bg-white px-4 text-mf-body-sm font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99]"
             >
               Informar manualmente
             </button>

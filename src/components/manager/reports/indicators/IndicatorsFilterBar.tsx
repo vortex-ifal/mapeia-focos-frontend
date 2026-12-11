@@ -34,9 +34,9 @@ const menuPanelClasses = `
   top-[calc(100%+6px)]
   z-30
   min-w-[220px]
-  rounded-[12px]
+  rounded-mf-md
   border
-  border-[#E9E0D4]
+  border-mf-border
   bg-white
   p-1.5
   shadow-md
@@ -49,7 +49,7 @@ function getOptionClasses(selected: boolean): string {
       w-full
       items-center
       justify-between
-      rounded-[8px]
+      rounded-mf-sm
       px-3
       py-2
       text-left
@@ -57,11 +57,11 @@ function getOptionClasses(selected: boolean): string {
       transition-colors
       focus-visible:outline-none
       focus-visible:ring-2
-      focus-visible:ring-[#C94F32]
+      focus-visible:ring-mf-primary
     `,
     selected
-      ? "bg-[#F4EFE6] font-semibold text-[#584A57]"
-      : "text-[#171717] hover:bg-[#FBF8F2]",
+      ? "bg-mf-subtle font-semibold text-mf-info"
+      : "text-mf-ink hover:bg-mf-canvas",
   );
 }
 
@@ -243,18 +243,18 @@ export function IndicatorsFilterBar({
                   h-9
                   min-w-0
                   flex-1
-                  rounded-[8px]
+                  rounded-mf-sm
                   border
-                  border-[#E9E0D4]
+                  border-mf-border
                   bg-white
                   px-2.5
                   text-[12px]
-                  text-[#171717]
+                  text-mf-ink
                   outline-none
-                  placeholder:text-[#716B67]
-                  focus:border-[#C94F32]
+                  placeholder:text-mf-muted
+                  focus:border-mf-primary
                   focus:ring-1
-                  focus:ring-[#C94F32]
+                  focus:ring-mf-primary
                 "
               />
               <button
@@ -262,24 +262,24 @@ export function IndicatorsFilterBar({
                 className="
                   h-9
                   shrink-0
-                  rounded-[8px]
-                  bg-[#C94F32]
+                  rounded-mf-sm
+                  bg-mf-primary
                   px-3
                   text-[12px]
                   font-semibold
                   text-white
                   transition-colors
-                  hover:bg-[#B9472E]
+                  hover:bg-mf-primary-hover
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-[#C94F32]
+                  focus-visible:ring-mf-primary
                 "
               >
                 Aplicar
               </button>
             </form>
 
-            <div className="mt-2 max-h-[200px] overflow-y-auto border-t border-[#E9E0D4] pt-1.5">
+            <div className="mt-2 max-h-[200px] overflow-y-auto border-t border-mf-border pt-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -368,17 +368,17 @@ export function IndicatorsFilterBar({
           }}
           className="
             h-10
-            rounded-[12px]
+            rounded-mf-md
             px-3
             text-[12px]
             font-semibold
-            text-[#716B67]
+            text-mf-muted
             transition-colors
-            hover:bg-[#F4EFE6]
-            hover:text-[#171717]
+            hover:bg-mf-subtle
+            hover:text-mf-ink
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-[#C94F32]
+            focus-visible:ring-mf-primary
           "
         >
           Limpar filtros

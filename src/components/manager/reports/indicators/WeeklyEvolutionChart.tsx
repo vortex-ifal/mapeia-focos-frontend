@@ -16,7 +16,7 @@ export function WeeklyEvolutionChart({ weeks }: WeeklyEvolutionChartProps) {
 
   if (weeks.length === 0) {
     return (
-      <p className="text-[12px] text-[#716B67]">
+      <p className="text-mf-caption text-mf-muted">
         Sem dados para este contexto.
       </p>
     );
@@ -61,8 +61,8 @@ export function WeeklyEvolutionChart({ weeks }: WeeklyEvolutionChartProps) {
               title={description}
               className="
                 w-full
-                rounded-[8px]
-                bg-[#584A57]
+                rounded-mf-sm
+                bg-mf-info
               "
               style={{ height }}
             />
@@ -70,8 +70,8 @@ export function WeeklyEvolutionChart({ weeks }: WeeklyEvolutionChartProps) {
             <span
               aria-hidden="true"
               className="
-                text-[11px]
-                text-[#716B67]
+                text-mf-caption
+                text-mf-muted
               "
             >
               {week.key}

@@ -40,27 +40,27 @@ export function OperationsQueueCard({
           shrink-0
           flex-col
           gap-[5px]
-          rounded-[12px]
+          rounded-mf-md
           px-[14px]
           py-3
           text-left
           transition-colors
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-[#C94F32]
+          focus-visible:ring-mf-primary
           focus-visible:ring-offset-2
         `,
         selected
           ? `
               border-2
-              border-[#C94F32]
-              bg-[#FAEBC8]
+              border-mf-primary
+              bg-mf-warning-soft
             `
           : `
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
-              hover:bg-[#FBF8F2]
+              hover:bg-mf-canvas
             `,
         className,
       )}
@@ -71,10 +71,10 @@ export function OperationsQueueCard({
           overflow-hidden
           text-ellipsis
           whitespace-nowrap
-          text-[13px]
+          text-mf-label
           font-bold
           leading-[17px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {occurrence.displayCode}
@@ -86,10 +86,10 @@ export function OperationsQueueCard({
           overflow-hidden
           text-ellipsis
           whitespace-nowrap
-          text-[12px]
+          text-mf-caption
           font-semibold
           leading-4
-          text-[#171717]
+          text-mf-ink
         "
       >
         {secondaryLabel}
@@ -101,9 +101,9 @@ export function OperationsQueueCard({
           overflow-hidden
           text-ellipsis
           whitespace-nowrap
-          text-[11px]
+          text-mf-caption
           leading-[14px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {waitingLabel}

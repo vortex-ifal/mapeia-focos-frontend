@@ -31,16 +31,16 @@ export function ReportSelectField({
         relative
         flex
         flex-col
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         px-4
         py-2.5
         transition-colors
-        focus-within:border-[#C94F32]
+        focus-within:border-mf-primary
         focus-within:ring-2
-        focus-within:ring-[#C94F32]/20
+        focus-within:ring-mf-primary/20
       "
     >
       <label
@@ -49,7 +49,7 @@ export function ReportSelectField({
           text-[11px]
           font-medium
           leading-[1.3]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {label}
@@ -69,7 +69,7 @@ export function ReportSelectField({
             pr-7
             text-[13px]
             font-medium
-            text-[#171717]
+            text-mf-ink
             outline-none
             disabled:cursor-not-allowed
             disabled:opacity-60
@@ -92,7 +92,7 @@ export function ReportSelectField({
             pointer-events-none
             absolute
             right-0
-            text-[#584A57]
+            text-mf-info
           "
         />
       </div>

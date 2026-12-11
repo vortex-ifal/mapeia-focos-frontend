@@ -12,7 +12,7 @@ export default function ManualPriorityPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-dvh bg-[#FBF8F2] px-5 py-8 text-[#716B67]">
+        <main className="min-h-dvh bg-mf-canvas px-5 py-8 text-mf-muted">
           Carregando prioridade...
         </main>
       }

@@ -69,26 +69,26 @@ export function getPriorityPresentation(
     case "high":
       return {
         label: "Prioridade alta",
-        badgeClassName: "bg-[#FAEBC8] text-[#171717]",
-        cardClassName: "border-2 border-[#C94F32] bg-[#FAEBC8]",
+        badgeClassName: "bg-mf-warning-soft text-mf-ink",
+        cardClassName: "border-2 border-mf-primary bg-mf-warning-soft",
       };
     case "medium":
       return {
         label: "Prioridade média",
-        badgeClassName: "bg-[#FEF3C7] text-[#92400E]",
-        cardClassName: "border-2 border-[#D97706] bg-[#FFFBEB]",
+        badgeClassName: "bg-mf-warning-soft text-mf-warning-text",
+        cardClassName: "border-2 border-mf-warning bg-mf-warning-soft/50",
       };
     case "low":
       return {
         label: "Prioridade baixa",
-        badgeClassName: "bg-[#E5E7EB] text-[#374151]",
-        cardClassName: "border border-[#D1D5DB] bg-white",
+        badgeClassName: "bg-mf-info-soft text-mf-info",
+        cardClassName: "border border-mf-border bg-mf-surface",
       };
     default:
       return {
         label: null,
         badgeClassName: "",
-        cardClassName: "border border-[#E9E0D4] bg-white",
+        cardClassName: "border border-mf-border bg-mf-surface",
       };
   }
 }

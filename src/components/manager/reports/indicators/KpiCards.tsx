@@ -49,7 +49,7 @@ export function KpiCards({ kpis }: KpiCardsProps) {
             justify-end
             rounded-[14px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-4
           "
@@ -58,7 +58,7 @@ export function KpiCards({ kpis }: KpiCardsProps) {
             className="
               mt-2
               text-[12px]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             {item.label}
@@ -68,7 +68,7 @@ export function KpiCards({ kpis }: KpiCardsProps) {
               text-[26px]
               font-extrabold
               leading-[1.2]
-              text-[#171717]
+              text-mf-ink
             "
           >
             {item.value}

@@ -37,7 +37,7 @@ export function OccurrenceDetailsPanel({
         overflow-y-auto
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
       "
@@ -49,7 +49,7 @@ export function OccurrenceDetailsPanel({
           font-extrabold
           leading-[31px]
           tracking-[-0.4px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {occurrence.displayCode}
@@ -79,9 +79,9 @@ export function OccurrenceDetailsPanel({
       <p
         className="
           mt-[10px]
-          text-[12px]
+          text-mf-caption
           leading-[17px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {getOccurrenceDescription(occurrence)}
@@ -116,17 +116,17 @@ function EvidenceSection({ evidence }: EvidenceSectionProps) {
             rounded-[10px]
             border
             border-dashed
-            border-[#E9E0D4]
-            bg-[#FBF8F2]
+            border-mf-border
+            bg-mf-canvas
             px-3
-            text-[#716B67]
+            text-mf-muted
           "
         >
           <ImageIcon size={20} strokeWidth={1.6} aria-hidden="true" />
 
           <span
             className="
-              text-[11px]
+              text-mf-caption
               leading-[1.35]
             "
           >
@@ -171,7 +171,7 @@ function EvidenceSection({ evidence }: EvidenceSectionProps) {
               hover:opacity-90
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >

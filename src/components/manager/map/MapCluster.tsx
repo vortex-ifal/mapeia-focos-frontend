@@ -15,8 +15,8 @@ export function MapCluster({ count }: MapClusterProps) {
         rounded-full
         border-4
         border-white
-        bg-[#C94F32]
-        text-[13px]
+        bg-mf-primary
+        text-mf-label
         font-bold
         text-white
         shadow-sm

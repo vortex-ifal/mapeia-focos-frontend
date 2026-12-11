@@ -75,7 +75,7 @@ export function DesktopNavigationRail() {
         flex-col
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[7px]
         lg:flex
@@ -125,7 +125,7 @@ export function DesktopNavigationRail() {
           flex
           flex-col
           border-t
-          border-[#E9E0D4]
+          border-mf-border
           pt-[10px]
         "
       >

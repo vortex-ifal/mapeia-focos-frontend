@@ -55,7 +55,7 @@ export function CitizenRegister() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -101,7 +101,7 @@ export function CitizenRegister() {
               Crie sua conta
             </h1>
 
-            <p className="mt-2 text-[12px] leading-5 text-[#716B67] md:text-[15px]">
+            <p className="mt-2 text-mf-caption leading-5 text-mf-muted md:text-[15px]">
               Acompanhe suas ocorrências em um só lugar. O cadastro é opcional.
             </p>
           </div>
@@ -163,7 +163,7 @@ export function CitizenRegister() {
             />
           </div>
 
-          <p className="mt-4 text-[11px] leading-4 text-[#716B67] md:text-[12px]">
+          <p className="mt-4 text-mf-caption leading-4 text-mf-muted md:text-mf-caption">
             Cadastro público apenas para cidadãos. Contas de agentes e gestores
             são fornecidas pela gestão.
           </p>
@@ -173,13 +173,13 @@ export function CitizenRegister() {
               role="alert"
               className="
                 mt-3
-                rounded-[8px]
-                bg-[#F8E3E0]
+                rounded-mf-sm
+                bg-mf-danger-soft
                 px-3
                 py-2
-                text-[11px]
+                text-mf-caption
                 leading-4
-                text-[#9D352D]
+                text-mf-danger
               "
             >
               {registrationError}
@@ -217,18 +217,18 @@ export function CitizenRegister() {
           <Link
             href="/inicio"
             className="
-              text-[13px]
+              text-mf-label
               font-semibold
-              text-[#C94F32]
+              text-mf-primary
               underline
               underline-offset-2
               transition
-              hover:text-[#9D352D]
+              hover:text-mf-danger
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#FBF8F2]
+              focus-visible:ring-offset-mf-canvas
             "
           >
             Continuar sem conta

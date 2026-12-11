@@ -17,17 +17,17 @@ export function ReportSkeleton({ label, caption }: ReportSkeletonProps) {
           animate-pulse
           flex-col
           gap-[10px]
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           p-2
         "
       >
-        <div className="h-[18px] w-full max-w-[150px] rounded-full bg-[#F4EFE6]" />
-        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-[#F4EFE6]" />
-        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-[#F4EFE6]" />
-        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-[#F4EFE6]" />
+        <div className="h-[18px] w-full max-w-[150px] rounded-full bg-mf-subtle" />
+        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-mf-subtle" />
+        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-mf-subtle" />
+        <div className="h-[22px] w-full max-w-[240px] rounded-[6px] bg-mf-subtle" />
       </div>
 
       {caption ? (
@@ -36,7 +36,7 @@ export function ReportSkeleton({ label, caption }: ReportSkeletonProps) {
           className="
             mt-2
             text-[12px]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           {caption}

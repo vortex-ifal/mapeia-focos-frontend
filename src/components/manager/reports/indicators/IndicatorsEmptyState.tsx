@@ -10,9 +10,9 @@ export function IndicatorsEmptyState() {
         flex-col
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         px-6
         py-10
@@ -23,7 +23,7 @@ export function IndicatorsEmptyState() {
         size={18}
         strokeWidth={2}
         aria-hidden="true"
-        className="text-[#171717]"
+        className="text-mf-ink"
       />
 
       <p
@@ -31,7 +31,7 @@ export function IndicatorsEmptyState() {
           mt-2
           text-[14px]
           font-bold
-          text-[#171717]
+          text-mf-ink
         "
       >
         Sem dados para este contexto
@@ -41,7 +41,7 @@ export function IndicatorsEmptyState() {
         className="
           mt-1
           text-[12px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         Ajuste período, região ou status.

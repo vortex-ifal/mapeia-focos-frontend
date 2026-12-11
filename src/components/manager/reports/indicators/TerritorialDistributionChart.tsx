@@ -18,7 +18,7 @@ export function TerritorialDistributionChart({
 }: TerritorialDistributionChartProps) {
   if (regions.length === 0) {
     return (
-      <p className="text-[12px] text-[#716B67]">
+      <p className="text-[12px] text-mf-muted">
         Distribuição territorial indisponível para os dados selecionados.
       </p>
     );
@@ -59,8 +59,8 @@ export function TerritorialDistributionChart({
               aria-label={description}
               title={description}
               className={clsx(
-                "w-[56px] rounded-[8px]",
-                region.count === maxCount ? "bg-[#C94F32]" : "bg-[#584A57]",
+                "w-[56px] rounded-mf-sm",
+                region.count === maxCount ? "bg-mf-primary" : "bg-mf-info",
               )}
               style={{ height }}
             />
@@ -73,7 +73,7 @@ export function TerritorialDistributionChart({
                 truncate
                 text-center
                 text-[11px]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               {region.name}

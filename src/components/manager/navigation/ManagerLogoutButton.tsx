@@ -27,18 +27,18 @@ export function ManagerLogoutButton() {
         shrink-0
         items-center
         justify-center
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
-        text-[#584A57]
+        text-mf-info
         transition-colors
         hover:border-transparent
-        hover:bg-[#F8E3E0]
-        hover:text-[#C94F32]
+        hover:bg-mf-danger-soft
+        hover:text-mf-primary
         focus-visible:outline-none
         focus-visible:ring-2
-        focus-visible:ring-[#C94F32]
+        focus-visible:ring-mf-primary
         focus-visible:ring-offset-2
       "
     >

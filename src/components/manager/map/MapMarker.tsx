@@ -21,7 +21,7 @@ export function MapMarker({ selected = false, size = "map" }: MapMarkerProps) {
             justify-center
             rounded-full
             border
-            border-[#C94F32]
+            border-mf-primary
           `,
           isLegend ? "h-6 w-6" : "h-[52px] w-[52px] border-2",
         )}
@@ -31,7 +31,7 @@ export function MapMarker({ selected = false, size = "map" }: MapMarkerProps) {
             `
               rounded-full
               border-white
-              bg-[#C94F32]
+              bg-mf-primary
             `,
             isLegend ? "h-2 w-2 border-2" : "h-[18px] w-[18px] border-4",
           )}
@@ -49,7 +49,7 @@ export function MapMarker({ selected = false, size = "map" }: MapMarkerProps) {
           shrink-0
           rounded-full
           border-white
-          bg-[#584A57]
+          bg-mf-info
         `,
         isLegend ? "h-[10px] w-[10px] border-2" : "h-[18px] w-[18px] border-4",
       )}

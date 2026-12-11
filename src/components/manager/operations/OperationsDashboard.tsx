@@ -65,8 +65,8 @@ export function OperationsDashboard() {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -100,7 +100,7 @@ export function OperationsDashboard() {
               font-extrabold
               leading-[1.2]
               tracking-[-0.6px]
-              text-[#171717]
+              text-mf-ink
             "
           >
             Central Operacional

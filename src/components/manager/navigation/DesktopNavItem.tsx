@@ -23,30 +23,30 @@ export function DesktopNavItem({
       shrink-0
       items-center
       justify-center
-      rounded-[12px]
-      text-[#584A57]
+      rounded-mf-md
+      text-mf-info
       transition-colors
       focus-visible:outline-none
     `,
     active
       ? `
-          bg-[#F8E3E0]
-          text-[#C94F32]
+          bg-mf-danger-soft
+          text-mf-primary
         `
       : href
         ? `
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             hover:border-transparent
-            hover:bg-[#F4EFE6]
+            hover:bg-mf-subtle
             focus-visible:ring-2
-            focus-visible:ring-[#C94F32]
+            focus-visible:ring-mf-primary
           `
         : `
             cursor-default
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
           `,
   );

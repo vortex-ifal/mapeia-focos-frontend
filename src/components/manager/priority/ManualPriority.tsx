@@ -168,8 +168,8 @@ export function ManualPriority() {
       className="
         min-h-dvh
         overflow-x-hidden
-        bg-[#FBF8F2]
-        text-[#171717]
+        bg-mf-canvas
+        text-mf-ink
       "
     >
       <div
@@ -215,13 +215,13 @@ export function ManualPriority() {
                 items-center
                 justify-center
                 rounded-[10px]
-                text-[#584A57]
+                text-mf-info
                 transition-colors
-                hover:bg-[#F4EFE6]
-                hover:text-[#C94F32]
+                hover:bg-mf-subtle
+                hover:text-mf-primary
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               "
             >
@@ -300,10 +300,10 @@ function PriorityPageState({ message, error = false }: PriorityPageStateProps) {
     <main
       className="
         min-h-dvh
-        bg-[#FBF8F2]
+        bg-mf-canvas
         px-5
         py-[30px]
-        text-[#171717]
+        text-mf-ink
       "
     >
       <div
@@ -333,7 +333,7 @@ function PriorityPageState({ message, error = false }: PriorityPageStateProps) {
             max-w-[520px]
             rounded-[16px]
             border
-            border-[#E9E0D4]
+            border-mf-border
             bg-white
             p-5
           "
@@ -341,8 +341,8 @@ function PriorityPageState({ message, error = false }: PriorityPageStateProps) {
           <p
             className={
               error
-                ? "text-[14px] text-[#9D352D]"
-                : "text-[14px] text-[#716B67]"
+                ? "text-mf-body-sm text-mf-danger"
+                : "text-mf-body-sm text-mf-muted"
             }
           >
             {message}

@@ -15,19 +15,17 @@ export function FeedbackAlert({ children, className }: FeedbackAlertProps) {
           min-h-[78px]
           w-full
           items-center
-          rounded-[10px]
-          bg-[#EEE8ED]
-          px-[13px]
-          py-3
+          mf-banner
+          bg-mf-info-soft
+          border-mf-info-soft
         `,
         className,
       )}
     >
       <p
         className="
-          text-[12px]
-          leading-[1.45]
-          text-[#584A57]
+          text-mf-caption
+          text-mf-info
         "
       >
         {children}

@@ -105,11 +105,11 @@ export function AgentOccurrenceDetails({
   };
 
   if (!sessionChecked) {
-    return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+    return <main className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -137,17 +137,17 @@ export function AgentOccurrenceDetails({
               shrink-0
               items-center
               justify-center
-              rounded-[12px]
+              rounded-mf-md
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
-              text-[#171717]
+              text-mf-ink
               shadow-sm
               transition-colors
-              hover:bg-[#F4EFE6]
+              hover:bg-mf-subtle
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >
@@ -160,7 +160,7 @@ export function AgentOccurrenceDetails({
               font-extrabold
               leading-tight
               tracking-[-0.2px]
-              text-[#171717]
+              text-mf-ink
             "
           >
             {occurrenceQuery.isPending ? "Carregando ocorrência..." : protocolTitle}
@@ -174,12 +174,12 @@ export function AgentOccurrenceDetails({
               mt-6
               rounded-[14px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-6
               text-center
-              text-[13px]
-              text-[#716B67]
+              text-mf-label
+              text-mf-muted
             "
           >
             Carregando informações da ocorrência...
@@ -194,13 +194,13 @@ export function AgentOccurrenceDetails({
               mt-6
               rounded-[14px]
               border
-              border-[#F8E3E0]
-              bg-[#F8E3E0]
+              border-mf-danger-soft
+              bg-mf-danger-soft
               p-4
               text-left
             "
           >
-            <p className="text-[13px] leading-5 text-[#9D352D]">
+            <p className="text-mf-label leading-5 text-mf-danger">
               {occurrenceQuery.error instanceof Error
                 ? occurrenceQuery.error.message
                 : "Não foi possível carregar os detalhes da ocorrência."}
@@ -213,9 +213,9 @@ export function AgentOccurrenceDetails({
                   void occurrenceQuery.refetch();
                 }}
                 className="
-                  text-[12px]
+                  text-mf-caption
                   font-bold
-                  text-[#9D352D]
+                  text-mf-danger
                   underline
                   underline-offset-2
                 "
@@ -226,9 +226,9 @@ export function AgentOccurrenceDetails({
               <Link
                 href={getAgentPrioritiesPath()}
                 className="
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
-                  text-[#716B67]
+                  text-mf-muted
                   underline
                   underline-offset-2
                 "
@@ -251,7 +251,7 @@ export function AgentOccurrenceDetails({
                   items-center
                   rounded-full
                   px-3
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
                   ${priorityPresentation.className}
                 `}
@@ -266,7 +266,7 @@ export function AgentOccurrenceDetails({
                   items-center
                   rounded-full
                   px-3
-                  text-[12px]
+                  text-mf-caption
                   font-semibold
                   ${statusPresentation.className}
                 `}
@@ -291,7 +291,7 @@ export function AgentOccurrenceDetails({
                 mt-3.5
                 rounded-[14px]
                 border
-                border-[#E9E0D4]
+                border-mf-border
                 bg-white
                 px-4
                 py-3.5
@@ -302,7 +302,7 @@ export function AgentOccurrenceDetails({
                   text-[15px]
                   font-extrabold
                   leading-snug
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 {location.street}
@@ -311,9 +311,9 @@ export function AgentOccurrenceDetails({
               <p
                 className="
                   mt-1
-                  text-[12px]
+                  text-mf-caption
                   leading-relaxed
-                  text-[#716B67]
+                  text-mf-muted
                 "
               >
                 {location.context}
@@ -324,10 +324,10 @@ export function AgentOccurrenceDetails({
             <section aria-label="Evidências" className="mt-5">
               <h3
                 className="
-                  text-[16px]
+                  text-mf-body
                   font-extrabold
                   leading-tight
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 Evidências
@@ -352,10 +352,10 @@ export function AgentOccurrenceDetails({
                         aspect-square
                         w-full
                         overflow-hidden
-                        rounded-[12px]
+                        rounded-mf-md
                         border
-                        border-[#E9E0D4]
-                        bg-[#F4EFE6]
+                        border-mf-border
+                        bg-mf-subtle
                         select-none
                       "
                       onContextMenu={(e) => e.preventDefault()}
@@ -393,7 +393,7 @@ export function AgentOccurrenceDetails({
                               cursor-pointer
                               focus-visible:outline-none
                               focus-visible:ring-2
-                              focus-visible:ring-[#C94F32]
+                              focus-visible:ring-mf-primary
                             "
                           />
                         </>
@@ -405,7 +405,7 @@ export function AgentOccurrenceDetails({
                             w-full
                             items-center
                             justify-center
-                            text-[#716B67]
+                            text-mf-muted
                           "
                         >
                           <LucideImage
@@ -426,16 +426,16 @@ export function AgentOccurrenceDetails({
                 className="
                   mt-2.5
                   inline-block
-                  text-[13px]
+                  text-mf-label
                   font-semibold
-                  text-[#C94F32]
+                  text-mf-primary
                   underline
                   underline-offset-2
                   transition
                   hover:opacity-80
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-[#C94F32]
+                  focus-visible:ring-mf-primary
                 "
               >
                 Visualizar evidências
@@ -454,7 +454,7 @@ export function AgentOccurrenceDetails({
                     items-center
                     justify-center
                     rounded-[14px]
-                    bg-[#C94F32]
+                    bg-mf-primary
                     px-4
                     text-center
                     text-[15px]
@@ -462,11 +462,11 @@ export function AgentOccurrenceDetails({
                     text-white
                     no-underline
                     transition-all
-                    hover:bg-[#B9472E]
+                    hover:bg-mf-primary-hover
                     active:scale-[0.99]
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[#C94F32]
+                    focus-visible:ring-mf-primary
                     focus-visible:ring-offset-2
                   "
                 >
@@ -486,15 +486,15 @@ export function AgentOccurrenceDetails({
                       cursor-not-allowed
                       items-center
                       justify-center
-                      rounded-[14px]
+                      rounded-mf-md
                       border
-                      border-[#E9E0D4]
-                      bg-[#F4EFE6]
+                      border-mf-border
+                      bg-mf-subtle
                       px-4
                       text-center
-                      text-[15px]
+                      text-mf-body-sm
                       font-bold
-                      text-[#A8A29E]
+                      text-mf-muted
                       opacity-60
                     "
                   >
@@ -505,9 +505,9 @@ export function AgentOccurrenceDetails({
                     className="
                       mt-1.5
                       text-center
-                      text-[11px]
+                      text-mf-caption
                       leading-normal
-                      text-[#716B67]
+                      text-mf-muted
                     "
                   >
                     A vistoria só pode ser iniciada quando a ocorrência estiver
@@ -555,7 +555,7 @@ export function AgentOccurrenceDetails({
               style={{ WebkitTouchCallout: "none", userSelect: "none" }}
             >
               <div className="flex items-center justify-between pb-3">
-                <p className="text-[14px] font-bold text-[#171717]">
+                <p className="text-mf-body-sm font-bold text-mf-ink">
                   Evidência registrada
                 </p>
 
@@ -570,9 +570,9 @@ export function AgentOccurrenceDetails({
                     items-center
                     justify-center
                     rounded-full
-                    text-[#716B67]
-                    hover:bg-[#F4EFE6]
-                    hover:text-[#171717]
+                    text-mf-muted
+                    hover:bg-mf-subtle
+                    hover:text-mf-ink
                   "
                 >
                   <X size={18} strokeWidth={2} />
@@ -588,8 +588,8 @@ export function AgentOccurrenceDetails({
                   items-center
                   justify-center
                   overflow-hidden
-                  rounded-[12px]
-                  bg-[#F4EFE6]
+                  rounded-mf-md
+                  bg-mf-subtle
                   select-none
                 "
                 onContextMenu={(e) => e.preventDefault()}
@@ -619,9 +619,9 @@ export function AgentOccurrenceDetails({
                     />
                   </>
                 ) : (
-                  <div className="flex flex-col items-center gap-2 py-8 text-[#716B67]">
+                  <div className="flex flex-col items-center gap-2 py-8 text-mf-muted">
                     <LucideImage size={32} strokeWidth={1.5} />
-                    <p className="text-[12px]">Foto não disponível</p>
+                    <p className="text-mf-caption">Foto não disponível</p>
                   </div>
                 )}
               </div>
@@ -639,13 +639,13 @@ export function AgentOccurrenceDetails({
                         w-12
                         shrink-0
                         overflow-hidden
-                        rounded-[8px]
+                        rounded-mf-sm
                         border
                         transition-colors
                         ${
                           selectedMedia.id === m.id
-                            ? "border-[#C94F32] ring-2 ring-[#C94F32]"
-                            : "border-[#E9E0D4] opacity-70"
+                            ? "border-mf-primary ring-2 ring-mf-primary"
+                            : "border-mf-border opacity-70"
                         }
                       `}
                     >
@@ -657,7 +657,7 @@ export function AgentOccurrenceDetails({
                           className="pointer-events-none h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-[#F4EFE6] text-[#716B67]">
+                        <div className="flex h-full w-full items-center justify-center bg-mf-subtle text-mf-muted">
                           <LucideImage
                             size={18}
                             strokeWidth={1.5}
@@ -679,12 +679,12 @@ export function AgentOccurrenceDetails({
                   w-full
                   rounded-[10px]
                   border
-                  border-[#E9E0D4]
+                  border-mf-border
                   bg-white
-                  text-[13px]
+                  text-mf-label
                   font-bold
-                  text-[#171717]
-                  hover:bg-[#F4EFE6]
+                  text-mf-ink
+                  hover:bg-mf-subtle
                 "
               >
                 Fechar

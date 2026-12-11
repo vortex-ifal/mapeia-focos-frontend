@@ -71,13 +71,13 @@ export function InspectionRegistrationStep({
       {draftLoadError ? (
         <div
           role="alert"
-          className="rounded-[12px] bg-[#F8E3E0] px-3.5 py-2.5 text-[12px] text-[#9D352D]"
+          className="rounded-mf-md bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
         >
           <p>{draftLoadError}</p>
           <button
             type="button"
             onClick={onRetryDraftLoad}
-            className="mt-1.5 text-[12px] font-bold text-[#9D352D] underline underline-offset-2"
+            className="mt-1.5 text-mf-caption font-bold text-mf-danger underline underline-offset-2"
           >
             Tentar novamente
           </button>
@@ -87,21 +87,21 @@ export function InspectionRegistrationStep({
       {/* Occurrence summary card */}
       <section
         aria-label="Resumo da ocorrência"
-        className="min-h-[88px] rounded-[14px] border border-[#E9E0D4] bg-white px-4 py-3.5"
+        className="min-h-[88px] rounded-[14px] border border-mf-border bg-white px-4 py-3.5"
       >
-        <h2 className="text-[15px] font-extrabold leading-snug text-[#171717]">
+        <h2 className="text-[15px] font-extrabold leading-snug text-mf-ink">
           {street}
         </h2>
-        <p className="mt-1 text-[12px] leading-relaxed text-[#716B67]">
+        <p className="mt-1 text-mf-caption leading-relaxed text-mf-muted">
           {summaryContext}
         </p>
       </section>
 
       {/* Condition select field */}
-      <div className="rounded-[14px] border border-[#E9E0D4] bg-white px-4 py-3">
+      <div className="rounded-[14px] border border-mf-border bg-white px-4 py-3">
         <label
           htmlFor="inspection-condition"
-          className="block text-[12px] font-semibold text-[#716B67]"
+          className="block text-mf-caption font-semibold text-mf-muted"
         >
           Condição encontrada
         </label>
@@ -114,14 +114,14 @@ export function InspectionRegistrationStep({
             aria-describedby={
               errors.condition ? "inspection-condition-error" : undefined
             }
-            className={`w-full appearance-none bg-transparent pr-7 text-[14px] outline-none ${selectedCondition ? "text-[#171717]" : "text-[#716B67]"
+            className={`w-full appearance-none bg-transparent pr-7 text-mf-body-sm outline-none ${selectedCondition ? "text-mf-ink" : "text-mf-muted"
               }`}
           >
             <option value="" disabled>
               Escolha uma opção
             </option>
             {conditionOptions.map((option) => (
-              <option key={option} value={option} className="text-[#171717]">
+              <option key={option} value={option} className="text-mf-ink">
                 {option}
               </option>
             ))}
@@ -131,7 +131,7 @@ export function InspectionRegistrationStep({
             size={18}
             strokeWidth={1.8}
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 text-[#171717]"
+            className="pointer-events-none absolute right-0 text-mf-ink"
           />
         </div>
 
@@ -139,7 +139,7 @@ export function InspectionRegistrationStep({
           <p
             id="inspection-condition-error"
             role="alert"
-            className="mt-2 text-[12px] text-[#9D352D]"
+            className="mt-2 text-mf-caption text-mf-danger"
           >
             {errors.condition.message}
           </p>
@@ -147,10 +147,10 @@ export function InspectionRegistrationStep({
       </div>
 
       {/* Actions taken textarea */}
-      <div className="rounded-[14px] border border-[#E9E0D4] bg-white px-4 py-3">
+      <div className="rounded-[14px] border border-mf-border bg-white px-4 py-3">
         <label
           htmlFor="inspection-actions"
-          className="block text-[12px] font-semibold text-[#716B67]"
+          className="block text-mf-caption font-semibold text-mf-muted"
         >
           Ações realizadas
         </label>
@@ -165,14 +165,14 @@ export function InspectionRegistrationStep({
           aria-describedby={
             errors.actionsTaken ? "inspection-actions-error" : undefined
           }
-          className="mt-2 min-h-[76px] w-full resize-none bg-transparent text-[14px] leading-relaxed text-[#171717] outline-none placeholder:text-[#716B67]"
+          className="mt-2 min-h-[76px] w-full resize-none bg-transparent text-mf-body-sm leading-relaxed text-mf-ink outline-none placeholder:text-mf-muted"
         />
 
         {errors.actionsTaken ? (
           <p
             id="inspection-actions-error"
             role="alert"
-            className="mt-1.5 text-[12px] text-[#9D352D]"
+            className="mt-1.5 text-mf-caption text-mf-danger"
           >
             {errors.actionsTaken.message}
           </p>
@@ -180,10 +180,10 @@ export function InspectionRegistrationStep({
       </div>
 
       {/* Notes textarea */}
-      <div className="rounded-[14px] border border-[#E9E0D4] bg-white px-4 py-3">
+      <div className="rounded-[14px] border border-mf-border bg-white px-4 py-3">
         <label
           htmlFor="inspection-notes"
-          className="block text-[12px] font-semibold text-[#716B67]"
+          className="block text-mf-caption font-semibold text-mf-muted"
         >
           Observações
         </label>
@@ -198,14 +198,14 @@ export function InspectionRegistrationStep({
           aria-describedby={
             errors.notes ? "inspection-notes-error" : undefined
           }
-          className="mt-2 min-h-[76px] w-full resize-none bg-transparent text-[14px] leading-relaxed text-[#171717] outline-none placeholder:text-[#716B67]"
+          className="mt-2 min-h-[76px] w-full resize-none bg-transparent text-mf-body-sm leading-relaxed text-mf-ink outline-none placeholder:text-mf-muted"
         />
 
         {errors.notes ? (
           <p
             id="inspection-notes-error"
             role="alert"
-            className="mt-1.5 text-[12px] text-[#9D352D]"
+            className="mt-1.5 text-mf-caption text-mf-danger"
           >
             {errors.notes.message}
           </p>
@@ -215,7 +215,7 @@ export function InspectionRegistrationStep({
       {draftError ? (
         <p
           role="alert"
-          className="rounded-[12px] bg-[#F8E3E0] px-3.5 py-2.5 text-[12px] text-[#9D352D]"
+          className="rounded-mf-md bg-mf-danger-soft px-3.5 py-2.5 text-mf-caption text-mf-danger"
         >
           {draftError}
         </p>
@@ -228,14 +228,14 @@ export function InspectionRegistrationStep({
           disabled={isSavingDraft}
           aria-busy={isSavingDraft || undefined}
           onClick={onSaveDraft}
-          className="flex h-[50px] w-full items-center justify-center rounded-[14px] border border-[#E9E0D4] bg-white px-4 text-center text-[15px] font-bold text-[#171717] transition hover:bg-[#F4EFE6] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-[50px] w-full items-center justify-center rounded-[14px] border border-mf-border bg-white px-4 text-center text-[15px] font-bold text-mf-ink transition hover:bg-mf-subtle active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSavingDraft ? "Salvando rascunho..." : "Salvar rascunho"}
         </button>
 
         <button
           type="submit"
-          className="flex h-[50px] w-full items-center justify-center rounded-[14px] bg-[#C94F32] px-4 text-center text-[15px] font-bold text-white transition hover:bg-[#B9472E] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32] focus-visible:ring-offset-2"
+          className="flex h-[50px] w-full items-center justify-center rounded-[14px] bg-mf-primary px-4 text-center text-[15px] font-bold text-white transition hover:bg-mf-primary-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary focus-visible:ring-offset-2"
         >
           Definir desfecho
         </button>
@@ -248,7 +248,7 @@ export function InspectionRegistrationStep({
             <button
               type="button"
               onClick={onDiscardDraft}
-              className="mt-1.5 inline-block text-[12px] font-bold text-[#9D352D] underline underline-offset-2 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F32]"
+              className="mt-1.5 inline-block text-mf-caption font-bold text-mf-danger underline underline-offset-2 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mf-primary"
             >
               Descartar rascunho
             </button>

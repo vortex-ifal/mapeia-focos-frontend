@@ -20,15 +20,15 @@ export function OccurrenceHistory({
           className="
             mt-3
             rounded-[10px]
-            bg-[#F4EFE6]
+            bg-mf-subtle
             px-3
             py-4
           "
         >
           <p
             className="
-              text-[13px]
-              text-[#716B67]
+              text-mf-label
+              text-mf-muted
             "
           >
             Carregando histórico...
@@ -47,17 +47,17 @@ export function OccurrenceHistory({
             mt-3
             rounded-[10px]
             border
-            border-[#F8E3E0]
-            bg-[#F8E3E0]
+            border-mf-danger-soft
+            bg-mf-danger-soft
             px-3
             py-4
           "
         >
           <p
             className="
-              text-[13px]
+              text-mf-label
               leading-[1.45]
-              text-[#9D352D]
+              text-mf-danger
             "
           >
             {error}
@@ -69,9 +69,9 @@ export function OccurrenceHistory({
               onClick={onRetry}
               className="
                 mt-2
-                text-[12px]
+                text-mf-caption
                 font-bold
-                text-[#9D352D]
+                text-mf-danger
                 underline
                 underline-offset-2
               "
@@ -91,15 +91,15 @@ export function OccurrenceHistory({
           className="
             mt-3
             rounded-[10px]
-            bg-[#F4EFE6]
+            bg-mf-subtle
             px-3
             py-4
           "
         >
           <p
             className="
-              text-[13px]
-              text-[#716B67]
+              text-mf-label
+              text-mf-muted
             "
           >
             Nenhum evento foi registrado para esta ocorrência.
@@ -146,7 +146,7 @@ export function OccurrenceHistory({
                       bottom-0
                       top-[17px]
                       w-px
-                      bg-[#E9E0D4]
+                      bg-mf-border
                     "
                   />
                 ) : null}
@@ -163,9 +163,9 @@ export function OccurrenceHistory({
                     rounded-full
                     border-[3px]
                     border-white
-                    bg-[#C94F32]
+                    bg-mf-primary
                     ring-1
-                    ring-[#C94F32]
+                    ring-mf-primary
                   "
                 />
               </div>
@@ -173,10 +173,10 @@ export function OccurrenceHistory({
               <div className={isLast ? "pb-1" : "pb-5"}>
                 <p
                   className="
-                    text-[13px]
+                    text-mf-label
                     font-bold
                     leading-[1.4]
-                    text-[#171717]
+                    text-mf-ink
                   "
                 >
                   {event.eventDescription}
@@ -187,9 +187,9 @@ export function OccurrenceHistory({
                   className="
                     mt-1
                     block
-                    text-[12px]
+                    text-mf-caption
                     leading-[1.4]
-                    text-[#716B67]
+                    text-mf-muted
                   "
                 >
                   {formatHistoryDate(event.createdAt)}
@@ -198,9 +198,9 @@ export function OccurrenceHistory({
                 <p
                   className="
                     mt-[2px]
-                    text-[12px]
+                    text-mf-caption
                     leading-[1.4]
-                    text-[#584A57]
+                    text-mf-info
                   "
                 >
                   Por{" "}
@@ -227,9 +227,9 @@ function HistoryContainer({ children }: HistoryContainerProps) {
       aria-labelledby="occurrence-history-title"
       className="
         mt-[10px]
-        rounded-[12px]
+        rounded-mf-md
         border
-        border-[#E9E0D4]
+        border-mf-border
         px-[14px]
         py-[14px]
       "
@@ -238,9 +238,9 @@ function HistoryContainer({ children }: HistoryContainerProps) {
         <h3
           id="occurrence-history-title"
           className="
-            text-[14px]
+            text-mf-body-sm
             font-bold
-            text-[#171717]
+            text-mf-ink
           "
         >
           Linha do tempo
@@ -249,9 +249,9 @@ function HistoryContainer({ children }: HistoryContainerProps) {
         <p
           className="
             mt-1
-            text-[12px]
+            text-mf-caption
             leading-[1.4]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Histórico completo das ações realizadas nesta ocorrência.

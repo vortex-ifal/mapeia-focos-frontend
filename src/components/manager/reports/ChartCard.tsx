@@ -23,7 +23,7 @@ export function ChartCard({
           flex-col
           rounded-[14px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           p-4
         `,
@@ -35,7 +35,7 @@ export function ChartCard({
           text-[16px]
           font-bold
           leading-[1.3]
-          text-[#171717]
+          text-mf-ink
         "
       >
         {title}
@@ -45,7 +45,7 @@ export function ChartCard({
         className="
           mt-2
           text-[12px]
-          text-[#716B67]
+          text-mf-muted
         "
       >
         {subtitle}

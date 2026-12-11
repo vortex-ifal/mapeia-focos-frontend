@@ -18,13 +18,13 @@ export function MapControlsLegend({ className }: MapControlsLegendProps) {
           max-w-[calc(100%-28px)]
           items-center
           gap-2
-          rounded-[12px]
+          rounded-mf-md
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           px-[10px]
-          text-[11px]
-          text-[#584A57]
+          text-mf-caption
+          text-mf-info
           shadow-sm
         `,
         className,

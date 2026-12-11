@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { Providers } from "@/lib/Providers";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
+
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-atkinson",
+  weight: "variable",
+});
 
 export const metadata: Metadata = {
   title: "Mapeia Focos",
@@ -45,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body>
+    <html lang="pt-BR" className={atkinson.variable}>
+      <body className="font-sans">
         <Providers>{children}</Providers>
       </body>
     </html>

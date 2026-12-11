@@ -29,7 +29,7 @@ export function ReportPreviewStep({
           text-[15px]
           font-bold
           leading-[1.3]
-          text-[#171717]
+          text-mf-ink
         "
       >
         Prévia

@@ -120,8 +120,8 @@ export function AgentOccurrenceMapLeaflet({
           overflow-hidden
           rounded-[16px]
           border
-          border-[#E9E0D4]
-          bg-[#F4EFE6]
+          border-mf-border
+          bg-mf-subtle
         `,
         className,
       )}
@@ -169,7 +169,7 @@ export function AgentOccurrenceMapLeaflet({
               items-center
               justify-center
               rounded-full
-              bg-[#FAEBC8]/70
+              bg-mf-warning-soft/70
             "
           >
             <MapMarker selected size="map" />

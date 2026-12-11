@@ -55,7 +55,7 @@ export function ReportExportStep({
           text-[15px]
           font-bold
           leading-[1.3]
-          text-[#171717]
+          text-mf-ink
         "
       >
         Exportar
@@ -79,7 +79,7 @@ export function ReportExportStep({
         {validationError ? (
           <p
             role="alert"
-            className="mt-1.5 text-[12px] font-medium text-[#9D352D]"
+            className="mt-1.5 text-[12px] font-medium text-mf-danger"
           >
             {validationError}
           </p>

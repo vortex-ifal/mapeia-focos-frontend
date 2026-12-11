@@ -36,7 +36,7 @@ export function AssignmentActionPanel({
         min-h-[360px]
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -46,7 +46,7 @@ export function AssignmentActionPanel({
     >
       <h2
         className="
-          text-[20px]
+          text-mf-h3
           font-bold
           leading-[26px]
         "
@@ -58,8 +58,8 @@ export function AssignmentActionPanel({
         <p
           className="
             mt-[10px]
-            text-[13px]
-            text-[#716B67]
+            text-mf-label
+            text-mf-muted
           "
         >
           Carregando agentes...
@@ -71,14 +71,14 @@ export function AssignmentActionPanel({
           className="
             mt-[10px]
             rounded-[10px]
-            bg-[#F8E3E0]
+            bg-mf-danger-soft
             p-3
           "
         >
           <p
             className="
-              text-[12px]
-              text-[#9D352D]
+              text-mf-caption
+              text-mf-danger
             "
           >
             {errorMessage}
@@ -89,9 +89,9 @@ export function AssignmentActionPanel({
             onClick={onRetry}
             className="
               mt-2
-              text-[12px]
+              text-mf-caption
               font-bold
-              text-[#9D352D]
+              text-mf-danger
               underline
             "
           >

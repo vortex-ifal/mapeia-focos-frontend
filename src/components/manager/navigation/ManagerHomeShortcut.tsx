@@ -21,16 +21,16 @@ export function ManagerHomeShortcut({ className }: ManagerHomeShortcutProps) {
           justify-center
           rounded-[14px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           p-2
           transition-colors
-          hover:bg-[#FBF8F2]
+          hover:bg-mf-canvas
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-[#C94F32]
+          focus-visible:ring-mf-primary
           focus-visible:ring-offset-2
-          focus-visible:ring-offset-[#FBF8F2]
+          focus-visible:ring-offset-mf-canvas
         `,
         className,
       )}

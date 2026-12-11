@@ -29,7 +29,7 @@ export function OccurrenceContextPanel({
           min-w-0
           rounded-[16px]
           border
-          border-[#E9E0D4]
+          border-mf-border
           bg-white
           p-[17px]
           lg:h-full
@@ -38,9 +38,9 @@ export function OccurrenceContextPanel({
       >
         <p
           className="
-            text-[12px]
+            text-mf-caption
             font-semibold
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Ocorrência selecionada
@@ -49,16 +49,16 @@ export function OccurrenceContextPanel({
         <div
           className="
             mt-8
-            rounded-[12px]
-            bg-[#FBF8F2]
+            rounded-mf-md
+            bg-mf-canvas
             p-4
           "
         >
           <p
             className="
-              text-[12px]
+              text-mf-caption
               leading-[1.45]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             Selecione uma ocorrência na fila ou no mapa para visualizar os
@@ -81,7 +81,7 @@ export function OccurrenceContextPanel({
         overflow-hidden
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
         lg:h-full
@@ -99,10 +99,10 @@ export function OccurrenceContextPanel({
         <p
           id="selected-occurrence-title"
           className="
-            text-[12px]
+            text-mf-caption
             font-semibold
             leading-[1.3]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           Ocorrência selecionada
@@ -115,7 +115,7 @@ export function OccurrenceContextPanel({
             font-extrabold
             leading-[1.2]
             tracking-[-0.4px]
-            text-[#171717]
+            text-mf-ink
           "
         >
           {occurrence.displayCode}
@@ -141,7 +141,7 @@ export function OccurrenceContextPanel({
             }
             className={
               occurrence.status.key === "pending_rescheduling"
-                ? "bg-[#FAEBC8] text-[#9A6510]"
+                ? "bg-mf-warning-soft text-mf-warning"
                 : undefined
             }
           />
@@ -184,16 +184,16 @@ export function OccurrenceContextPanel({
             className="
               mt-[10px]
               rounded-[10px]
-              bg-[#F4EFE6]
+              bg-mf-subtle
               px-3
               py-[10px]
             "
           >
             <p
               className="
-                text-[11px]
+                text-mf-caption
                 leading-[1.4]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               Mídias não disponíveis nesta listagem.
@@ -204,10 +204,10 @@ export function OccurrenceContextPanel({
         <h3
           className="
             mt-[10px]
-            text-[14px]
+            text-mf-body-sm
             font-bold
             leading-[1.3]
-            text-[#171717]
+            text-mf-ink
           "
         >
           {sectionTitle}
@@ -216,9 +216,9 @@ export function OccurrenceContextPanel({
         <p
           className="
             mt-[10px]
-            text-[12px]
+            text-mf-caption
             leading-[1.45]
-            text-[#716B67]
+            text-mf-muted
           "
         >
           {sectionDescription}

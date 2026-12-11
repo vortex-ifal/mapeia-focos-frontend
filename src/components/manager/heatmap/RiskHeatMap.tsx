@@ -174,7 +174,7 @@ export function RiskHeatMap({ points, total }: RiskHeatMapProps) {
           h-full
           w-full
           min-h-[500px]
-          rounded-[18px]
+          rounded-mf-lg
           focus:outline-none
         "
       />

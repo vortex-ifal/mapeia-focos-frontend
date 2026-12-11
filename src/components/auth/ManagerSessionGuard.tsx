@@ -46,7 +46,7 @@ export function ManagerSessionGuard({ children }: { children: ReactNode }) {
   }, []);
 
   if (!isAuthorized) {
-    return <div className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+    return <div className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
   }
 
   return <>{children}</>;

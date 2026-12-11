@@ -47,7 +47,7 @@ export function TriageReviewPanel({
         min-w-0
         rounded-[16px]
         border
-        border-[#E9E0D4]
+        border-mf-border
         bg-white
         p-[17px]
       "
@@ -55,10 +55,10 @@ export function TriageReviewPanel({
       <h2
         id="triage-review-title"
         className="
-          text-[20px]
+          text-mf-h3
           font-bold
           leading-[26px]
-          text-[#171717]
+          text-mf-ink
         "
       >
         Revisão
@@ -128,9 +128,9 @@ export function TriageReviewPanel({
           className="
             mt-3
             max-w-[398px]
-            text-[12px]
+            text-mf-caption
             leading-[1.45]
-            text-[#9D352D]
+            text-mf-danger
           "
         >
           {errorMessage}

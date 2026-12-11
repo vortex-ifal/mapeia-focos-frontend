@@ -164,8 +164,8 @@ export function TriageMapLeaflet({
           overflow-hidden
           rounded-[14px]
           border
-          border-[#E9E0D4]
-          bg-[#F4EFE6]
+          border-mf-border
+          bg-mf-subtle
         `,
         isDetail ? "h-[220px]" : "h-[360px]",
       )}
@@ -189,11 +189,11 @@ export function TriageMapLeaflet({
             flex
             items-center
             justify-center
-            bg-[#F4EFE6]/80
+            bg-mf-subtle/80
             px-4
             text-center
-            text-[12px]
-            text-[#716B67]
+            text-mf-caption
+            text-mf-muted
           "
         >
           Carregando contexto territorial...
@@ -216,9 +216,9 @@ export function TriageMapLeaflet({
             px-4
             py-3
             text-center
-            text-[12px]
+            text-mf-caption
             leading-[1.4]
-            text-[#9D352D]
+            text-mf-danger
             shadow-sm
           "
         >
@@ -241,9 +241,9 @@ export function TriageMapLeaflet({
             px-4
             py-3
             text-center
-            text-[12px]
+            text-mf-caption
             leading-[1.4]
-            text-[#716B67]
+            text-mf-muted
             shadow-sm
           "
         >

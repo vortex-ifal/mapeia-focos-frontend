@@ -61,7 +61,7 @@ export function CitizenHome() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className={clsx(
           `
@@ -109,9 +109,8 @@ export function CitizenHome() {
             className="
               mt-[14px]
               max-w-[345px]
-              text-[15px]
-              leading-[1.45]
-              text-[#746F6C]
+              text-mf-body
+              text-mf-muted
             "
           >
             Registre possíveis focos com localização e evidências protegidas.
@@ -128,22 +127,22 @@ export function CitizenHome() {
               items-center
               justify-center
               rounded-[14px]
-              bg-[#C94F32]
+              bg-mf-primary
               px-4
               text-center
-              text-[14px]
+              text-mf-body-sm
               font-bold
               text-white
               no-underline
               transition
               duration-150
-              hover:bg-[#B9472E]
+              hover:bg-mf-primary-hover
               active:scale-[0.99]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#FBF8F2]
+              focus-visible:ring-offset-mf-canvas
             "
           >
             Registrar possível foco
@@ -163,23 +162,23 @@ export function CitizenHome() {
               justify-center
               rounded-[14px]
               border
-              border-[#E9DED5]
-              bg-white
+              border-mf-border
+              bg-mf-surface
               px-4
               text-center
-              text-[14px]
+              text-mf-body-sm
               font-bold
-              text-[#171717]
+              text-mf-ink
               no-underline
               transition
               duration-150
-              hover:bg-[#FDFCFA]
+              hover:bg-mf-subtle
               active:scale-[0.99]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#FBF8F2]
+              focus-visible:ring-offset-mf-canvas
             "
           >
             {isAuthenticatedCitizen
@@ -197,17 +196,17 @@ export function CitizenHome() {
               bg-transparent
               px-2
               py-0
-              text-[14px]
+              text-mf-body-sm
               font-semibold
-              text-[#C94F32]
+              text-mf-primary
               underline
-              decoration-[#C94F32]
+              decoration-mf-primary
               underline-offset-2
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#FBF8F2]
+              focus-visible:ring-offset-mf-canvas
             "
           >
             Retomar rascunho
@@ -217,15 +216,13 @@ export function CitizenHome() {
         <aside
           className={clsx(
             `
-              rounded-[13px]
-              border
-              border-[#E5DBE1]
-              bg-[#EEE8ED]
+              mf-banner
+              border-mf-border
+              bg-mf-info-soft
               px-[13px]
               py-[20px]
-              text-[12px]
-              leading-[1.45]
-              text-[#4E4750]
+              text-mf-caption
+              text-mf-info
             `,
             isAuthenticatedCitizen ? "mt-[18px]" : "mt-auto py-[25px]",
           )}

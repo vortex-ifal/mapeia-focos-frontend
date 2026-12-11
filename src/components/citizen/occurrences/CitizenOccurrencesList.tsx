@@ -52,7 +52,7 @@ function CitizenOccurrencesListContent() {
       : "Não foi possível carregar suas ocorrências.";
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -75,9 +75,9 @@ function CitizenOccurrencesListContent() {
         />
 
         {isLoading ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-[#716B67]">
-            <Loader2 size={28} className="animate-spin text-[#C94F32]" />
-            <p className="text-[14px] font-medium">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-mf-muted">
+            <Loader2 size={28} className="animate-spin text-mf-primary" />
+            <p className="text-mf-body-sm font-medium">
               Carregando ocorrências...
             </p>
           </div>
@@ -85,12 +85,12 @@ function CitizenOccurrencesListContent() {
           <section className="mt-[18px] flex flex-col gap-[14px]">
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-[14px] border border-[#F2C2B8] bg-[#FDF0ED] p-[16px] text-[#C94F32]"
+              className="mf-banner flex items-start gap-3 border-mf-danger/30 bg-mf-danger-soft p-4 text-mf-danger"
             >
               <AlertCircle size={20} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-[14px] font-semibold">{errorMessage}</p>
-                <p className="mt-1 text-[13px] text-[#A83820]">
+                <p className="text-mf-body-sm font-semibold">{errorMessage}</p>
+                <p className="mt-1 text-mf-label text-mf-danger">
                   Verifique sua conexão e tente novamente.
                 </p>
               </div>
@@ -106,17 +106,17 @@ function CitizenOccurrencesListContent() {
           </section>
         ) : occurrences.length === 0 ? (
           <section className="mt-[14px] flex flex-col gap-[14px]">
-            <div className="flex flex-col items-center rounded-[16px] border border-[#E9E0D4] bg-white px-6 py-[48px] text-center">
+            <div className="flex flex-col items-center rounded-[16px] border border-mf-border bg-white px-6 py-[48px] text-center">
               <Search
                 size={24}
                 strokeWidth={1.8}
-                className="text-[#171717]"
+                className="text-mf-ink"
                 aria-hidden="true"
               />
-              <h2 className="mt-3 text-[18px] font-bold leading-[24px] text-[#171717]">
+              <h2 className="mt-3 text-[18px] font-bold leading-[24px] text-mf-ink">
                 Você ainda não tem ocorrências
               </h2>
-              <p className="mt-2 max-w-[260px] text-[13px] leading-[1.45] text-[#716B67]">
+              <p className="mt-2 max-w-[260px] text-mf-label leading-[1.45] text-mf-muted">
                 Quando você registrar uma ocorrência com sua conta, ela
                 aparecerá aqui.
               </p>
@@ -132,7 +132,7 @@ function CitizenOccurrencesListContent() {
         ) : (
           <section className="mt-[14px] flex flex-col gap-[14px]">
             <div>
-              <span className="inline-flex w-fit items-center rounded-full bg-[#EFE9DF] px-3 py-1 text-[12px] font-medium text-[#584A57]">
+              <span className="mf-badge min-h-0 bg-mf-subtle py-1 font-medium text-mf-info">
                 {occurrences.length}{" "}
                 {occurrences.length === 1 ? "ocorrência" : "ocorrências"}
               </span>
@@ -147,39 +147,36 @@ function CitizenOccurrencesListContent() {
                     <Link
                       href={`${CITIZEN_OCCURRENCES_ROUTE}/${encodeURIComponent(occurrence.id)}`}
                       className="
+                        mf-card
                         block
-                        rounded-[14px]
-                        border
-                        border-[#E9E0D4]
-                        bg-white
-                        p-[16px]
+                        p-4
                         no-underline
                         transition
-                        hover:border-[#D8CEC4]
+                        hover:border-mf-muted/40
                         active:scale-[0.995]
                         focus-visible:outline-none
                         focus-visible:ring-2
-                        focus-visible:ring-[#C94F32]
+                        focus-visible:ring-mf-primary
                         focus-visible:ring-offset-2
-                        focus-visible:ring-offset-[#FBF8F2]
+                        focus-visible:ring-offset-mf-canvas
                       "
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-[15px] font-bold leading-[20px] text-[#171717]">
+                        <span className="mf-protocol text-mf-ink">
                           #{occurrence.protocol.toUpperCase()}
                         </span>
 
                         <StatusBadge
                           label={statusConfig.badgeLabel}
-                          className="h-7 bg-[#EEE8ED] px-3 py-1 text-[12px] font-semibold text-[#584A57]"
+                          className="h-7 bg-mf-info-soft px-3 py-1 text-mf-caption font-semibold text-mf-info"
                         />
                       </div>
 
-                      <p className="mt-[8px] text-[12px] leading-[16px] text-[#716B67]">
+                      <p className="mt-[8px] text-mf-caption leading-[16px] text-mf-muted">
                         {formatCitizenShortDate(occurrence.createdAt)}
                       </p>
 
-                      <p className="mt-[8px] text-[13px] font-semibold leading-[18px] text-[#171717]">
+                      <p className="mt-[8px] text-mf-label font-semibold leading-[18px] text-mf-ink">
                         {formatCitizenOccurrenceLocation(occurrence.address)}
                       </p>
                     </Link>

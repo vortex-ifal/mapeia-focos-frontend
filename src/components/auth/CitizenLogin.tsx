@@ -57,7 +57,7 @@ export function CitizenLogin() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -89,18 +89,18 @@ export function CitizenLogin() {
             className="
               mt-[2px]
               shrink-0
-              text-[11px]
+              text-mf-caption
               font-medium
-              text-[#716B67]
+              text-mf-muted
               underline
               underline-offset-2
               transition
-              hover:text-[#C94F32]
+              hover:text-mf-primary
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#FBF8F2]
+              focus-visible:ring-offset-mf-canvas
             "
           >
             Logar como Gestão
@@ -125,7 +125,7 @@ export function CitizenLogin() {
               Entrar
             </h1>
 
-            <p className="mt-2 text-[12px] leading-5 text-[#716B67] md:text-[15px]">
+            <p className="mt-2 text-mf-caption leading-5 text-mf-muted md:text-[15px]">
               Entre para acompanhar ocorrências.
             </p>
           </div>
@@ -159,18 +159,18 @@ export function CitizenLogin() {
                 border-0
                 bg-transparent
                 p-0
-                text-[11px]
+                text-mf-caption
                 font-medium
-                text-[#C94F32]
+                text-mf-primary
                 underline
                 underline-offset-2
                 transition
-                hover:text-[#9D352D]
+                hover:text-mf-danger
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
-                focus-visible:ring-offset-[#FBF8F2]
+                focus-visible:ring-offset-mf-canvas
               "
             >
               Esqueci minha senha
@@ -182,13 +182,13 @@ export function CitizenLogin() {
               role="alert"
               className="
                 mt-3
-                rounded-[8px]
-                bg-[#F8E3E0]
+                rounded-mf-sm
+                bg-mf-danger-soft
                 px-3
                 py-2
-                text-[11px]
+                text-mf-caption
                 leading-4
-                text-[#9D352D]
+                text-mf-danger
               "
             >
               {authenticationError}
@@ -226,10 +226,10 @@ export function CitizenLogin() {
           <p
             className="
               text-center
-              text-[11px]
+              text-mf-caption
               leading-[18px]
-              text-[#716B67]
-              md:text-[12px]
+              text-mf-muted
+              md:text-mf-caption
             "
           >
             Você também pode consultar uma ocorrência sem criar conta.{" "}
@@ -237,16 +237,16 @@ export function CitizenLogin() {
               href="/acompanhar-referencia"
               className="
                 font-medium
-                text-[#C94F32]
+                text-mf-primary
                 underline
                 underline-offset-2
                 transition
-                hover:text-[#9D352D]
+                hover:text-mf-danger
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
-                focus-visible:ring-offset-[#FBF8F2]
+                focus-visible:ring-offset-mf-canvas
               "
             >
               Consultar Ocorrência

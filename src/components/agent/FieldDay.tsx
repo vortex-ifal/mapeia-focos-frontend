@@ -138,11 +138,11 @@ export function FieldDay() {
   }, [nextPriority?.priority]);
 
   if (!sessionChecked) {
-    return <main className="min-h-dvh bg-[#FBF8F2]" aria-busy="true" />;
+    return <main className="min-h-dvh bg-mf-canvas" aria-busy="true" />;
   }
 
   return (
-    <main className="min-h-dvh bg-[#FBF8F2] text-[#171717]">
+    <main className="min-h-dvh bg-mf-canvas text-mf-ink">
       <div
         className="
           mx-auto
@@ -185,10 +185,10 @@ export function FieldDay() {
             <span
               className="
                 whitespace-nowrap
-                text-[13px]
+                text-mf-label
                 font-bold
                 tracking-wider
-                text-[#C94F32]
+                text-mf-primary
               "
             >
               / AGENTE
@@ -205,8 +205,8 @@ export function FieldDay() {
               font-bold
               leading-[1.25]
               tracking-[-0.6px]
-              text-[#171717]
-              max-[360px]:text-[26px]
+              text-mf-ink
+              max-[360px]:text-mf-h2
             "
           >
             Seu dia em campo
@@ -215,9 +215,9 @@ export function FieldDay() {
           <p
             className="
               mt-1.5
-              text-[14px]
+              text-mf-body-sm
               leading-[1.4]
-              text-[#716B67]
+              text-mf-muted
             "
           >
             Acompanhe o que precisa de atenção e retome suas atividades.
@@ -231,13 +231,13 @@ export function FieldDay() {
               mt-4
               rounded-[14px]
               border
-              border-[#F8E3E0]
-              bg-[#F8E3E0]
+              border-mf-danger-soft
+              bg-mf-danger-soft
               p-4
               text-left
             "
           >
-            <p className="text-[12px] leading-5 text-[#9D352D]">
+            <p className="text-mf-caption leading-5 text-mf-danger">
               {dashboardQuery.error instanceof Error
                 ? dashboardQuery.error.message
                 : "Não foi possível carregar as atividades do dia da API."}
@@ -250,9 +250,9 @@ export function FieldDay() {
               }}
               className="
                 mt-2
-                text-[12px]
+                text-mf-caption
                 font-bold
-                text-[#9D352D]
+                text-mf-danger
                 underline
                 underline-offset-2
               "
@@ -268,12 +268,12 @@ export function FieldDay() {
               mt-4
               rounded-[14px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-4
               text-center
-              text-[13px]
-              text-[#716B67]
+              text-mf-label
+              text-mf-muted
             "
           >
             Carregando informações do dia...
@@ -292,7 +292,7 @@ export function FieldDay() {
               justify-between
               rounded-[10px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-3
               max-[360px]:p-2.5
@@ -304,7 +304,7 @@ export function FieldDay() {
                 font-bold
                 leading-none
                 tracking-tight
-                text-[#171717]
+                text-mf-ink
               "
             >
               {dashboardQuery.isPending || dashboardQuery.isError
@@ -315,9 +315,9 @@ export function FieldDay() {
             <span
               className="
                 mt-2
-                text-[11px]
+                text-mf-caption
                 leading-[1.3]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               atividades atribuídas
@@ -332,7 +332,7 @@ export function FieldDay() {
               justify-between
               rounded-[10px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-3
               max-[360px]:p-2.5
@@ -344,7 +344,7 @@ export function FieldDay() {
                 font-bold
                 leading-none
                 tracking-tight
-                text-[#171717]
+                text-mf-ink
               "
             >
               {dashboardQuery.isPending || dashboardQuery.isError
@@ -355,9 +355,9 @@ export function FieldDay() {
             <span
               className="
                 mt-2
-                text-[11px]
+                text-mf-caption
                 leading-[1.3]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               prioridade alta
@@ -372,7 +372,7 @@ export function FieldDay() {
               justify-between
               rounded-[10px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               p-3
               max-[360px]:p-2.5
@@ -384,7 +384,7 @@ export function FieldDay() {
                 font-bold
                 leading-none
                 tracking-tight
-                text-[#171717]
+                text-mf-ink
               "
             >
               {dashboardQuery.isPending || dashboardQuery.isError
@@ -395,9 +395,9 @@ export function FieldDay() {
             <span
               className="
                 mt-2
-                text-[11px]
+                text-mf-caption
                 leading-[1.3]
-                text-[#716B67]
+                text-mf-muted
               "
             >
               vistoria indicada
@@ -413,7 +413,7 @@ export function FieldDay() {
                 text-[18px]
                 font-bold
                 leading-tight
-                text-[#171717]
+                text-mf-ink
               "
             >
               Próxima prioridade
@@ -422,7 +422,7 @@ export function FieldDay() {
             {nextPriority && priorityPresentation.label ? (
               <span
                 className={clsx(
-                  "flex h-7 items-center rounded-full px-3 text-[12px] font-semibold",
+                  "flex h-7 items-center rounded-full px-3 text-mf-caption font-semibold",
                   priorityPresentation.badgeClassName,
                 )}
               >
@@ -440,10 +440,10 @@ export function FieldDay() {
             >
               <p
                 className="
-                  text-[14px]
+                  text-mf-body-sm
                   font-bold
                   leading-tight
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 {nextPriority.displayCode}
@@ -452,10 +452,10 @@ export function FieldDay() {
               <p
                 className="
                   mt-1
-                  text-[13px]
+                  text-mf-label
                   font-semibold
                   leading-tight
-                  text-[#171717]
+                  text-mf-ink
                 "
               >
                 {nextPriority.statusName} · {nextPriority.neighborhood}
@@ -464,9 +464,9 @@ export function FieldDay() {
               <p
                 className="
                   mt-1
-                  text-[12px]
+                  text-mf-caption
                   leading-tight
-                  text-[#716B67]
+                  text-mf-muted
                 "
               >
                 {formatWaitingTime(nextPriority.waitingMinutes)}
@@ -480,12 +480,12 @@ export function FieldDay() {
                 mt-3
                 rounded-[16px]
                 border
-                border-[#E9E0D4]
+                border-mf-border
                 bg-white
                 p-4
                 text-center
-                text-[13px]
-                text-[#716B67]
+                text-mf-label
+                text-mf-muted
               "
             >
               Nenhuma ocorrência prioritária atribuída no momento.
@@ -506,20 +506,20 @@ export function FieldDay() {
               items-center
               justify-center
               rounded-[14px]
-              bg-[#C94F32]
+              bg-mf-primary
               px-4
               text-center
-              text-[14px]
+              text-mf-body-sm
               font-bold
               text-white
               no-underline
               transition
               duration-150
-              hover:bg-[#B9472E]
+              hover:bg-mf-primary-hover
               active:scale-[0.99]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >
@@ -536,21 +536,21 @@ export function FieldDay() {
               justify-center
               rounded-[14px]
               border
-              border-[#E9E0D4]
+              border-mf-border
               bg-white
               px-4
               text-center
-              text-[14px]
+              text-mf-body-sm
               font-bold
-              text-[#171717]
+              text-mf-ink
               no-underline
               transition
               duration-150
-              hover:bg-[#F4EFE6]
+              hover:bg-mf-subtle
               active:scale-[0.99]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#C94F32]
+              focus-visible:ring-mf-primary
               focus-visible:ring-offset-2
             "
           >
@@ -579,28 +579,28 @@ export function FieldDay() {
                 border-0
                 bg-transparent
                 p-0
-                text-[14px]
+                text-mf-body-sm
                 font-semibold
                 underline
                 underline-offset-2
                 transition
                 focus-visible:outline-none
                 focus-visible:ring-2
-                focus-visible:ring-[#C94F32]
+                focus-visible:ring-mf-primary
                 focus-visible:ring-offset-2
               `,
               hasSavedSurvey
                 ? `
                     cursor-pointer
-                    text-[#C94F32]
-                    decoration-[#C94F32]
+                    text-mf-primary
+                    decoration-mf-primary
                     hover:opacity-80
                     active:scale-[0.99]
                   `
                 : `
                     cursor-not-allowed
-                    text-[#A8A29E]
-                    decoration-[#A8A29E]
+                    text-mf-muted
+                    decoration-mf-muted
                     opacity-60
                   `,
             )}
