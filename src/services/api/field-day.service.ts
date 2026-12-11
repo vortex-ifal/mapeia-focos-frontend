@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { buildApiUrl, getAuthHeaders } from "@/services/api/api.config";
+import { getAuthSession } from "@/controllers/auth.controller";
+import { putOffline, readOffline } from "@/services/offline/agent-offline.db";
 import type { AgentDashboardApiResponse } from "@/types/agent";
 
 const dashboardNextPrioritySchema = z.object({
@@ -72,12 +74,21 @@ async function getErrorMessage(
 export async function getAgentDashboard(): Promise<AgentDashboardApiResponse> {
   const endpoint = buildApiUrl("agents/dashboard");
 
-  const response = await fetch(endpoint, {
-    method: "GET",
-    headers: getAuthHeaders({
-      Accept: "application/json",
-    }),
-  });
+  const agentId=getAuthSession()?.id;
+  let response:Response;
+  try {
+    response=await fetch(endpoint,{
+      method:"GET",
+      headers:getAuthHeaders({Accept:"application/json"}),
+      cache:"no-store",
+    });
+  } catch(error) {
+    if(agentId) {
+      const cached=await readOffline<AgentDashboardApiResponse>(`dashboard:${agentId}`);
+      if(cached)return cached;
+    }
+    throw error;
+  }
 
   if (!response.ok) {
     throw new Error(
@@ -104,5 +115,10 @@ export async function getAgentDashboard(): Promise<AgentDashboardApiResponse> {
     );
   }
 
-  return parsed.data as AgentDashboardApiResponse;
+  const dashboard=parsed.data as AgentDashboardApiResponse;
+  if(agentId) {
+    try {await putOffline(`dashboard:${agentId}`,dashboard);}
+    catch { /* Preserve the online response when local persistence is unavailable. */ }
+  }
+  return dashboard;
 }

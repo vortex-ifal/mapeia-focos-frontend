@@ -73,27 +73,47 @@ async function extractApiMessage(response: Response): Promise<string | null> {
   return null;
 }
 
+export class InspectionApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "InspectionApiError";
+    this.status = status;
+  }
+}
+
 async function readError(response: Response): Promise<never> {
   if (response.status === 401) {
-    throw new Error("Sessão expirada. Entre novamente.");
+    throw new InspectionApiError("Sessão expirada. Entre novamente.", 401);
   }
 
   const apiMessage = await extractApiMessage(response);
   if (apiMessage) {
-    throw new Error(apiMessage);
+    throw new InspectionApiError(apiMessage, response.status);
   }
 
   if (response.status === 403) {
-    throw new Error("A ocorrência não está atribuída a este agente.");
+    throw new InspectionApiError(
+      "A ocorrência não está atribuída a este agente.",
+      403,
+    );
   }
   if (response.status === 404) {
-    throw new Error("Ocorrência ou vistoria não encontrada.");
+    throw new InspectionApiError(
+      "Ocorrência ou vistoria não encontrada.",
+      404,
+    );
   }
   if (response.status === 409) {
-    throw new Error("Esta ocorrência não está disponível para vistoria.");
+    throw new InspectionApiError(
+      "Esta ocorrência não está disponível para vistoria.",
+      409,
+    );
   }
-  throw new Error(
+  throw new InspectionApiError(
     `Não foi possível processar a vistoria (HTTP ${response.status}).`,
+    response.status,
   );
 }
 
@@ -177,6 +197,7 @@ export async function saveInspectionDraft(
 export async function submitInspectionOutcome(
   occurrenceId: string,
   draft: InspectionDraft,
+  metadata: {clientRequestId:string;performedAt:string},
 ): Promise<InspectionApiResponse> {
   if (!draft.outcome) {
     throw new Error("Selecione um desfecho antes de concluir.");
@@ -199,6 +220,8 @@ export async function submitInspectionOutcome(
       actionsTaken: draft.actionsTaken.trim(),
       notes: draft.notes.trim(),
       result: draft.outcome,
+      clientRequestId: metadata.clientRequestId,
+      performedAt: metadata.performedAt,
     }),
   });
   if (!response.ok) return readError(response);
